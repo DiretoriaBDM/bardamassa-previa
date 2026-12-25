@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Baixar o .zip do Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,5 +44,5 @@ jobs:
           git add -A tour .nojekyll
           if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
           git commit -q -m "Tour 360° publicado em /tour (prévia)"
-          git pull --rebase -q
-          git push
+          git pull --rebase -q origin main
+          git push origin HEAD:main
