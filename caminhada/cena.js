@@ -42,7 +42,7 @@ const CAM = [
   { u: 11, giro: -72, alto: 33, H: 12, p: [47, -.1, .4], m: { H: 14.4, p: [47, -2.3, .3] } },
   { u: 11.8, giro: -82, alto: 33, H: 11.6, p: [46.4, -.1, 1.4], m: { H: 14, p: [46.4, -2.2, 1] } },
   { u: 12.9, giro: -124, alto: 28, H: 8, o: [1.6, .7, -1.6], m: { H: 9.4, o: [.5, -.2, -1.6] } },
-  { u: 13.9, giro: -156, alto: 20, H: 6.8, o: [1, .9, -1.2], m: { H: 8, o: [.5, 0, -1.2] } },
+  { u: 13.9, giro: -156, alto: 20, H: 6.8, o: [1, .9, -1.2], m: { H: 8.8, o: [1.5, 0, -1.2] } },
   { u: 14.7, giro: -96, alto: 36, H: 7.6, o: [.2, .8, 0], m: { H: 8.6, o: [0, .1, 0] } },
   { u: 15.3, giro: -34, alto: 21, H: 7.4, o: [-1.2, 1, 0], m: { H: 8.4, o: [-.3, .2, 0] } },
   { u: 16.4, giro: -12, alto: 20, H: 8.2, p: [37.4, 2.2, 11.6], m: { H: 9.6, p: [37, 1.2, 11.8] } },
@@ -317,7 +317,7 @@ function camera(u, x, y, z) {
 }
 let uS = 0, tAnt = 0, tJogo = 0, areaAt = '', fotoAt = 0;
 function quadro(ms) {
-  requestAnimationFrame(quadro); const dt = Math.min(.05, (ms - tAnt) / 1000 || .016); tAnt = ms; const topo = viagem.getBoundingClientRect(); if (topo.bottom < -40 || document.hidden) return;
+  requestAnimationFrame(quadro); const dt = Math.min(.05, (ms - tAnt) / 1000 || .016); tAnt = ms; const topo = viagem.getBoundingClientRect(); if (topo.bottom < -40 || document.hidden || !camada.hidden) return;
   const uA = lim(-topo.top / curso()) * FIM; uS = calmo ? uA : Math.abs(uA - uS) > 7 ? uA : mix(uS, uA, 1 - Math.exp(-dt * 7)); desenha(uS, dt, ms / 1000);
   if (dt > .034) { if (++lentos > 40 && escala > .6) { escala -= .2; lentos = 0; medir(); } } else lentos = Math.max(0, lentos - .5);
 }
@@ -330,7 +330,7 @@ function desenha(u, dt, t) {
   // o mezanino pousa sobre a Tribuna quando o cliente começa a subir; a fachada depois da porta abre para a Geral aparecer
   const mz = faixa(u, 14.9, 16.2); casa[1].visible = mz > 0; casa[1].position.y = 11 * Math.pow(1 - mz, 2); U.uAlto.value = mz;
   for (const i of [2, 3, 4]) casa[i].position.y = casa[1].position.y; casa[3].visible = mz > 0 && !festa; casa[4].visible = festa; if (festa) casa[4].position.y += Math.abs(Math.sin(t * 6.5)) * .07;
-  const mu = faixa(u, 16.5, 17.2) * (u < 20.4 ? 1 : 0); casa[2].visible = mu > 0; casa[2].scale.y = Math.max(.01, mu); casa[2].position.y += 3.1 * (1 - casa[2].scale.y);
+  const mu = faixa(u, 16.5, 17.2) * (cam.position.x > 34.3 ? 1 : 0); casa[2].visible = mu > 0; casa[2].scale.y = Math.max(.01, mu); casa[2].position.y += 3.1 * (1 - casa[2].scale.y);
   const fa = faixa(u, 5.05, 5.9); casa[5].visible = fa < .995; casa[5].position.y = -6.4 * fa;
   const ver = [u < 7.4, u > 3.6 && u < 12 || u > 14.6, u > 6.2]; ver.forEach((v, i) => zonas[i].forEach(o => o.visible = v));
   if (t - tJogo > .045) { tJogo = t; desenhaJogo(t, festa); }
@@ -343,7 +343,7 @@ function desenha(u, dt, t) {
     if (q.u) op = faixa(u, q.u[0], q.u[0] + .22) * (1 - faixa(u, q.u[1] - .22, q.u[1])); // quadro
     else { const fora = q.z != null; op = fora ? faixa(u, 1.95, 2.35) * (1 - faixa(u, 4.15, 4.55)) : faixa(u, 5.95, 6.4) * (1 - faixa(u, 8.5, 8.9)); if (op > 0) { let [X, Yt] = fora ? pj(12.48, 0, q.z) : pj(q.x, 0, 3.92); if (cel.matches) { X = Math.min(Math.max(16, X), prox - (q.a ? 300 : 236) - 26); prox = Math.max(16, X); } if (X < -480 || X > W + 40) op = 0; e.transform = `translate(${X}px,${Math.min(Yt + (cel.matches ? 20 : 26), Hh - (cel.matches ? 190 : q.a ? 150 : 132))}px)`; } }
     e.visibility = op > .01 ? 'visible' : 'hidden'; e.opacity = op; }
-  for (const c of CANTOS) { const op = faixa(u, c[1], c[1] + .25) * (1 - faixa(u, c[2] - .25, c[2])); let ok = op > .02; if (ok) { const [X, Y] = pj(...c[0]); ok = X > 30 && X < W - 60 && Y > 70 && Y < Hh - 90; if (ok) { c.el.style.transform = `translate(${X}px,${Y}px)`; c.el.classList.toggle('esq', X > W - 210); } } c.el.style.visibility = ok ? 'visible' : 'hidden'; c.el.style.opacity = op; }
+  for (const c of CANTOS) { const op = faixa(u, c[1], c[1] + .25) * (1 - faixa(u, c[2] - .25, c[2])); let ok = op > .02; if (ok) { const [X, Y] = pj(...c[0]); ok = X > 26 && X < W - 26 && Y > 70 && Y < Hh - 90; if (ok) { c.el.style.transform = `translate(${X}px,${Y}px)`; c.el.classList.toggle('esq', X > W - 210); } } c.el.style.visibility = ok ? 'visible' : 'hidden'; c.el.style.opacity = op; }
   const ft = fotoDe(u); if (ft != fotoAt) { fotoAt = ft; $('#ver360').href = TOUR + '#node' + ft; } let ar = ''; for (const [n, q] of AREAS) if (u >= q) ar = n; if (u > VOLTA && u < AREAS[4][1]) ar = 'Geral'; if (ar != areaAt) { areaAt = ar; $('#agora').textContent = ar; [...nav.children].forEach(b => b.setAttribute('aria-current', b.textContent == ar)); }
 }
 
@@ -363,7 +363,11 @@ addEventListener('hashchange', doEndereco); ligaTour($('#ver360'), () => 'node' 
 const texs = new Set(); let salvo; try { salvo = localStorage.getItem('modo'); } catch (e) { }
 await modo(salvo || (document.documentElement.dataset.theme == 'dark' ? 'escuro' : 'claro')); prog(96); medir(); addEventListener('resize', medir); marca('gente'); await respira();
 casa.forEach(c => c.visible = true); conf.visible = true; await Promise.race([R.compileAsync(cena, cam), new Promise(r => setTimeout(r, 9000))]); marca('materiais');
-cena.traverse(o => { if (o.material) for (const k of ['map', 'normalMap']) o.material[k] && texs.add(o.material[k]); }); for (const x of texs) { R.initTexture(x); await respira(); } marca('envio'); $('#carga').remove(); $('#abre').classList.add('ok');
+cena.traverse(o => { if (o.material) for (const k of ['map', 'normalMap']) o.material[k] && texs.add(o.material[k]); }); for (const x of texs) { R.initTexture(x); await respira(); } marca('envio'); 
+// ensaio: desenha cada parte uma vez, fora da vista, para nada travar na primeira aparição durante a rolagem
+{ const partes = [...casa, cli.gr, gar.gr, band, chopp, jato, conf, aro, seta], tela3d = R.domElement; tela3d.style.visibility = 'hidden'; partes.forEach(o => { o.visible = false; o.traverse(q => { q.frustumCulled = false; }); }); [liq, esp].forEach(o => { o.visible = true; }); R.setViewport(0, 0, 96, 54);
+  desenhaJogo(0, false); for (const o of partes) { o.visible = true; R.render(cena, cam); o.visible = false; await respira(); } casa[0].visible = cli.gr.visible = true; medir(); tela3d.style.visibility = ''; } marca('ensaio');
+$('#carga').remove(); $('#abre').classList.add('ok');
 if (location.hash == '#fps') { // medidor de fluidez: abrir a página com #fps no fim do link
   const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:30;background:#121212;color:#fff;padding:6px 10px;border-radius:4px'; document.body.append(d); let n = 0, t0 = performance.now(), pior = 0, ant = t0, tudo = [];
   (function f(t) { requestAnimationFrame(f); n++; pior = Math.max(pior, t - ant); ant = t; if (t - t0 > 1000) { tudo.push(Math.round(n * 1000 / (t - t0))); d.textContent = `quadros por segundo: ${tudo.slice(-9).join(' ')} | pior quadro ${pior.toFixed(0)} ms | nitidez ${dpr.toFixed(2)} | ${(R.info.render.triangles / 1e3).toFixed(0)} mil triângulos, ${R.info.render.calls} peças | ${MARCAS.join(', ')}`; n = 0; t0 = t; pior = 0; } })(t0);
