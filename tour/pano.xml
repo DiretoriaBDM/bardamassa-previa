@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <tour apprev="22806" appversion="8.0.10" hassounds="0" start="node1">
   <panorama id="node1">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node1/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node1/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -22,7 +22,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node3">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node3/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node3/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -43,7 +43,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node5">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node5/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node5/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -64,7 +64,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node7">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node7/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node7/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -85,7 +85,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node9">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node9/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node9/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -106,7 +106,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node11">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node11/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node11/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -127,7 +127,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node12">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node12/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node12/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -148,7 +148,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node14">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node14/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node14/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -169,7 +169,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node15">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node15/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node15/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -188,7 +188,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node16">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node16/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node16/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -207,7 +207,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node17">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node17/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node17/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -226,7 +226,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node18">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node18/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node18/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -245,7 +245,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node19">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node19/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node19/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -264,7 +264,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node20">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node20/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node20/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -283,7 +283,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node21">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node21/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node21/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -302,7 +302,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node22">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node22/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node22/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -321,7 +321,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node23">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node23/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node23/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -340,7 +340,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node24">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node24/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node24/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -359,7 +359,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node25">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node25/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node25/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -378,7 +378,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node26">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node26/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node26/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -395,7 +395,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node27">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node27/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node27/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -414,7 +414,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node28">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node28/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node28/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -433,7 +433,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node29">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node29/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node29/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -452,7 +452,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node30">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node30/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node30/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -471,7 +471,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node31">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node31/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node31/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -490,7 +490,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node32">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node32/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node32/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -509,7 +509,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node33">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node33/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node33/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -530,7 +530,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node34">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node34/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node34/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -549,7 +549,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node35">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node35/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node35/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -570,7 +570,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node36">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node36/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node36/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -591,7 +591,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node37">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node37/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node37/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -612,7 +612,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node38">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node38/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node38/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -634,7 +634,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node39">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node39/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node39/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -656,7 +656,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node43">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node43/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node43/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -677,7 +677,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node45">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node45/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node45/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -699,7 +699,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node46">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node46/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node46/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -721,7 +721,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node47">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node47/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node47/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -742,7 +742,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node48">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node48/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node48/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -761,7 +761,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node49">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node49/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node49/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -782,7 +782,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node50">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node50/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node50/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -803,7 +803,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node51">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node51/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node51/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -822,7 +822,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node52">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node52/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node52/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -843,7 +843,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node53">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node53/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node53/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -863,7 +863,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node54">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node54/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node54/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -882,7 +882,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node55">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node55/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node55/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -901,7 +901,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node56">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node56/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node56/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -920,7 +920,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node58">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node58/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node58/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -941,7 +941,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node59">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node59/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node59/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -962,7 +962,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node60">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node60/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node60/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -985,7 +985,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node61">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node61/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node61/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1006,7 +1006,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node62">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node62/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node62/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1027,7 +1027,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node63">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node63/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node63/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1048,7 +1048,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node64">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node64/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node64/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1069,7 +1069,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node65">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node65/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node65/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1088,7 +1088,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node66">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node66/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node66/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1110,7 +1110,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node67">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node67/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node67/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1131,7 +1131,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node68">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node68/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node68/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1152,7 +1152,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node69">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node69/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node69/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1174,7 +1174,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node70">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node70/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node70/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1196,7 +1196,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node71">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node71/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node71/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1215,7 +1215,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node72">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node72/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node72/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1236,7 +1236,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node73">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node73/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node73/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1257,7 +1257,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node74">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node74/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node74/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1278,7 +1278,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node75">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node75/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node75/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1300,7 +1300,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node76">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node76/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node76/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1321,7 +1321,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node78">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node78/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node78/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1343,7 +1343,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node80">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node80/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node80/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1365,7 +1365,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node81">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node81/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node81/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1386,7 +1386,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node82">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node82/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node82/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1407,7 +1407,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node83">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node83/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node83/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1428,7 +1428,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node85">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node85/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node85/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1449,7 +1449,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node86">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node86/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node86/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1470,7 +1470,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node87">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node87/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node87/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1491,7 +1491,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node88">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node88/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node88/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1512,7 +1512,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node89">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node89/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node89/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1533,7 +1533,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node91">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node91/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node91/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1554,7 +1554,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node93">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node93/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node93/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1575,7 +1575,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node94">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node94/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node94/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1596,7 +1596,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node95">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node95/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node95/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1617,7 +1617,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node96">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node96/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node96/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1638,7 +1638,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node97">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node97/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node97/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1659,7 +1659,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node98">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node98/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node98/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1680,7 +1680,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node99">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node99/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node99/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1701,7 +1701,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node100">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node100/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node100/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1722,7 +1722,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node102">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node102/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node102/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1743,7 +1743,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node129">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node129/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node129/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1764,7 +1764,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node130">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node130/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node130/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1785,7 +1785,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node131">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node131/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node131/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -1804,7 +1804,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node132">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node132/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node132/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1823,7 +1823,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node133">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node133/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node133/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1842,7 +1842,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node134">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node134/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node134/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1861,7 +1861,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node135">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node135/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node135/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1880,7 +1880,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node136">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node136/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node136/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1899,7 +1899,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node137">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node137/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node137/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1918,7 +1918,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node138">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node138/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node138/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1937,7 +1937,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node139">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node139/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node139/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1956,7 +1956,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node140">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node140/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node140/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1975,7 +1975,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node141">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node141/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node141/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -1994,7 +1994,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node142">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node142/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node142/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -2013,7 +2013,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node143">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node143/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node143/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -2032,7 +2032,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node144">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node144/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node144/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -2051,7 +2051,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node145">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node145/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node145/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -2070,7 +2070,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node146">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node146/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node146/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -2089,7 +2089,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node147">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node147/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node147/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -2108,7 +2108,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node148">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node148/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node148/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -2127,7 +2127,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node149">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node149/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node149/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -2146,7 +2146,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node150">
-    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node150/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2387">
+    <input height="2387" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node150/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2387">
       <level height="2387" predecode="0" preload="0" width="2387"/>
       <level height="1193" predecode="0" preload="0" width="1193"/>
       <level height="596" predecode="1" preload="1" width="596"/>
@@ -2165,7 +2165,7 @@
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
   <panorama id="node151">
-    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node151/cf_%c/l_%l/c_%x/tile_%y.jpg" overlap="1" width="2470">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node151/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
       <level height="2470" predecode="0" preload="0" width="2470"/>
       <level height="1235" predecode="0" preload="0" width="1235"/>
       <level height="617" predecode="1" preload="1" width="617"/>
@@ -2185,7 +2185,7 @@
   </panorama>
   <masternode>
     <userdata author="" comment="" copyright="" description="" tags="" title="" uuid="{563bca9d-07e7-4bdd-b40e-7482d97dbd5e}"/>
-    <transition blendcolor="0x000000" blendtime="1" delay="none" enabled="1" softedge="0" type="crossdissolve" zoomafterinfov="140" zoomafteroutfov="40" zoomfov="40" zoomin="0" zoomout="0" zoomoutpause="1" zoomspeed="2"/>
+    <transition blendcolor="0x000000" blendtime="0.25" delay="none" enabled="1" softedge="0" type="crossdissolve" zoomafterinfov="140" zoomafteroutfov="40" zoomfov="40" zoomin="0" zoomout="0" zoomoutpause="1" zoomspeed="2"/>
     <control contextfullscreen="1" contextprojections="0" contextvr="1" dblclickfullscreen="0" hideabout="0" invertcontrol="1" invertwheel="0" lockedkeyboard="0" lockedkeyboardzoom="0" lockedmouse="0" lockedwheel="0" rubberband="0" sensitivity="8" simulatemass="1" speedwheel="1" zoomcentercursor="1"/>
     <animationsequences>
       <sequence title="Animation01"/>
