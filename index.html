@@ -1,5 +1,5 @@
-<!doctype html><html lang="pt-BR"><head>
-<meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="robots" content="noindex,nofollow">
 <title>Bar da Massa | O maior sports bar da América Latina, em Lourdes (BH)</title>
 <meta name="description" content="Sports bar do Galo em Lourdes, BH: telão de LED de 150 m², arquibancada, camarote e todos os jogos do Galo no telão. Happy hour todo dia, música ao vivo e cozinha aberta. Garanta sua mesa!">
 <link rel="canonical" href="https://bardamassa.com.br/">
@@ -179,7 +179,7 @@ h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 L55 16.5 L55 47.5 L28 63 L1 47.5 L1 16.5 Z M28 63 L28 97' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 L55 16.5 L55 47.5 L28 63 L1 47.5 L1 16.5 Z M28 63 L28 97' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
   -webkit-mask-size:56px 97px;mask-size:56px 97px}
-#agenda .wrap{position:relative;max-width:1440px}
+#agenda .wrap{position:relative}
 .filterbox{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
 .frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .seg button .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:0}
@@ -473,6 +473,38 @@ footer a:hover{color:var(--fg)}
 .cover .crests.big b{color:inherit;font-size:16px;line-height:1}
 .cover.has-crests svg{opacity:.12}
 @media (max-width:560px){.cover .crests.big{flex-direction:row;gap:12px}.cover .crests.big img{width:58px;height:58px}}
+
+/* Ajustes visuais 25/12 */
+.hive-more{display:flex;justify-content:center;margin:22px 0 4px}
+.hive-more .btn{min-width:240px;background:var(--bg)}
+.ev{transition:transform .15s ease,box-shadow .15s ease}
+.ev:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.10)}
+.ev.t-sport{border-width:1px;border-top:4px solid var(--c)}
+.ev.t-house{border-width:1px;border-top:4px dashed var(--c)}
+.ev.t-sport .cover{--cbg:color-mix(in srgb,var(--c) 14%,var(--panel))}
+.ev.t-house .cover{--cbg:color-mix(in srgb,var(--c) 12%,var(--panel))}
+.ev .go{font-size:15px;padding:13px 16px}
+@media (max-width:560px){
+  .ev,.ev.t-galobig{grid-template-columns:104px minmax(0,1fr)}
+  .cover,.ev.t-galobig .cover,.ev.t-galo .cover,.ev.t-house .cover{min-height:0}
+  .cover > svg{display:none}
+  .cover .status{display:none}
+  .cover .hex{top:10px;left:50%;transform:translateX(-50%)}
+  .cover .crests.big{top:auto;bottom:12px;transform:translateX(-50%);flex-direction:column;gap:2px}
+  .cover .crests.big img{width:40px;height:40px;padding:5px}
+  .cover.has-crests svg{display:none}
+  .ev .body{padding:12px 14px 14px;gap:7px}
+  .ev h4,.ev.t-house h4{font-size:24px}
+  .ev .go,.ev.t-sport .go,.ev.t-house .go{font-size:14px;padding:11px 12px}
+  .fab a{width:46px;height:46px}.fab svg{width:21px;height:21px}
+  .scoreboard{padding:16px 16px 14px}
+  .scoreboard .big{font-size:64px}
+  .scoreboard dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin-top:14px;padding-top:12px}
+  .scoreboard dl div:last-child{display:none}
+  .scoreboard dt{font-size:24px}
+  .scoreboard dd{font-size:12px;line-height:1.3}
+}
+
 </style>
 
 <header class="top">
@@ -619,6 +651,7 @@ footer a:hover{color:var(--fg)}
         </div>
       </div>
       <div class="hive" id="hive"></div>
+      <div class="hive-more" id="hiveMore" hidden><button type="button" class="btn ghost" id="hiveMoreBtn">Ver mais programação</button></div>
       <p class="hive-empty" id="hiveEmpty" hidden>Nada programado com esses filtros. Tente outro esporte ou amplie o período.</p>
       <p class="hive-note">Horários de Brasília. Datas e horários marcados "a confirmar" dependem da tabela oficial. Cada jogo do Galo mostra no card o que está incluído e a programação musical.</p>
     </div>
@@ -1376,12 +1409,17 @@ footer a:hover{color:var(--fg)}
   }
 
   // Três camadas complementares: tipo E esporte E período
-  function applyFilter(){
+  var HIVE_STEP = 8, hiveLimit = HIVE_STEP;
+  function applyFilter(keep){
+    if (!keep) hiveLimit = HIVE_STEP;
     var shown = 0, max = period === 'all' ? Infinity : PERIOD_DAYS[period];
     hive.querySelectorAll('.ev').forEach(function(c){
       var ok = (filter === 'all' || c.dataset.k === filter) && (!sport || c.dataset.s === sport) && (+c.dataset.days <= max);
-      c.hidden = !ok; if (ok) shown++;
+      if (ok) shown++;
+      c.hidden = !ok || shown > hiveLimit;
     });
+    var more = document.getElementById('hiveMore');
+    if (more) more.hidden = shown <= hiveLimit;
     document.getElementById('hiveEmpty').hidden = shown > 0 || !hive.querySelector('.ev');
   }
 
@@ -1447,6 +1485,8 @@ footer a:hover{color:var(--fg)}
     ng.hidden = false;
   }
 
+  var hmb = document.getElementById('hiveMoreBtn');
+  if (hmb) hmb.addEventListener('click', function(){ hiveLimit += HIVE_STEP * 2; applyFilter(true); });
   document.querySelectorAll('#sports button').forEach(function(b, _, all){
     b.addEventListener('click', function(){
       sport = (sport === b.dataset.s) ? null : b.dataset.s; // clicar de novo limpa
