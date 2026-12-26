@@ -799,6 +799,15 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
 @media (max-width:560px){.ev.t-galobig .go{font-size:15px;padding:13px 10px;min-height:0;letter-spacing:.03em}}
 @media (min-width:1360px){.hive{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px) and (max-width:1359px){.bg-list:has(>:nth-child(2))>:not(:first-child){grid-template-columns:140px minmax(0,1fr)}.bg-list:has(>:nth-child(2))>:not(:first-child) .bg-duo{grid-row:1/span 2}.bg-list:has(>:nth-child(2))>:not(:first-child) .bg-cta{grid-column:2;justify-self:start}}
+/* Escudos em todo confronto: topo, lista do dia e textos */
+.nextgame{align-items:center}
+.nextgame .v{display:inline-flex;align-items:center;gap:12px}.nextgame .v .x{opacity:.55;font-size:.7em}
+.nextgame .crests{gap:4px}.nextgame .crests img{width:46px;height:46px;filter:drop-shadow(0 0 1px rgba(255,255,255,.85)) drop-shadow(0 3px 6px rgba(0,0,0,.5))}.nextgame .crests b{color:#E3B566;font-size:14px}
+.th.duo{display:flex;align-items:center;justify-content:center;padding:4px 3px}
+.th.duo .crests{gap:2px}.th.duo .crests img{width:30px;height:36px;filter:drop-shadow(0 0 1px rgba(255,255,255,.7))}.th.duo .crests b{color:#E3B566;font-size:10px}
+.days.week .th.duo .crests img,.days.week .th.duo .crests{gap:1px}.days.week .th.duo .crests img{width:24px;height:30px}
+.duel{white-space:nowrap}.duel img{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin:0 4px}.duel img:first-child{margin-left:0}.duel img.low{filter:grayscale(1)!important;opacity:.7}
+@media (max-width:560px){.th.duo .crests img{width:25px;height:32px}.nextgame .crests img{width:40px;height:40px}}
 </style>
 
 <header class="top onyx">
@@ -1560,35 +1569,68 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
 
   /* ---------- Escudos dos clubes (arquivos oficiais servidos pela ESPN) ---------- */
   var ESPN_LOGO = 'https://a.espncdn.com/i/teamlogos/';
-  var LOGOS = {
-    // Brasil (Série A 2027)
-    'Athletico-PR':'soccer/500/3458','Bahia':'soccer/500/9967','Botafogo':'soccer/500/6086','Chapecoense':'soccer/500/9318','Corinthians':'soccer/500/874','Coritiba':'soccer/500/3456','Cruzeiro':'soccer/500/2022','Flamengo':'soccer/500/819','Fluminense':'soccer/500/3445','Grêmio':'soccer/500/6273','Internacional':'soccer/500/1936','Mirassol':'soccer/500/9169','Palmeiras':'soccer/500/2029','Bragantino':'soccer/500/6079','Red Bull Bragantino':'soccer/500/6079','Remo':'soccer/500/4936','Santos':'soccer/500/2674','São Paulo':'soccer/500/2026','Vasco':'soccer/500/3454','Vasco da Gama':'soccer/500/3454','Vitória':'soccer/500/3457',
-    // Mineiro 2027 (arquivos enviados pelo Gustavo, na raiz do repositório)
-    'Minas do Sul':'https://bardamassa.com.br/escudo-minas-do-sul.png','Uberlândia':'https://bardamassa.com.br/escudo-uberlandia.png','URT':'https://bardamassa.com.br/escudo-urt.png','América':'https://bardamassa.com.br/escudo-america-mg.png','América-MG':'https://bardamassa.com.br/escudo-america-mg.png','Democrata-SL':'https://bardamassa.com.br/escudo-democrata-sl.png','Democrata':'https://bardamassa.com.br/escudo-democrata-sl.png',
-    // Exterior
-    'Toluca':'soccer/500/223','Mamelodi Sundowns':'soccer/500/7084','Brentford':'soccer/500/337','Manchester City':'soccer/500/382','Tottenham':'soccer/500/367','Arsenal':'soccer/500/359','Aston Villa':'soccer/500/362','PSG':'soccer/500/160','Bayern':'soccer/500/132','Slavia Praha':'soccer/500/494','Manchester United':'soccer/500/360','Leipzig':'soccer/500/11420','Roma':'soccer/500/104','Sporting':'soccer/500/2250','Borussia Dortmund':'soccer/500/124','Inter':'soccer/500/110','LASK':'soccer/500/4411','Fenerbahçe':'soccer/500/436','Liverpool':'soccer/500/364','Leeds':'soccer/500/357','Chelsea':'soccer/500/363','Crystal Palace':'soccer/500/384',
-    // NBA e NFL
-    'Hawks':'nba/500/atl','76ers':'nba/500/phi','Mavericks':'nba/500/dal','Spurs':'nba/500/sa','Pistons':'nba/500/det','Celtics':'nba/500/bos','Trail Blazers':'nba/500/por','Grizzlies':'nba/500/mem','Patriots':'nfl/500/ne','Vikings':'nfl/500/min','49ers':'nfl/500/sf','Chargers':'nfl/500/lac'
+  var LOGOS = {}, LOGO_LISTA = {
+    // Escudos próprios (raiz do site) e de clubes que a ESPN não tem
+    '': 'https://bardamassa.com.br/escudo-minas-do-sul.png=Minas do Sul|https://bardamassa.com.br/escudo-uberlandia.png=Uberlândia|https://bardamassa.com.br/escudo-urt.png=URT|https://bardamassa.com.br/escudo-america-mg.png=América,América-MG,América Mineiro|https://bardamassa.com.br/escudo-democrata-sl.png=Democrata-SL,Democrata|https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Associacao-atletica-francana.png/120px-Associacao-atletica-francana.png=Francana|https://upload.wikimedia.org/wikipedia/pt/thumb/9/93/Uni%C3%A3o_Atl%C3%A9tico_Clube_%28Tocantins%29.png/120px-Uni%C3%A3o_Atl%C3%A9tico_Clube_%28Tocantins%29.png=União-TO',
+    // Futebol (código do clube na ESPN)
+    'soccer/500/':
+      // Brasil
+      '3458=Athletico-PR,Athletico|9967=Bahia|6086=Botafogo|9318=Chapecoense|874=Corinthians|3456=Coritiba|2022=Cruzeiro|819=Flamengo|3445=Fluminense|6273=Grêmio|1936=Internacional|9169=Mirassol|2029=Palmeiras|6079=Bragantino,Red Bull Bragantino,RB Bragantino|4936=Remo|2674=Santos|2026=São Paulo|3454=Vasco,Vasco da Gama|3457=Vitória'
+      + '|10281=Botafogo-SP|3448=Guarani|18127=Novorizontino|3459=Ponte Preta|4773=Portuguesa|11268=São Bernardo|20851=Athletic,Athletic-MG|10357=Atlético-GO,Atlético Goianiense|9966=Avaí|9970=CRB|9969=Ceará|9971=Criciúma|17313=Cuiabá|6272=Fortaleza|3395=Goiás|6270=Juventude|17333=Londrina|7633=Náutico|18187=Operário-PR,Operário|7635=Sport|9973=Vila Nova|18396=Democrata-GV|17339=Tombense|7634=América-RN|17317=Botafogo-PB|7531=CSA|17131=Caxias|4875=Confiança|3461=Figueirense|13143=Joinville|15424=Paysandu|4929=Santa Cruz|4935=Ypiranga|9965=ABC|6196=ASA|10265=Bangu|900=Boavista|4786=Madureira|6087=Nova Iguaçu|18134=Portuguesa-RJ|4806=Volta Redonda'
+      // Inglaterra
+      + '|359=Arsenal|362=Aston Villa|349=Bournemouth|337=Brentford|331=Brighton|363=Chelsea|388=Coventry|384=Crystal Palace|368=Everton|370=Fulham|306=Hull City|373=Ipswich|357=Leeds|364=Liverpool|382=Manchester City,Man City|360=Manchester United,Man United,Man Utd|361=Newcastle|393=Nottingham Forest|366=Sunderland|367=Tottenham'
+      // Espanha
+      + '|96=Alavés|93=Athletic Bilbao,Athletic Club|1068=Atlético de Madrid,Atlético Madrid|83=Barcelona|85=Celta,Celta de Vigo|90=La Coruña,Deportivo La Coruña|3751=Elche|88=Espanyol|2922=Getafe|1538=Levante|99=Málaga|97=Osasuna|87=Racing Santander|101=Rayo Vallecano|244=Betis,Real Betis|86=Real Madrid|89=Real Sociedad|243=Sevilla|94=Valencia|102=Villarreal'
+      // Itália
+      + '|103=Milan|104=Roma|105=Atalanta|107=Bologna,Bolonha|2925=Cagliari|2572=Como|109=Fiorentina|4057=Frosinone|3263=Genoa|110=Inter,Inter de Milão,Internazionale|111=Juventus|113=Lecce|112=Lazio|4007=Monza|114=Napoli|115=Parma|3997=Sassuolo|239=Torino|118=Udinese|17530=Venezia'
+      // Alemanha
+      + '|3841=Augsburg|132=Bayern,Bayern de Munique|124=Borussia Dortmund,Dortmund|268=Borussia Mönchengladbach,Gladbach|122=Colônia|125=Eintracht Frankfurt,Frankfurt|126=Freiburg|127=Hamburgo,Hamburg|7911=Hoffenheim|131=Bayer Leverkusen,Leverkusen|2950=Mainz|3307=Paderborn|11420=Leipzig,RB Leipzig|10388=Elversberg|133=Schalke 04,Schalke|598=Union Berlin|134=Stuttgart|137=Werder Bremen'
+      // França e Portugal
+      + '|172=Auxerre|174=Monaco,Mônaco|7868=Angers|6997=Brest|3236=Le Havre|2697=Le Mans|175=Lens|166=Lille|273=Lorient|167=Lyon|176=Marseille,Olympique de Marselha,Marselha|2502=Nice|6851=Paris FC|160=PSG,Paris Saint-Germain|169=Rennes|180=Strasbourg|179=Toulouse|170=Troyes|1929=Benfica|437=Porto|2250=Sporting|2994=Braga|5309=Vitória de Guimarães|3822=Rio Ave|12215=Santa Clara'
+      // Outros da Europa
+      + '|140=AZ Alkmaar|441=Anderlecht|1895=Besiktas|256=Celtic|597=Dinamo Zagreb|622=Ferencváros|435=Olympiacos|2790=RB Salzburg|3746=Sturm Graz|433=Sparta Praga|5807=Union Saint-Gilloise|11706=Viktoria Plzen|887=AEK Atenas,AEK|2980=Bodo/Glimt|570=Club Brugge|436=Fenerbahçe|142=Feyenoord|432=Galatasaray|4411=LASK|148=PSV|493=Shakhtar Donetsk,Shakhtar|494=Slavia Praha,Slavia Praga|521=Slovan Bratislava'
+      // América do Sul e outros
+      + '|3=Argentinos Juniors|4815=Junior Barranquilla|2686=Barcelona de Guayaquil|5=Boca Juniors|2681=Bolívar|2671=Cerro Porteño|5489=Tolima|8=Estudiantes|4134=Huachipato|2690=Independiente Medellín|5488=Independiente Santa Fe,Santa Fe|17086=Independiente del Valle|12=Lanús|2670=Libertad|4816=LDU|2684=Nacional|2683=Peñarol|7764=Platense|17=Rosario Central|2673=Sporting Cristal|885=Universidad Católica|2685=Universitario|8109=América de Cali|5264=Atlético Nacional|2675=Olimpia|5484=Millonarios|15=Racing|16=River Plate|18=San Lorenzo|7767=Tigre|4139=Universidad de Chile|223=Toluca|7084=Mamelodi Sundowns|11678=Curaçao',
+    // Seleções
+    'countries/500/': 'ger=Alemanha|arg=Argentina|alg=Argélia|ksa=Arábia Saudita|aus=Austrália|bra=Brasil|bel=Bélgica|bih=Bósnia|cpv=Cabo Verde|can=Canadá|qat=Catar|col=Colômbia|kors=Coreia do Sul|civ=Costa do Marfim|cro=Croácia|egy=Egito|ecu=Equador|sco=Escócia|esp=Espanha|usa=Estados Unidos,EUA|fra=França|gha=Gana|hai=Haiti|ned=Holanda,Países Baixos|eng=Inglaterra|irq=Iraque|irn=Irã|jpn=Japão|jor=Jordânia|mar=Marrocos|mex=México|nor=Noruega|nzl=Nova Zelândia|pan=Panamá|par=Paraguai|por=Portugal|rdc=RD Congo|cze=República Tcheca|sen=Senegal|swe=Suécia|sui=Suíça|tun=Tunísia|tur=Turquia|uru=Uruguai|uzb=Uzbequistão|rsa=África do Sul|aut=Áustria',
+    'nba/500/': 'atl=Hawks,Atlanta Hawks|bos=Celtics,Boston Celtics|bkn=Nets,Brooklyn Nets|cha=Hornets,Charlotte Hornets|chi=Bulls,Chicago Bulls|cle=Cavaliers,Cleveland Cavaliers|dal=Mavericks,Dallas Mavericks|den=Nuggets,Denver Nuggets|det=Pistons,Detroit Pistons|gs=Warriors,Golden State Warriors|hou=Rockets,Houston Rockets|ind=Pacers,Indiana Pacers|lac=Clippers,LA Clippers|lal=Lakers,Los Angeles Lakers|mem=Grizzlies,Memphis Grizzlies|mia=Heat,Miami Heat|mil=Bucks,Milwaukee Bucks|min=Timberwolves,Minnesota Timberwolves|no=Pelicans,New Orleans Pelicans|ny=Knicks,New York Knicks|okc=Thunder,Oklahoma City Thunder|orl=Magic,Orlando Magic|phi=76ers,Philadelphia 76ers|phx=Suns,Phoenix Suns|por=Trail Blazers,Blazers,Portland Trail Blazers|sac=Kings,Sacramento Kings|sa=Spurs,San Antonio Spurs|tor=Raptors,Toronto Raptors|utah=Jazz,Utah Jazz|wsh=Wizards,Washington Wizards',
+    'nfl/500/': 'ari=Cardinals,Arizona Cardinals|atl=Falcons,Atlanta Falcons|bal=Ravens,Baltimore Ravens|buf=Bills,Buffalo Bills|car=Panthers,Carolina Panthers|chi=Bears,Chicago Bears|cin=Bengals,Cincinnati Bengals|cle=Browns,Cleveland Browns|dal=Cowboys,Dallas Cowboys|den=Broncos,Denver Broncos|det=Lions,Detroit Lions|gb=Packers,Green Bay Packers|hou=Texans,Houston Texans|ind=Colts,Indianapolis Colts|jax=Jaguars,Jacksonville Jaguars|kc=Chiefs,Kansas City Chiefs|lv=Raiders,Las Vegas Raiders|lac=Chargers,Los Angeles Chargers|lar=Rams,Los Angeles Rams|mia=Dolphins,Miami Dolphins|min=Vikings,Minnesota Vikings|ne=Patriots,New England Patriots|no=Saints,New Orleans Saints|nyg=Giants,New York Giants|nyj=Jets,New York Jets|phi=Eagles,Philadelphia Eagles|pit=Steelers,Pittsburgh Steelers|sf=49ers,San Francisco 49ers|sea=Seahawks,Seattle Seahawks|tb=Buccaneers,Tampa Bay Buccaneers|ten=Titans,Tennessee Titans|wsh=Commanders,Washington Commanders'
   };
-  function logoOf(name){
-    name = (name || '').trim();
-    if (/^(galo|atl[eé]tico(-mg| mineiro)?)$/i.test(name)) return GALO_CREST;
-    if (!LOGOS[name]) return null;
-    return /\.png$/.test(LOGOS[name]) ? LOGOS[name] : ESPN_LOGO + LOGOS[name] + '.png';
-  }
+  function logoKey(n){ return String(n || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  Object.keys(LOGO_LISTA).forEach(function(pasta){
+    LOGO_LISTA[pasta].split('|').forEach(function(l){
+      var i = l.indexOf('='), id = l.slice(0, i);
+      l.slice(i + 1).split(',').forEach(function(n){ LOGOS[logoKey(n)] = pasta ? ESPN_LOGO + pasta + id + '.png' : id; });
+    });
+  });
   function isGalo(n){ return /^(galo|atl[eé]tico(-mg| mineiro)?)$/i.test(String(n || '').trim()); }
+  function logoOf(name){ return isGalo(name) ? GALO_CREST : LOGOS[logoKey(name)] || null; }
+  // Separa "Time A x Time B" de um título (aceita "Competição: A x B" e "A x B | complemento")
+  function duel(title){
+    var parts = String(title || '').split('|')[0].replace(/^[^:]*:\s*/, '').split(/ x /i);
+    return parts.length === 2 ? [parts[0].trim(), parts[1].trim()] : null;
+  }
+  // Galo em destaque: adversário dele, e Cruzeiro ou Flamengo em qualquer jogo, aparecem menores e em preto e branco
+  function crestImg(name, other){
+    var low = !isGalo(name) && (isGalo(other) || /^(cruzeiro|flamengo)$/i.test(name));
+    return '<img src="'+logoOf(name)+'" alt="" loading="lazy"'+(low ? ' class="low"' : '')+'>';
+  }
+  var semEscudo = {};
+  function hasLogos(p){
+    p.forEach(function(n){ if (!logoOf(n) && !semEscudo[n]){ semEscudo[n] = 1; console.warn('Falta cadastrar o escudo: '+n); } });
+    return !!(logoOf(p[0]) && logoOf(p[1]));
+  }
   function crests(title, big){
-    var parts = String(title || '').split('|')[0].split(/ x /i);
-    if (parts.length !== 2) return '';
-    var a = logoOf(parts[0]), b = logoOf(parts[1]);
-    if (!a || !b) return '';
-    // Galo em destaque: adversário dele, e Cruzeiro ou Flamengo em qualquer jogo, aparecem menores e em preto e branco
-    var gA = isGalo(parts[0]), gB = isGalo(parts[1]);
-    function cr(src, name, me, other){
-      var low = !me && (other || /^(cruzeiro|flamengo)$/i.test(name.trim()));
-      return '<img src="'+src+'" alt="" loading="lazy"'+(low ? ' class="low"' : '')+'>';
-    }
-    return '<span class="crests'+(big ? ' big' : '')+'" aria-hidden="true">'+cr(a, parts[0], gA, gB)+'<b>x</b>'+cr(b, parts[1], gB, gA)+'</span>';
+    var p = duel(title);
+    if (!p || !hasLogos(p)) return '';
+    return '<span class="crests'+(big ? ' big' : '')+'" aria-hidden="true">'+crestImg(p[0], p[1])+'<b>x</b>'+crestImg(p[1], p[0])+'</span>';
+  }
+  // Confrontos citados dentro de um texto (ex.: "Hawks x 76ers e Mavericks x Spurs") ganham os escudos ao lado do nome
+  function withCrests(text){
+    return String(text || '').split(/( · e mais | · |, | e mais | e (?=[^·,]* x )|: )/).map(function(s){
+      var p = / x /.test(s) ? duel(s) : null;
+      return p && hasLogos(p) ? '<span class="duel">'+crestImg(p[0], p[1])+esc(p[0])+' x '+esc(p[1])+crestImg(p[1], p[0])+'</span>' : esc(s);
+    }).join('');
   }
 
   /* ---------- Eventos da casa: lidos de eventos.json (sincronizado da Ticketwork de hora em hora) ---------- */
@@ -1724,7 +1766,7 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
       + '<div class="body">'
       +   '<div class="cap"><span class="wd">'+esc(wd)+relTag(e.d, now)+'</span><h4>'+vs(e.title)+'</h4></div>'
       +   '<div class="flags">'+(e.kind === 'galo' ? '' : '<span class="sp">'+SP_NAME[sp]+'</span>')+(pill ? '<span class="pill">'+esc(pill)+'</span>' : '')+flag+'</div>'
-      +   (e.comp ? '<p class="comp">'+esc(e.comp)+'</p>' : '')
+      +   (e.comp ? '<p class="comp">'+withCrests(e.comp)+'</p>' : '')
       +   (meta ? '<p class="meta">'+meta+'</p>' : '')
       +   (e.kind === 'galo' && e.g.note ? '<p class="meta"><strong>'+esc(e.g.note)+'</strong></p>' : '')
       +   ((e.kind === 'sport' || e.kind === 'event') && e.note ? '<p class="meta">'+esc(e.note)+'</p>' : '')
@@ -1805,7 +1847,7 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
       : (e.d === now.date ? 'hoje' : e.d === addDays(now.date,1) ? 'amanhã' : WD[dt.getUTCDay()].toLowerCase()+', '+dt.getUTCDate()+' '+MO[dt.getUTCMonth()])
         + (g.t ? ', '+g.t : ', horário a confirmar');
     document.getElementById('ngLabel').textContent = e.live ? 'Ao vivo agora' : e.fin ? 'Próximo jogo · Decisão' : 'Próximo jogo do Galo';
-    document.getElementById('ngTitle').textContent = e.title;
+    document.getElementById('ngTitle').innerHTML = crests(e.title)+'<span>'+vs(e.title)+'</span>';
     document.getElementById('ngWhen').textContent = when;
     ng.href = g.ticket || '#agenda';
     if (g.ticket){ ng.target = '_blank'; ng.rel = 'noopener'; } else { ng.removeAttribute('target'); }
@@ -1886,10 +1928,11 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
     if (it.e && (it.e.kind === 'galo' || it.e.kind === 'sport') && !it.e.t) t = '<span class="t tbd">Horário a confirmar</span>';
     var ak = it.art || artOf(it.e);
     var spk0 = it.sp || (it.art === 'musica' ? 'musica' : spOf(it.e));
-    var th = '<span class="th cv-'+ak+(ak === 'buffet' || ak === 'galo' ? '' : ' sp-'+spk0)+'">'+ART.thumb(ak)+'</span>';
+    var duo = it.e ? crests(it.title) : '';
+    var th = '<span class="th cv-'+ak+(ak === 'buffet' || ak === 'galo' ? '' : ' sp-'+spk0)+(duo ? ' duo' : '')+'">'+(duo || ART.thumb(ak))+'</span>';
     var spk = it.art === 'buffet' ? '' : spk0;
     return '<li class="it '+it.tier+(spk ? ' sp-'+spk : '')+(done ? ' done' : '')+'">'+th+t
-      + '<span class="n">'+vs(it.title)+'<small>'+esc(it.sub || '')+'</small></span>'
+      + '<span class="n">'+vs(it.title)+'<small>'+(it.e && it.e.kind === 'sport' ? withCrests(it.sub) : esc(it.sub || ''))+'</small></span>'
       + '<span class="c">'+c+'</span></li>';
   }
 
