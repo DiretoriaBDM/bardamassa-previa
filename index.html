@@ -808,6 +808,12 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
 .days.week .th.duo .crests img,.days.week .th.duo .crests{gap:1px}.days.week .th.duo .crests img{width:24px;height:30px}
 .duel{white-space:nowrap}.duel img{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin:0 4px}.duel img:first-child{margin-left:0}.duel img.low{filter:grayscale(1)!important;opacity:.7}
 @media (max-width:560px){.th.duo .crests img{width:25px;height:32px}.nextgame .crests img{width:40px;height:40px}}
+/* Voltar ao topo: aparece depois de rolar uma tela */
+.fab button{width:52px;height:52px;padding:0;border-radius:50%;border:1px solid rgba(15,15,17,.25);background:#fff;color:#0F0F11;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,background .2s}
+.fab button.on{opacity:1;visibility:visible;transform:none}
+.fab button:hover{background:#E3B566}
+@media (max-width:760px){.fab button{width:46px;height:46px}}
+@media (prefers-reduced-motion:reduce){.fab button{transition:none}}
 </style>
 
 <header class="top onyx">
@@ -1151,6 +1157,7 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
 </main>
 
 <nav class="fab" aria-label="Atalhos">
+  <button type="button" id="toTop" aria-label="Voltar ao topo" title="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
   <a href="https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa." target="_blank" rel="noopener" aria-label="WhatsApp comercial" title="WhatsApp comercial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.8 1.7 3.6 3.6 4.4l1.2-1.1 1.7.8-.4 1.6c-3.6.2-6.9-3.1-6.7-6.7l1.6-.4.8 1.7z" fill="currentColor" stroke="none"/></svg></a>
   <a class="alt" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20da%20Massa%2C%20Avenida%20Oleg%C3%A1rio%20Maciel%2C%201516%2C%20Lourdes%2C%20Belo%20Horizonte" target="_blank" rel="noopener" aria-label="Como chegar" title="Como chegar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
 </nav>
@@ -1566,6 +1573,17 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
     return d === now.date ? '<span class="rel">Hoje</span>' : d === addDays(now.date,1) ? '<span class="rel">Amanhã</span>' : '';
   }
 
+
+  /* ---------- Voltar ao topo ---------- */
+  (function(){
+    var bt = document.getElementById('toTop');
+    function ver(){ bt.classList.toggle('on', window.scrollY > window.innerHeight * .9); }
+    bt.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+      bt.blur();
+    });
+    window.addEventListener('scroll', ver, {passive:true}); window.addEventListener('resize', ver); ver();
+  })();
 
   /* ---------- Escudos dos clubes (arquivos oficiais servidos pela ESPN) ---------- */
   var ESPN_LOGO = 'https://a.espncdn.com/i/teamlogos/';
