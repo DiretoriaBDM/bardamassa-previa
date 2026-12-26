@@ -433,7 +433,7 @@ footer a:hover{color:var(--fg)}
 .tour360 p.d{margin:0 0 20px;color:#f2f2f2;font-size:clamp(15px,1.3vw,18px);line-height:1.45}
 .tour360 .btn{align-self:flex-start;background:var(--gold);border-color:var(--gold);color:#0F0F11}
 .tour360:hover .btn{background:#fff;border-color:#fff}
-@media (max-width:760px){.tour360>img{aspect-ratio:4/5;object-position:64% center}.tour360::before{background:linear-gradient(0deg,rgba(15,15,17,.92) 0,rgba(15,15,17,.6) 55%,rgba(15,15,17,.1) 100%)}.tour360 .tx{top:auto;max-width:none}}
+@media (max-width:760px){.tour360>img{aspect-ratio:4/5;object-position:center top}.tour360::before{background:linear-gradient(0deg,rgba(15,15,17,.92) 0,rgba(15,15,17,.6) 55%,rgba(15,15,17,.1) 100%)}.tour360 .tx{top:auto;max-width:none}}
 /* Setores com foto */
 .sector-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 28px}
 .sector{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
@@ -1035,6 +1035,11 @@ header.top nav.menu+.btn{margin-left:0}
 :root[data-bdm="dark"] .ligas button{background:#18181b}
 :root[data-bdm="dark"] .action.primary .btn.solid{background:#0F0F11;border-color:#0F0F11;color:#fff}
 :root[data-bdm="dark"] .hero-photo .btn.solid:hover,:root[data-bdm="dark"] header.top .btn.solid:hover,:root[data-bdm="dark"] .tour360:hover .btn{background:#E3B566;border-color:#E3B566}
+/* ===== Vista do setor em 360° (25/12) ===== */
+.sector .vista360{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;padding:0 16px;background:#C4933D;color:#0F0F11!important;font-weight:700;font-size:15px;text-decoration:none;border-radius:4px}
+.sector .vista360:hover{background:#d8a850}
+@media (min-width:761px){:root:not([data-bdm="dark"]) .sector{display:flex;flex-direction:column}:root:not([data-bdm="dark"]) .sector .sb{flex:1;display:flex;flex-direction:column;align-items:flex-start}:root:not([data-bdm="dark"]) .sector .vista360{margin-top:auto}:root:not([data-bdm="dark"]) .sector .sb p{margin-bottom:14px}}
+@media (max-width:760px){.sector .vista360{font-size:14px;padding:0 10px;width:100%}.tour360 .eyebrow{display:none}}
 </style>
 
 <header class="top onyx">
@@ -1241,11 +1246,11 @@ header.top nav.menu+.btn{margin-left:0}
       <p class="intro"><strong class="hl">Aqui tem jogo na tela e a Massa reunida!</strong> Em dia de jogo, a entrada é por ingresso. Escolha o setor, <a class="tl" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">garanta seu lugar</a> e chegue com a camisa.</p>
       </div>
       <div class="sector-grid">
-        <article class="sector"><img src="https://bardamassa.com.br/foto-setor-esplanada.jpg" alt="Esplanada, área externa com telão" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Esplanada</h3><p>Ao ar livre, com telão externo de cerca de 12 m². Pets são bem-vindos.</p></div></article>
-        <article class="sector"><img src="https://bardamassa.com.br/foto-setor-geral.jpg" alt="Setor Geral com mesas e TVs" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Geral</h3><p>No meio da torcida, com 14 TVs ao redor e as camisas do Galo nas paredes.</p></div></article>
-        <article class="sector"><img src="https://bardamassa.com.br/foto-setor-tribuna.jpg" alt="Tribuna de frente para o telão de LED" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Tribuna</h3><p>De frente para o telão principal de 150 m².</p></div></article>
-        <article class="sector"><img src="https://bardamassa.com.br/foto-setor-arquibancada.jpg" alt="Arquibancada com vista para o telão" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Arquibancada</h3><p>Degraus de estádio com vista privilegiada do telão de 150 m².</p></div></article>
-        <article class="sector cam"><img src="https://bardamassa.com.br/foto-setor-camarote.jpg" alt="Camarote com vista para o telão de LED" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Camarote</h3><p>No alto, com vista exclusiva do telão de 150 m² e 4 TVs só para o Camarote.</p></div></article>
+        <article class="sector"><img src="https://bardamassa.com.br/foto-setor-esplanada.jpg" alt="Esplanada, área externa com telão" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Esplanada</h3><p>Ao ar livre, com telão externo de cerca de 12 m². Pets são bem-vindos.</p><a class="vista360" href="tour/#esplanada" target="_blank" rel="noopener" aria-label="Ver a vista em 360° do setor Esplanada">Ver a vista em 360°</a></div></article>
+        <article class="sector"><img src="https://bardamassa.com.br/foto-setor-geral.jpg" alt="Setor Geral com mesas e TVs" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Geral</h3><p>No meio da torcida, com 14 TVs ao redor e as camisas do Galo nas paredes.</p><a class="vista360" href="tour/#geral" target="_blank" rel="noopener" aria-label="Ver a vista em 360° do setor Geral">Ver a vista em 360°</a></div></article>
+        <article class="sector"><img src="https://bardamassa.com.br/foto-setor-tribuna.jpg" alt="Tribuna de frente para o telão de LED" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Tribuna</h3><p>De frente para o telão principal de 150 m².</p><a class="vista360" href="tour/#tribuna" target="_blank" rel="noopener" aria-label="Ver a vista em 360° do setor Tribuna">Ver a vista em 360°</a></div></article>
+        <article class="sector"><img src="https://bardamassa.com.br/foto-setor-arquibancada.jpg" alt="Arquibancada com vista para o telão" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Arquibancada</h3><p>Degraus de estádio com vista privilegiada do telão de 150 m².</p><a class="vista360" href="tour/#arquibancada" target="_blank" rel="noopener" aria-label="Ver a vista em 360° do setor Arquibancada">Ver a vista em 360°</a></div></article>
+        <article class="sector cam"><img src="https://bardamassa.com.br/foto-setor-camarote.jpg" alt="Camarote com vista para o telão de LED" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Camarote</h3><p>No alto, com vista exclusiva do telão de 150 m² e 4 TVs só para o Camarote.</p><a class="vista360" href="tour/#camarote" target="_blank" rel="noopener" aria-label="Ver a vista em 360° do setor Camarote">Ver a vista em 360°</a></div></article>
       </div>
       <div class="fecho"><div><strong>O seu lugar na Massa</strong><span>Ingressos por setor para os jogos do Galo com venda aberta.</span></div><div class="fb"><a class="btn solid" href="https://ingressos.bardamassa.com.br" target=_blank rel=noopener>Garantir ingresso</a></div></div>
       <div class="notes">
@@ -1271,12 +1276,12 @@ header.top nav.menu+.btn{margin-left:0}
         <figure><img src="https://bardamassa.com.br/foto-telao-externo.jpg" srcset="foto-telao-externo-m.jpg 900w, https://bardamassa.com.br/foto-telao-externo.jpg 1200w" sizes="(max-width:760px) 250px, 100vw" alt="Esplanada com o telão externo e a fachada do Bar da Massa" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Telão externo<small>Na Esplanada, para ver o jogo ao ar livre</small></figcaption></figure>
       </div>
       <a class="tour360" href="tour/" target="_blank" rel="noopener" aria-label="Abrir o tour virtual 360° do Bar da Massa">
-        <img src="foto-tour360.jpg" srcset="foto-tour360-m.jpg 1100w, foto-tour360.jpg 2000w" sizes="(max-width:760px) 300px, 100vw" alt="Fachada do Bar da Massa e a Esplanada, vista do tour virtual 360°" width="2000" height="833" loading="lazy" decoding="async">
+        <img src="foto-tour360.jpg" srcset="foto-tour360-m.jpg 1100w, foto-tour360.jpg 2000w" sizes="(max-width:760px) 300px, 100vw" alt="Vista do Camarote para o telão de 150 m², tirada do tour virtual 360°" width="2000" height="833" loading="lazy" decoding="async">
         <div class="tx">
           <p class="eyebrow">Tour virtual 360°</p>
-          <h3>Entre antes de chegar</h3>
-          <p class="d">Da Esplanada ao telão de 150 m², passeie por cada canto da casa em 360° e escolha o seu lugar para o próximo jogo.</p>
-          <span class="btn">Conheça a casa em 360°</span>
+          <h3>Veja a vista do seu lugar</h3>
+          <p class="d">Arquibancada, Tribuna, Geral, Camarote ou Esplanada: escolha o setor, veja em 360° o que você vai enxergar dali e reserve.</p>
+          <span class="btn">Escolher meu lugar em 360°</span>
         </div>
       </a>
       <div class="grid-feat">
