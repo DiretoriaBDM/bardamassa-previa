@@ -814,6 +814,46 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
 .fab button:hover{background:#E3B566}
 @media (max-width:760px){.fab button{width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){.fab button{transition:none}}
+/* ===== Celular 25/12: menu, trilhos laterais e áreas de toque ===== */
+.burger{display:none;flex:none;width:44px;height:44px;padding:0;background:transparent;border:0;color:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:24px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mmenu{position:absolute;left:0;right:0;top:100%;background:#0F0F11;color:#fff;border-bottom:3px solid var(--gold);height:calc(100vh - 60px);height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;padding:8px max(20px,env(safe-area-inset-left,0px)) 28px;box-sizing:border-box}
+.mmenu nav a{display:block;padding:11px 0;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1;text-transform:uppercase;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.mmenu nav a:active,.mmenu nav a:hover{color:#E3B566}
+.mcta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.mcta .btn{text-align:center;padding:13px 8px;font-size:14px;margin:0!important}
+.mcta .btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff;font-family:inherit}
+body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
+@media (max-width:1060px){.burger{display:flex}}
+@media (max-width:560px){header.top .theme{display:none}header.top .wrap{gap:8px}header.top .burger{margin-right:-10px}}
+@media (max-width:760px){
+  /* trilhos: um card por vez, com o próximo aparecendo na borda */
+  .bg-list,.sector-grid,.menu-grid,.mosaic.two{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  .bg-list::-webkit-scrollbar,.sector-grid::-webkit-scrollbar,.menu-grid::-webkit-scrollbar,.mosaic.two::-webkit-scrollbar,.seg::-webkit-scrollbar{display:none}
+  .bg-list>*,.sector-grid>*,.menu-grid>*,.mosaic.two>*{flex:0 0 82%;scroll-snap-align:start;min-width:0}
+  .bg-list>:only-child{flex-basis:100%}
+  .bg-list>*{align-content:space-between}
+  .sector-grid{margin-bottom:26px}.sector-grid>*,.sector.cam{flex-basis:66%;aspect-ratio:3/3.7}
+  .mosaic.two>*{height:240px}
+  .menu-grid>*{flex-basis:78%}
+  /* filtros em uma linha, deslizando para o lado */
+  .filterbox{gap:12px;margin-bottom:20px}
+  .frow{flex-wrap:nowrap;gap:0;display:block}.flabel{display:block;margin-bottom:6px}
+  .frow .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .frow .seg button{flex:none;white-space:nowrap}
+  .fhint{display:block;margin-top:6px}
+  /* A casa: três números na mesma linha */
+  .grid-feat{grid-template-columns:repeat(6,1fr)}.feat,.feat.wide{grid-column:span 3}
+  .feat:has(.n){grid-column:span 2;padding:14px 12px}.feat:has(.n) p{display:none}.feat:has(.n) h3{font-size:18px;margin:0}.feat .n{font-size:44px}.feat .n small{font-size:.42em}
+  section.block{padding-block:46px}
+  #jogos .notes{gap:12px}.notes p{padding-top:9px}
+  .rel,.ev .sp,.ev .pill{font-size:12px}
+  header.top .logo{padding:12px 0}
+  .visit a:not(.fachada):not(.btn):not(.tl){display:inline-block;padding-block:8px}
+  footer .wrap>a{padding-block:12px}
+}
 </style>
 
 <header class="top onyx">
@@ -832,6 +872,26 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
     <button type="button" class="theme" id="themeToggle" aria-label="Alternar modo claro e escuro" title="Alternar modo claro e escuro">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
     </button>
+    <button type="button" class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Menu">
+      <a href="#programacao">Hoje e semana</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#jogos">Dias de jogo</a>
+      <a href="#estrutura">A casa</a>
+      <a href="#cardapio">Comer e beber</a>
+      <a href="#almoco">Almoço e happy hour</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#visite">Como chegar</a>
+    </nav>
+    <div class="mcta">
+      <a class="btn solid" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a>
+      <a class="btn ghost" href="https://drive.google.com/file/d/1hqHA38wv0pZjnBODD_zX5GMTVFR5onuY/view?usp=sharing" target="_blank" rel="noopener">Ver cardápio</a>
+      <a class="btn ghost" href="https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa." target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" class="btn ghost" id="mtheme">Modo claro ou escuro</button>
+    </div>
   </div>
 </header>
 <script>
@@ -848,7 +908,7 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
 
 <main id="inicio">
   <section class="hero hero-photo">
-    <picture class="hero-bg"><source media="(max-width:820px)" srcset="https://bardamassa.com.br/foto-telao.jpg"><img src="foto-topo.jpg" srcset="https://bardamassa.com.br/foto-arquibancada.jpg 1200w, foto-topo.jpg 2200w" sizes="100vw" alt="Arquibancada de frente para o telão de LED de 150 m²" width="2200" height="1466" fetchpriority="high" decoding="async"></picture>
+    <picture class="hero-bg"><source media="(max-width:560px)" srcset="foto-telao-m.jpg"><source media="(max-width:820px)" srcset="https://bardamassa.com.br/foto-telao.jpg"><img src="foto-topo.jpg" srcset="https://bardamassa.com.br/foto-arquibancada.jpg 1200w, foto-topo.jpg 2200w" sizes="100vw" alt="Arquibancada de frente para o telão de LED de 150 m²" width="2200" height="1466" fetchpriority="high" decoding="async"></picture>
     <div class="wrap">
       <div>
         <div class="status" id="status"><i></i><span id="statusText">Lourdes · Belo Horizonte</span></div>
@@ -880,9 +940,9 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
   <section class="photos onyx" aria-label="Fotos da casa">
     <div class="wrap">
       <div class="mosaic">
-        <figure><img src="https://bardamassa.com.br/foto-geral.jpg" alt="Tribuna do Bar da Massa de frente para o telão de LED" width="1200" height="800" decoding="async"><figcaption>Tribuna<small>De frente para o telão de 150 m²</small></figcaption></figure>
-        <figure><img src="https://bardamassa.com.br/foto-esplanada.jpg" alt="Esplanada do Bar da Massa, na fachada da sede do Galo" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Esplanada<small>Ao ar livre, com telão externo</small></figcaption></figure>
-        <figure><img src="https://bardamassa.com.br/foto-chopp.jpg" alt="Chopp Brahma no copo do Bar da Massa" width="1200" height="1800" loading="lazy" decoding="async"><figcaption>Chopp Brahma gelado<small>Em dobro no happy hour, todo dia</small></figcaption></figure>
+        <figure><img src="https://bardamassa.com.br/foto-geral.jpg" srcset="foto-geral-m.jpg 900w, https://bardamassa.com.br/foto-geral.jpg 1200w" sizes="(max-width:760px) 250px, 100vw" alt="Tribuna do Bar da Massa de frente para o telão de LED" width="1200" height="800" decoding="async"><figcaption>Tribuna<small>De frente para o telão de 150 m²</small></figcaption></figure>
+        <figure><img src="https://bardamassa.com.br/foto-esplanada.jpg" srcset="foto-esplanada-m.jpg 900w, https://bardamassa.com.br/foto-esplanada.jpg 1200w" sizes="(max-width:760px) 250px, 100vw" alt="Esplanada do Bar da Massa, na fachada da sede do Galo" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Esplanada<small>Ao ar livre, com telão externo</small></figcaption></figure>
+        <figure><img src="https://bardamassa.com.br/foto-chopp.jpg" srcset="foto-chopp-m.jpg 640w, https://bardamassa.com.br/foto-chopp.jpg 1200w" sizes="(max-width:760px) 180px, 50vw" alt="Chopp Brahma no copo do Bar da Massa" width="1200" height="1800" loading="lazy" decoding="async"><figcaption>Chopp Brahma gelado<small>Em dobro no happy hour, todo dia</small></figcaption></figure>
       </div>
     </div>
   </section>
@@ -1012,11 +1072,11 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
       <p class="intro">No endereço que foi sede do Galo em Lourdes, a Massa ganhou uma casa para ver jogo junto: telas para todo lado, som de estádio, cozinha aberta e espaço para a família inteira. São 350 lugares e mais de 1.000 m² para viver cada jogo como se estivesse no estádio.</p>
       </div>
       <div class="mosaic two">
-        <figure><img src="foto-salao-telao.jpg" alt="Telão de LED interno de 150 m² com quatro transmissões" width="1900" height="1266" loading="lazy" decoding="async"><figcaption>Telão interno<small>150 m² de LED, com até 4 jogos ao mesmo tempo</small></figcaption></figure>
-        <figure><img src="https://bardamassa.com.br/foto-telao-externo.jpg" alt="Esplanada com o telão externo e a fachada do Bar da Massa" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Telão externo<small>Na Esplanada, para ver o jogo ao ar livre</small></figcaption></figure>
+        <figure><img src="foto-salao-telao.jpg" srcset="foto-salao-telao-m.jpg 900w, foto-salao-telao.jpg 1900w" sizes="(max-width:760px) 250px, 100vw" alt="Telão de LED interno de 150 m² com quatro transmissões" width="1900" height="1266" loading="lazy" decoding="async"><figcaption>Telão interno<small>150 m² de LED, com até 4 jogos ao mesmo tempo</small></figcaption></figure>
+        <figure><img src="https://bardamassa.com.br/foto-telao-externo.jpg" srcset="foto-telao-externo-m.jpg 900w, https://bardamassa.com.br/foto-telao-externo.jpg 1200w" sizes="(max-width:760px) 250px, 100vw" alt="Esplanada com o telão externo e a fachada do Bar da Massa" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Telão externo<small>Na Esplanada, para ver o jogo ao ar livre</small></figcaption></figure>
       </div>
       <a class="tour360" href="tour/" target="_blank" rel="noopener" aria-label="Abrir o tour virtual 360° do Bar da Massa">
-        <img src="foto-tour360.jpg" alt="Fachada do Bar da Massa e a Esplanada, vista do tour virtual 360°" width="2000" height="833" loading="lazy" decoding="async">
+        <img src="foto-tour360.jpg" srcset="foto-tour360-m.jpg 1100w, foto-tour360.jpg 2000w" sizes="(max-width:760px) 300px, 100vw" alt="Fachada do Bar da Massa e a Esplanada, vista do tour virtual 360°" width="2000" height="833" loading="lazy" decoding="async">
         <div class="tx">
           <p class="eyebrow">Tour virtual 360°</p>
           <h3>Entre antes de chegar</h3>
@@ -1049,10 +1109,10 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
       </div>
       </div>
       <div class="mosaic food">
-        <figure><img src="https://bardamassa.com.br/foto-petiscos.jpg" alt="Petiscos com chopp" width="1200" height="1800" loading="lazy" decoding="async"><figcaption>Petiscos</figcaption></figure>
-        <figure><img src="https://bardamassa.com.br/foto-burger.jpg" alt="Hambúrguer da casa" width="1200" height="1800" loading="lazy" decoding="async"><figcaption>Hambúrguer</figcaption></figure>
-        <figure><img src="https://bardamassa.com.br/foto-buffet.jpg" alt="Buffet do almoço" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Buffet liberado</figcaption></figure>
-        <figure><img src="https://bardamassa.com.br/foto-sobremesa.jpg" alt="Sobremesa com calda de chocolate" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Sobremesas</figcaption></figure>
+        <figure><img src="https://bardamassa.com.br/foto-petiscos.jpg" srcset="foto-petiscos-m.jpg 640w, https://bardamassa.com.br/foto-petiscos.jpg 1200w" sizes="(max-width:760px) 180px, 50vw" alt="Petiscos com chopp" width="1200" height="1800" loading="lazy" decoding="async"><figcaption>Petiscos</figcaption></figure>
+        <figure><img src="https://bardamassa.com.br/foto-burger.jpg" srcset="foto-burger-m.jpg 640w, https://bardamassa.com.br/foto-burger.jpg 1200w" sizes="(max-width:760px) 180px, 50vw" alt="Hambúrguer da casa" width="1200" height="1800" loading="lazy" decoding="async"><figcaption>Hambúrguer</figcaption></figure>
+        <figure><img src="https://bardamassa.com.br/foto-buffet.jpg" srcset="foto-buffet-m.jpg 640w, https://bardamassa.com.br/foto-buffet.jpg 1200w" sizes="(max-width:760px) 180px, 50vw" alt="Buffet do almoço" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Buffet liberado</figcaption></figure>
+        <figure><img src="https://bardamassa.com.br/foto-sobremesa.jpg" srcset="foto-sobremesa-m.jpg 640w, https://bardamassa.com.br/foto-sobremesa.jpg 1200w" sizes="(max-width:760px) 180px, 50vw" alt="Sobremesa com calda de chocolate" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Sobremesas</figcaption></figure>
       </div>
     </div>
   </section>
@@ -1097,7 +1157,7 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
   </section>
 
   <section class="eventband" id="eventos">
-    <img src="foto-plateia.jpg" alt="" width="2200" height="1466" loading="lazy" decoding="async">
+    <img src="foto-plateia.jpg" srcset="foto-plateia-m.jpg 900w, foto-plateia.jpg 2200w" sizes="(max-width:760px) 250px, 100vw" alt="" width="2200" height="1466" loading="lazy" decoding="async">
     <div class="wrap">
       <p class="eyebrow">Eventos e grupos</p>
       <h2>Seu evento no maior sports bar da América Latina</h2>
@@ -1151,7 +1211,7 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
         </div>
         <p class="access">Em dias de jogo e eventos, o horário pode mudar. Confira no <a class="tl" href="https://www.instagram.com/bardamassaoficial" target="_blank" rel="noopener">Instagram</a>.</p>
       </div>
-      <a class="fachada" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20da%20Massa%2C%20Avenida%20Oleg%C3%A1rio%20Maciel%2C%201516%2C%20Lourdes%2C%20Belo%20Horizonte" target="_blank" rel="noopener"><img src="foto-fachada.jpg" alt="Fachada do Bar da Massa e a Esplanada, na Av. Olegário Maciel" width="1800" height="1200" loading="lazy" decoding="async"><span>Abrir rota no mapa <b aria-hidden="true">→</b></span></a>
+      <a class="fachada" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20da%20Massa%2C%20Avenida%20Oleg%C3%A1rio%20Maciel%2C%201516%2C%20Lourdes%2C%20Belo%20Horizonte" target="_blank" rel="noopener"><img src="foto-fachada.jpg" srcset="foto-fachada-m.jpg 900w, foto-fachada.jpg 1800w" sizes="(max-width:760px) 250px, 100vw" alt="Fachada do Bar da Massa e a Esplanada, na Av. Olegário Maciel" width="1800" height="1200" loading="lazy" decoding="async"><span>Abrir rota no mapa <b aria-hidden="true">→</b></span></a>
     </div>
   </section>
 </main>
@@ -1574,6 +1634,20 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
   }
 
 
+  /* ---------- Menu do celular ---------- */
+  (function(){
+    var b = document.getElementById('burger'), m = document.getElementById('mmenu');
+    function set(on){
+      m.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu');
+      document.body.classList.toggle('menu-on', on);
+    }
+    b.addEventListener('click', function(){ set(m.hidden); });
+    m.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden){ set(false); b.focus(); } });
+    window.addEventListener('resize', function(){ if (window.innerWidth > 1060 && !m.hidden) set(false); });
+    document.getElementById('mtheme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
+  })();
+
   /* ---------- Voltar ao topo ---------- */
   (function(){
     var bt = document.getElementById('toTop');
@@ -1798,7 +1872,7 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
   }
 
   // Três camadas complementares: tipo E esporte E período
-  var HIVE_STEP = window.innerWidth >= 1360 ? 9 : 8, hiveLimit = HIVE_STEP;
+  var HIVE_STEP = window.innerWidth >= 1360 ? 9 : window.innerWidth <= 760 ? 5 : 8, hiveLimit = HIVE_STEP;
   function applyFilter(keep){
     if (!keep) hiveLimit = HIVE_STEP;
     var shown = 0, max = period === 'all' ? Infinity : PERIOD_DAYS[period];
