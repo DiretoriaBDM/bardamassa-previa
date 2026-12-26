@@ -854,6 +854,187 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
   .visit a:not(.fachada):not(.btn):not(.tl){display:inline-block;padding-block:8px}
   footer .wrap>a{padding-block:12px}
 }
+
+/* ===== Comercial 25/12: competições, chamadas, barra fixa, contagem ===== */
+.dk{display:none!important}:root[data-bdm="dark"] .dk{display:block!important}:root[data-bdm="dark"] .lt{display:none!important}
+.duel .dk{display:none!important}:root[data-bdm="dark"] .duel .dk{display:inline-block!important}
+:root[data-bdm="dark"] img.mono{filter:invert(1) grayscale(1) brightness(2)!important}
+/* botão principal sempre dourado, nos dois modos */
+.btn.solid,.ev .go:not(.off),.ev.t-sport .go:not(.off),.ev.t-house .go:not(.off),.ev.t-galobig .go:not(.off){background:#C4933D;border-color:#C4933D;color:#0F0F11}
+.btn.solid:hover,.ev .go:not(.off):hover,.ev.t-sport .go:not(.off):hover,.ev.t-house .go:not(.off):hover{background:#E3B566;border-color:#E3B566;color:#0F0F11}
+.seg button[aria-pressed="true"],#sports button[aria-pressed="true"]{background:#C4933D;border-color:#C4933D;color:#0F0F11}
+.seg button[aria-pressed="true"]:hover{color:#0F0F11}#sports button[aria-pressed="true"] .dot{background:#0F0F11}
+.it .c a:hover{background:#C4933D;border-color:#C4933D;color:#0F0F11}
+header.top .btn.hing{border-color:var(--line-strong);color:var(--fg);background:transparent}header.top .btn.hing:hover{background:transparent;border-color:var(--gold);color:var(--fg)}
+header.top nav.menu+.btn{margin-left:0}
+/* nota do Google */
+.nota{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;margin:0 0 14px;color:inherit}
+.nota .est{color:#E3B566;letter-spacing:1px;font-size:17px}.nota .qt{opacity:.75}.nota:hover strong{text-decoration:underline;text-underline-offset:3px}
+/* hoje no telão */
+.hoje{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;text-decoration:none;color:inherit;margin:0 0 22px}
+.hoje .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.hoje .lst{display:flex;flex-wrap:wrap;gap:8px}
+.hoje .hj{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border:1px solid rgba(255,255,255,.28);border-radius:4px;background:rgba(11,11,13,.45)}
+.hoje .hj small{font-weight:700;font-size:14px}.hoje .lgimg img{width:34px;height:34px;object-fit:contain;display:block}.hoje .crests{gap:3px}.hoje .crests img{width:30px;height:30px}.hoje .crests b{font-size:11px}
+.hoje:hover .hj{border-color:#E3B566}
+/* faixa de competições */
+.ligasec{padding-block:clamp(26px,2.6vw,44px)}
+.ligah{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin-bottom:18px}.ligah h2{font-size:clamp(34px,3.4vw,58px);margin:0}.ligah p{margin:0;color:var(--muted)}.ligah strong{color:var(--fg)}
+.ligas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+@media (min-width:1100px){.ligas{grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}}
+.cover .status{margin:0}.ev .go.off{white-space:normal;text-align:center}.hero-photo .ctas{margin-bottom:22px}.hero-photo .hoje{margin-bottom:0}
+.ligas button{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:16px 10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg);font-family:var(--body);cursor:pointer;transition:transform .15s,border-color .15s}
+.ligas button:hover{transform:translateY(-3px);border-color:var(--gold)}
+.ligas button[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.ligas .lgimg{height:78px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}.ligas .lgimg img{width:92px;height:78px;object-fit:contain}
+.ligas b{font-size:15px;line-height:1.2}.ligas small{font-size:13px;font-weight:700;color:var(--brass)}.ligas em{font-style:normal;font-size:12px;color:var(--muted)}
+.ligatag{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:12px 16px;border:1px solid var(--gold);border-radius:4px;background:var(--bg)}
+.ligatag button{font:700 14px var(--body);background:none;border:0;color:var(--fg);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+#hiveTop{scroll-margin-top:12px}
+/* logo da competição na capa e na lista */
+.cover .liga{position:absolute;inset:78px 10px 48px;display:flex;align-items:center;justify-content:center}
+.cover .liga img{width:min(132px,100%);height:100%;object-fit:contain;display:block}
+.th.lig{display:flex;align-items:center;justify-content:center;padding:4px!important}.th.lig img{width:100%;height:100%;object-fit:contain}
+.cover.has-liga,.cover.has-crests{min-height:236px}
+/* contagem regressiva */
+.cont{display:flex;gap:8px;margin-top:14px}.cont span{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:8px 8px 6px;border:1px solid var(--gold);border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cont b{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;letter-spacing:0}
+.bg-list>:not(:first-child) .cont{display:none}.bg-list:has(>:nth-child(2))>:first-child .cont{justify-content:center}
+/* chamada no fim das seções */
+.fecho{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:26px;padding:20px 24px;border:1px solid var(--gold);border-radius:4px;background:var(--bg)}
+.fecho strong{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(24px,2vw,34px);line-height:1}.fecho span{color:var(--muted)}
+.fb{display:flex;flex-wrap:wrap;gap:10px}#jogos .fecho{margin:0 0 32px}
+/* barra fixa do celular */
+.barra{display:none}
+@media (max-width:760px){
+  .barra{position:fixed;left:0;right:0;bottom:0;z-index:26;display:grid;grid-template-columns:1.9fr 1fr 1fr .8fr;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.14)}
+  .barra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:11px;font-weight:700;text-decoration:none;color:var(--fg)}
+  .barra svg{width:21px;height:21px}.barra .p{background:#C4933D;color:#0F0F11;font-size:15px;border-radius:4px}
+  .fab a{display:none!important}.fab{bottom:calc(76px + env(safe-area-inset-bottom,0px))}body.menu-on .barra{display:none}
+  footer .wrap{padding-bottom:110px}
+  .ligas{display:flex;overflow-x:auto;gap:10px;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:16px}.ligas::-webkit-scrollbar{display:none}
+  .ligas button{flex:0 0 124px;scroll-snap-align:start;padding:12px 8px}.ligas .lgimg{height:60px}.ligas .lgimg img{width:76px;height:60px}.ligas b{font-size:14px}
+  .fecho{padding:18px 16px}.fb{width:100%}.fb .btn{flex:1;text-align:center;padding:13px 10px;font-size:14px}
+  .hero-photo .ctas .btn{flex:1 1 40%}
+  .cont{justify-content:center}
+}
+@media (max-width:560px){.cover .liga{inset:82px 6px 10px}.cover .liga img{width:70px;height:70px}.cover.has-liga{min-height:176px}header.top .btn.hing{display:none}.nota{font-size:14px}}
+@media (min-width:1061px) and (max-width:1299px){header.top .btn.hing{display:none}}
+@media (min-width:561px) and (max-width:1060px){header.top .btn.hing{margin-left:auto!important}header.top .btn.hing+.btn{margin-left:0!important}}
+/* ===== Modo claro: tudo claro ===== */
+:root:not([data-bdm="dark"]) .onyx,:root:not([data-bdm="dark"]) .hero-photo{--bg:#FFFFFF;--panel:#F3F3F3;--line:#DEDEDE;--line-strong:#a8a8ae;--fg:#0F0F11;--muted:#5a5a61;--brass:#8a6527;--accent:#a65c00;--ink:#FFFFFF;--header:rgba(255,255,255,.95)}
+:root:not([data-bdm="dark"]) body::before{background:#fff}
+:root:not([data-bdm="dark"]) .onyx .logo .lg-p,:root:not([data-bdm="dark"]) .hero-photo .logo .lg-p{display:block!important}
+:root:not([data-bdm="dark"]) .onyx .logo .lg-b,:root:not([data-bdm="dark"]) .hero-photo .logo .lg-b{display:none!important}
+:root:not([data-bdm="dark"]) header.top.onyx{border-color:var(--line)}
+:root:not([data-bdm="dark"]) nav.menu a{color:#3c3c42}
+:root:not([data-bdm="dark"]) nav.menu a:hover{color:#0F0F11}
+:root:not([data-bdm="dark"]) header.top .btn.solid:hover{background:#E3B566;border-color:#E3B566}
+:root:not([data-bdm="dark"]) .burger{color:#0F0F11}
+:root:not([data-bdm="dark"]) .mmenu{background:#fff;color:#0F0F11}
+:root:not([data-bdm="dark"]) .mmenu nav a{color:#0F0F11;border-color:#e2e2e2}
+:root:not([data-bdm="dark"]) .mmenu nav a:hover,:root:not([data-bdm="dark"]) .mmenu nav a:active{color:#8a6527}
+:root:not([data-bdm="dark"]) .mcta .btn.ghost{color:#0F0F11;border-color:#a8a8ae}
+:root:not([data-bdm="dark"]) .hero-photo{background:#fff;color:#0F0F11}
+:root:not([data-bdm="dark"]) .hero-bg img{filter:none}
+:root:not([data-bdm="dark"]) .hero-bg::after{background:linear-gradient(90deg,#fff 0,rgba(255,255,255,.97) 34%,rgba(255,255,255,.72) 47%,rgba(255,255,255,0) 66%),linear-gradient(0deg,#fff 0,rgba(255,255,255,.96) 15%,rgba(255,255,255,0) 30%)}
+:root:not([data-bdm="dark"]) .hero-photo .logo-hero svg{filter:none}
+:root:not([data-bdm="dark"]) .hero-photo .status{color:#5a5a61}
+:root:not([data-bdm="dark"]) .hero-photo .status.open{color:#1f8f3d}
+:root:not([data-bdm="dark"]) .hero-photo .claim span{box-shadow:none}
+:root:not([data-bdm="dark"]) .hero-photo .tagline{color:#8a6527}
+:root:not([data-bdm="dark"]) .hero-photo .lede{color:#2f2f35}
+:root:not([data-bdm="dark"]) .hero-photo .lede a{color:#0F0F11}
+:root:not([data-bdm="dark"]) .hero-photo .nextgame .k,:root:not([data-bdm="dark"]) .hero-photo .nextgame:hover .v{color:#8a6527}
+:root:not([data-bdm="dark"]) .hero-photo .nextgame .w{color:#5a5a61}
+:root:not([data-bdm="dark"]) .nextgame .crests b,:root:not([data-bdm="dark"]) .th.duo .crests b,:root:not([data-bdm="dark"]) .bg-duo .crests b,:root:not([data-bdm="dark"]) .cover .crests.big b{color:#8a6527}
+:root:not([data-bdm="dark"]) .hero-photo .btn{border-color:#0F0F11}
+:root:not([data-bdm="dark"]) .hero-photo .btn.solid{border-color:#C4933D;background:#C4933D}
+:root:not([data-bdm="dark"]) .hero-photo .btn.solid:hover{background:#E3B566;border-color:#E3B566}
+:root:not([data-bdm="dark"]) .hero-photo .btn.ghost{color:#0F0F11;background:rgba(255,255,255,.7)}
+:root:not([data-bdm="dark"]) .hero-photo .btn.ghost:hover{background:#0F0F11;color:#fff}
+:root:not([data-bdm="dark"]) .hero-photo .scoreboard{border-color:#d9d9d9}
+:root:not([data-bdm="dark"]) .hero-photo .scoreboard dl{border-color:#d9d9d9}
+:root:not([data-bdm="dark"]) .hero-photo .scoreboard .big{color:#8a6527}
+:root:not([data-bdm="dark"]) .hero-photo .scoreboard .cap,:root:not([data-bdm="dark"]) .hero-photo .scoreboard dd{color:#4b4b52}
+:root:not([data-bdm="dark"]) .nota .est{color:#C4933D}
+:root:not([data-bdm="dark"]) .hoje .hj{background:rgba(255,255,255,.9);border-color:#d4d4d8}
+:root:not([data-bdm="dark"]) .nextgame .crests img,:root:not([data-bdm="dark"]) .bg-duo .crests img,:root:not([data-bdm="dark"]) .th.duo .crests img,:root:not([data-bdm="dark"]) .cover .crest,:root:not([data-bdm="dark"]) .cover .crests.big img,:root:not([data-bdm="dark"]) .cover .crests.big img:not(.low){filter:none}
+:root:not([data-bdm="dark"]) .stripes{background:repeating-linear-gradient(90deg,#e4e4e6 0 22px,#fff 22px 44px)}
+:root:not([data-bdm="dark"]) .mosaic figure:has(figcaption)::after{display:none}
+:root:not([data-bdm="dark"]) .mosaic figcaption{left:0;bottom:0;right:auto;max-width:92%;background:#fff;color:#0F0F11;text-shadow:none;padding:12px 18px 8px 14px;border-top-right-radius:4px}
+:root:not([data-bdm="dark"]) .mosaic figcaption small{color:#5a5a61;opacity:1}
+:root:not([data-bdm="dark"]) .bigdays{background:#F3F3F3;color:#0F0F11}
+:root:not([data-bdm="dark"]) .bigdays h2,:root:not([data-bdm="dark"]) .bg-card h3{color:#0F0F11}
+:root:not([data-bdm="dark"]) .bigdays .eyebrow{color:#8a6527}
+:root:not([data-bdm="dark"]) .bigdays::after{background:repeating-linear-gradient(90deg,#0F0F11 0 22px,transparent 22px 44px);opacity:.03}
+:root:not([data-bdm="dark"]) .bg-card{background:#fff;border-color:#dedede;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+:root:not([data-bdm="dark"]) .bg-list:has(>:nth-child(2))>:first-child{background:#fff;border-color:#C4933D}
+:root:not([data-bdm="dark"]) .bg-list:has(>:nth-child(2))>:first-child::before{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.97)),url(https://bardamassa.com.br/foto-setor-tribuna.jpg) center/cover}
+:root:not([data-bdm="dark"]) .bg-cta .go.off{color:#3c3c42;border-color:#b9b9bf}
+:root:not([data-bdm="dark"]) .gameday{background:#F3F3F3;color:#0F0F11;border-color:#dedede}
+:root:not([data-bdm="dark"]) .gameday::before{background:linear-gradient(0deg,rgba(243,243,243,.98) 30%,rgba(243,243,243,.86))}
+:root:not([data-bdm="dark"]) .gameday p{color:#3c3c42}
+:root:not([data-bdm="dark"]) .gameday p strong,:root:not([data-bdm="dark"]) .gameday p a{color:#0F0F11}
+:root:not([data-bdm="dark"]) .gameday .ball{color:#8a6527}
+:root:not([data-bdm="dark"]) .it .th,:root:not([data-bdm="dark"]) .it .th[class*="sp-"],:root:not([data-bdm="dark"]) .it .th.cv-galo{--cbg:#f1f1f2;background:#f1f1f2;color:color-mix(in srgb,var(--c,#8a6527) 85%,#000)}
+:root:not([data-bdm="dark"]) .ev .cover,:root:not([data-bdm="dark"]) .ev.t-sport .cover,:root:not([data-bdm="dark"]) .ev.t-house .cover,:root:not([data-bdm="dark"]) .ev.t-galo .cover,:root:not([data-bdm="dark"]) .ev.t-galobig .cover{--cbg:#f4f4f5;background:linear-gradient(155deg,#fbfbfb,#ececee);color:color-mix(in srgb,var(--c,#8a6527) 85%,#000);border-right:1px solid #e4e4e6}
+:root:not([data-bdm="dark"]) .cover .status,:root:not([data-bdm="dark"]) .cover .status.on{background:#fff;color:#0F0F11;box-shadow:0 0 0 1px #dcdce0}
+:root:not([data-bdm="dark"]) .ev.t-galo .cover .hex,:root:not([data-bdm="dark"]) .ev.t-galobig .cover .hex{background:#C4933D;color:#0F0F11}
+:root:not([data-bdm="dark"]) .ev.t-galobig,:root:not([data-bdm="dark"]) #agenda .ev.t-galobig{background:#fff;color:#0F0F11}
+:root:not([data-bdm="dark"]) .ev.t-galobig .meta,:root:not([data-bdm="dark"]) .ev.t-galobig .music{color:#5a5a61}
+:root:not([data-bdm="dark"]) .ev.t-galobig .go.off{color:#3c3c42;border-color:#b9b9bf}
+:root:not([data-bdm="dark"]) .sector{background:#fff;aspect-ratio:auto;border:1px solid #dedede;display:flex;flex-direction:column}
+:root:not([data-bdm="dark"]) .sector img{position:static;height:auto;aspect-ratio:4/3;flex:none}
+:root:not([data-bdm="dark"]) .sector::after{display:none}
+:root:not([data-bdm="dark"]) .sector .sb{margin:0;padding:16px 18px 20px}
+:root:not([data-bdm="dark"]) .sector p{color:#5a5a61}
+:root:not([data-bdm="dark"]) .sector.cam h3{color:#8a6527}
+:root:not([data-bdm="dark"]) .sector.cam{border-color:#C4933D;box-shadow:inset 0 0 0 1px #C4933D}
+:root:not([data-bdm="dark"]) #jogos{--bg:#F3F3F3}
+:root:not([data-bdm="dark"]) #jogos .fecho{background:#fff}
+:root:not([data-bdm="dark"]) #jogos .notes p{color:#5a5a61}
+:root:not([data-bdm="dark"]) .tour360{background:#fff;color:#0F0F11;border:1px solid #dedede}
+:root:not([data-bdm="dark"]) .tour360::before{background:linear-gradient(90deg,#fff 0,rgba(255,255,255,.95) 34%,rgba(255,255,255,0) 66%)}
+:root:not([data-bdm="dark"]) .tour360 h3{color:#0F0F11}
+:root:not([data-bdm="dark"]) .tour360 p.d{color:#2f2f35}
+:root:not([data-bdm="dark"]) .tour360 .eyebrow{color:#8a6527}
+:root:not([data-bdm="dark"]) .tour360 .btn,:root:not([data-bdm="dark"]) .tour360:hover .btn{background:#C4933D;border-color:#C4933D;color:#0F0F11}
+:root:not([data-bdm="dark"]) .feat:has(.n){background:#F3F3F3;color:#0F0F11}
+:root:not([data-bdm="dark"]) .feat:has(.n) p{color:#5a5a61}
+:root:not([data-bdm="dark"]) .feat .n{color:#8a6527}
+:root:not([data-bdm="dark"]) .action{background:#F3F3F3;color:#0F0F11}
+:root:not([data-bdm="dark"]) .action p{color:#5a5a61}
+:root:not([data-bdm="dark"]) .action .btn.ghost{border-color:#0F0F11;color:#0F0F11}
+:root:not([data-bdm="dark"]) .action .btn.ghost:hover{background:#0F0F11;color:#fff}
+:root:not([data-bdm="dark"]) .action.primary{background:#C4933D}
+:root:not([data-bdm="dark"]) .action.primary p{color:#1d1a12}
+:root:not([data-bdm="dark"]) .action.primary .btn.solid{background:#fff;border-color:#fff;color:#0F0F11}
+:root:not([data-bdm="dark"]) .eventband{background:#fff;color:#0F0F11}
+:root:not([data-bdm="dark"]) .eventband h2{color:#0F0F11}
+:root:not([data-bdm="dark"]) .eventband p{color:#2f2f35}
+:root:not([data-bdm="dark"]) .eventband .eyebrow{color:#8a6527}
+:root:not([data-bdm="dark"]) .eventband::before{background:linear-gradient(90deg,#fff 0,rgba(255,255,255,.95) 34%,rgba(255,255,255,.05) 74%)}
+:root:not([data-bdm="dark"]) .fab a{background:#fff;color:#0F0F11;border:1px solid #c9c9ce}
+:root:not([data-bdm="dark"]) .fab a.alt{background:#C4933D;color:#0F0F11;border-color:#C4933D}
+:root:not([data-bdm="dark"]) footer.onyx{border-color:#dedede;background:#fff}
+:root:not([data-bdm="dark"]) .hcard .himg{background:#ececee}
+@media (max-width:820px){:root:not([data-bdm="dark"]) .hero-bg::after{background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 56vw,rgba(255,255,255,.9) 84vw,#fff 104vw)}
+:root:not([data-bdm="dark"]) .hero-photo .status{background:rgba(255,255,255,.94)}}
+@media (min-width:561px) and (max-width:820px){:root:not([data-bdm="dark"]) .hero-bg::after{background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 50vw,rgba(255,255,255,.95) 68vw,#fff 80vw)}}
+@media (max-width:760px){:root:not([data-bdm="dark"]) .tour360::before{background:linear-gradient(0deg,#fff 0,rgba(255,255,255,.96) 44%,rgba(255,255,255,0) 72%)}
+:root:not([data-bdm="dark"]) .eventband::before{background:rgba(255,255,255,.9)}
+:root:not([data-bdm="dark"]) .sector-grid>*,:root:not([data-bdm="dark"]) .sector.cam{aspect-ratio:auto}
+:root:not([data-bdm="dark"]) .mosaic figcaption{padding:9px 12px 6px 10px}}
+/* ===== Modo escuro: tudo escuro ===== */
+:root[data-bdm="dark"] .fab button{background:#1a1a1e;color:#fff;border-color:rgba(255,255,255,.35)}
+:root[data-bdm="dark"] .fab a{background:#1a1a1e;color:#fff}
+:root[data-bdm="dark"] .fab a.alt{background:#C4933D;color:#0F0F11}
+:root[data-bdm="dark"] .stripes{background:repeating-linear-gradient(90deg,#2a2a2e 0 22px,#0F0F11 22px 44px)}
+:root[data-bdm="dark"] .action .btn.ghost:hover,:root[data-bdm="dark"] .hero-photo .btn.ghost:hover,:root[data-bdm="dark"] .btn.ghost:hover{background:#2a2a30;color:#fff}
+:root[data-bdm="dark"] .ligas button{background:#18181b}
+:root[data-bdm="dark"] .action.primary .btn.solid{background:#0F0F11;border-color:#0F0F11;color:#fff}
+:root[data-bdm="dark"] .hero-photo .btn.solid:hover,:root[data-bdm="dark"] header.top .btn.solid:hover,:root[data-bdm="dark"] .tour360:hover .btn{background:#E3B566;border-color:#E3B566}
 </style>
 
 <header class="top onyx">
@@ -868,7 +1049,8 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
       <a href="#duvidas">Dúvidas</a>
       <a href="#visite">Como chegar</a>
     </nav>
-    <a class="btn solid sm" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">Ingressos</a>
+    <a class="btn ghost sm hing" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">Ingressos</a>
+    <a class="btn solid sm" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a>
     <button type="button" class="theme" id="themeToggle" aria-label="Alternar modo claro e escuro" title="Alternar modo claro e escuro">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
     </button>
@@ -915,13 +1097,15 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
         <p class="claim"><span>O maior telão de LED indoor da América Latina</span></p>
         <h1 class="hero-logo"><span class="logo logo-hero" aria-hidden="true"><svg class="lg-p" viewBox="20 794 2960 1495" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill-rule="nonzero" fill="#000" d="M 513.11 1222.58 L 513.11 1178.96 L 687.60 1178.96 C 702.14 1178.96 709.41 1186.24 709.41 1200.77 C 709.41 1215.32 702.14 1222.58 687.60 1222.58 Z M 513.11 968.11 L 687.60 968.11 C 702.14 968.11 709.41 975.39 709.41 989.92 C 709.41 1004.46 702.14 1011.73 687.60 1011.73 L 513.11 1011.73 Z M 891.18 1226.23 C 891.18 1165.87 872.27 1122.25 833.74 1095.35 C 872.27 1068.45 891.18 1024.82 891.18 964.48 C 891.18 854.69 828.65 800.89 702.14 800.89 L 331.35 800.89 L 331.35 1389.81 L 702.14 1389.81 C 828.65 1389.81 891.18 1336.01 891.18 1226.23 "/><path fill-rule="nonzero" fill="#000" d="M 1053.26 1029.91 L 1080.89 1157.15 L 1025.63 1157.15 Z M 975.46 1389.81 L 1005.27 1251.67 L 1101.25 1251.67 L 1131.05 1389.81 L 1227.75 1389.81 L 1102.70 800.89 L 1003.82 800.89 L 878.76 1389.81 Z M 975.46 1389.81 "/><path fill-rule="nonzero" fill="#000" d="M 1338.96 895.40 L 1439.29 895.40 C 1484.37 895.40 1498.91 932.49 1498.91 971.02 C 1498.91 1010.29 1484.37 1048.08 1439.29 1048.08 L 1338.96 1048.08 Z M 1434.94 1195.68 L 1494.55 1389.81 L 1593.43 1389.81 L 1514.91 1178.24 C 1508.37 1160.78 1501.09 1147.69 1492.37 1136.79 C 1559.99 1118.62 1593.43 1063.37 1593.43 971.02 C 1593.43 856.87 1542.53 800.89 1439.29 800.89 L 1244.44 800.89 L 1244.44 1389.81 L 1338.96 1389.81 L 1338.96 1142.60 L 1374.58 1142.60 C 1410.21 1142.60 1423.30 1157.87 1434.94 1195.68 "/><path fill-rule="nonzero" fill="#000" d="M 1961.26 968.11 L 2047.06 968.11 C 2102.32 968.11 2157.57 1002.29 2157.57 1094.62 C 2157.57 1179.69 2102.32 1222.58 2047.06 1222.58 L 1961.26 1222.58 Z M 2339.34 1094.62 C 2339.34 880.87 2208.47 800.89 2047.06 800.89 L 1779.50 800.89 L 1779.50 1389.81 L 2047.06 1389.81 C 2208.47 1389.81 2339.34 1301.11 2339.34 1094.62 "/><path fill-rule="nonzero" fill="#000" d="M 2494.15 1029.91 L 2521.78 1157.15 L 2466.52 1157.15 Z M 2446.16 1251.67 L 2542.14 1251.67 L 2571.95 1389.81 L 2668.64 1389.81 L 2543.59 800.89 L 2444.71 800.89 L 2319.66 1389.81 L 2416.35 1389.81 Z M 2446.16 1251.67 "/><path fill-rule="nonzero" fill="#000" d="M 528.86 1859.55 L 408.16 1467.23 L 26.90 1467.23 L 26.90 2282.04 L 278.39 2282.04 L 278.39 1887.72 L 399.10 2282.04 L 657.62 2282.04 L 778.34 1887.72 L 778.34 2282.04 L 1029.82 2282.04 L 1029.82 1467.23 L 648.57 1467.23 Z M 528.86 1859.55 "/><path fill-rule="nonzero" fill="#000" d="M 1256.08 1960.14 L 1294.30 1784.10 L 1332.52 1960.14 Z M 1225.89 1467.23 L 1052.87 2282.04 L 1186.67 2282.04 L 1227.91 2090.91 L 1360.70 2090.91 L 1401.94 2282.04 L 1535.72 2282.04 L 1362.71 1467.23 Z M 1225.89 1467.23 "/><path fill-rule="nonzero" fill="#000" d="M 1761.02 1598.01 C 1821.37 1598.01 1870.67 1635.23 1870.67 1715.70 L 2001.43 1715.70 C 2001.43 1568.84 1928.00 1467.23 1764.03 1467.23 C 1604.10 1467.23 1518.58 1564.81 1518.58 1701.61 C 1518.58 1937.00 1870.67 1921.92 1870.67 2060.74 C 1870.67 2121.09 1819.36 2151.27 1759.01 2151.27 C 1698.65 2151.27 1649.36 2114.05 1649.36 2033.57 L 1518.58 2033.57 C 1518.58 2180.44 1592.02 2282.04 1755.98 2282.04 C 1915.93 2282.04 2001.43 2184.46 2001.43 2047.66 C 2001.43 1799.19 1649.36 1828.37 1649.36 1688.53 C 1649.36 1628.18 1700.67 1598.01 1761.02 1598.01 "/><path fill-rule="nonzero" fill="#000" d="M 2155.31 1688.53 C 2155.31 1628.18 2206.61 1598.01 2266.96 1598.01 C 2327.32 1598.01 2376.61 1635.23 2376.61 1715.70 L 2507.38 1715.70 C 2507.38 1568.84 2433.94 1467.23 2269.98 1467.23 C 2110.04 1467.23 2024.53 1564.81 2024.53 1701.61 C 2024.53 1937.00 2376.61 1921.92 2376.61 2060.74 C 2376.61 2121.09 2325.31 2151.27 2264.96 2151.27 C 2204.59 2151.27 2155.31 2114.05 2155.31 2033.57 L 2024.53 2033.57 C 2024.53 2180.44 2097.96 2282.04 2261.92 2282.04 C 2421.88 2282.04 2507.38 2184.46 2507.38 2047.66 C 2507.38 1799.19 2155.31 1828.37 2155.31 1688.53 "/><path fill-rule="nonzero" fill="#000" d="M 2693.44 1960.14 L 2731.66 1784.10 L 2769.89 1960.14 Z M 2800.07 1467.23 L 2663.26 1467.23 L 2490.24 2282.04 L 2624.03 2282.04 L 2665.28 2090.91 L 2798.06 2090.91 L 2839.30 2282.04 L 2973.08 2282.04 Z M 2800.07 1467.23 "/></svg><svg class="lg-b" viewBox="26 756 2948 1488" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 517.04 1182.38 L 517.04 1138.93 L 690.83 1138.93 C 705.32 1138.93 712.56 1146.18 712.56 1160.66 C 712.56 1175.14 705.32 1182.38 690.83 1182.38 Z M 517.04 928.92 L 690.83 928.92 C 705.32 928.92 712.56 936.17 712.56 950.65 C 712.56 965.13 705.32 972.37 690.83 972.37 L 517.04 972.37 Z M 893.61 1186.01 C 893.61 1125.90 874.77 1082.45 836.39 1055.66 C 874.77 1028.87 893.61 985.41 893.61 925.30 C 893.61 815.96 831.32 762.37 705.32 762.37 L 336.00 762.37 L 336.00 1348.94 L 705.32 1348.94 C 831.32 1348.94 893.61 1295.36 893.61 1186.01 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 1055.04 990.48 L 1082.56 1117.21 L 1027.51 1117.21 Z M 977.55 1348.94 L 1007.24 1211.35 L 1102.83 1211.35 L 1132.52 1348.94 L 1228.83 1348.94 L 1104.28 762.37 L 1005.79 762.37 L 881.24 1348.94 Z M 977.55 1348.94 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 1339.60 856.50 L 1439.53 856.50 C 1484.43 856.50 1498.92 893.44 1498.92 931.82 C 1498.92 970.93 1484.43 1008.58 1439.53 1008.58 L 1339.60 1008.58 Z M 1435.19 1155.59 L 1494.57 1348.94 L 1593.06 1348.94 L 1514.85 1138.21 C 1508.33 1120.83 1501.08 1107.79 1492.40 1096.93 C 1559.75 1078.83 1593.06 1023.80 1593.06 931.82 C 1593.06 818.12 1542.36 762.37 1439.53 762.37 L 1245.46 762.37 L 1245.46 1348.94 L 1339.60 1348.94 L 1339.60 1102.72 L 1375.08 1102.72 C 1410.57 1102.72 1423.61 1117.93 1435.19 1155.59 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 1959.43 928.92 L 2044.88 928.92 C 2099.92 928.92 2154.95 962.96 2154.95 1054.92 C 2154.95 1139.66 2099.92 1182.38 2044.88 1182.38 L 1959.43 1182.38 Z M 2336.00 1054.92 C 2336.00 842.03 2205.65 762.37 2044.88 762.37 L 1778.39 762.37 L 1778.39 1348.94 L 2044.88 1348.94 C 2205.65 1348.94 2336.00 1260.60 2336.00 1054.92 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 2490.19 990.48 L 2517.71 1117.21 L 2462.67 1117.21 Z M 2442.39 1211.35 L 2537.99 1211.35 L 2567.68 1348.94 L 2663.99 1348.94 L 2539.44 762.37 L 2440.94 762.37 L 2316.39 1348.94 L 2412.70 1348.94 Z M 2442.39 1211.35 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 532.73 1816.81 L 412.50 1426.06 L 32.77 1426.06 L 32.77 2237.62 L 283.25 2237.62 L 283.25 1844.87 L 403.49 2237.62 L 660.98 2237.62 L 781.21 1844.87 L 781.21 2237.62 L 1031.69 2237.62 L 1031.69 1426.06 L 651.96 1426.06 Z M 532.73 1816.81 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 1257.05 1917.00 L 1295.12 1741.67 L 1333.19 1917.00 Z M 1226.98 1426.06 L 1054.66 2237.62 L 1187.92 2237.62 L 1229 2047.25 L 1361.25 2047.25 L 1402.33 2237.62 L 1535.58 2237.62 L 1363.25 1426.06 Z M 1226.98 1426.06 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 1759.98 1556.32 C 1820.09 1556.32 1869.19 1593.38 1869.19 1673.53 L 1999.44 1673.53 C 1999.44 1527.26 1926.30 1426.06 1762.98 1426.06 C 1603.68 1426.06 1518.51 1523.25 1518.51 1659.51 C 1518.51 1893.96 1869.19 1878.93 1869.19 2017.20 C 1869.19 2077.31 1818.09 2107.37 1757.98 2107.37 C 1697.86 2107.37 1648.77 2070.30 1648.77 1990.14 L 1518.51 1990.14 C 1518.51 2136.43 1591.65 2237.62 1754.96 2237.62 C 1914.28 2237.62 1999.44 2140.43 1999.44 2004.17 C 1999.44 1756.69 1648.77 1785.75 1648.77 1646.48 C 1648.77 1586.37 1699.87 1556.32 1759.98 1556.32 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 2152.70 1646.48 C 2152.70 1586.37 2203.80 1556.32 2263.91 1556.32 C 2324.02 1556.32 2373.12 1593.38 2373.12 1673.53 L 2503.37 1673.53 C 2503.37 1527.26 2430.23 1426.06 2266.91 1426.06 C 2107.61 1426.06 2022.44 1523.25 2022.44 1659.51 C 2022.44 1893.96 2373.12 1878.93 2373.12 2017.20 C 2373.12 2077.31 2322.02 2107.37 2261.91 2107.37 C 2201.78 2107.37 2152.70 2070.30 2152.70 1990.14 L 2022.44 1990.14 C 2022.44 2136.43 2095.58 2237.62 2258.89 2237.62 C 2418.21 2237.62 2503.37 2140.43 2503.37 2004.17 C 2503.37 1756.69 2152.70 1785.75 2152.70 1646.48 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 2688.69 1917.00 L 2726.76 1741.67 L 2764.83 1917.00 Z M 2794.89 1426.06 L 2658.62 1426.06 L 2486.30 2237.62 L 2619.56 2237.62 L 2660.64 2047.25 L 2792.89 2047.25 L 2833.97 2237.62 L 2967.22 2237.62 Z M 2794.89 1426.06 "/></svg></span><span class="sr">Bar da Massa</span></h1>
         <p class="tagline">Todo jogo é em casa</p>
+        <a class="nota" href="https://share.google/WZ9gRr5jdPyuctLF1" target="_blank" rel="noopener"><span class="est" aria-hidden="true">★★★★★</span><strong>4,9 no Google</strong><span class="qt">187 avaliações</span></a>
         <p class="lede">O maior sports bar da América Latina, em Lourdes: <a href="#estrutura">telão de LED de 150 m²</a>, <a href="#jogos">arquibancada e camarote</a>, Chopp Brahma gelado e cozinha aberta todos os dias. Atleticano aqui está em casa. Quem vem com a gente também.</p>
-        <a class="nextgame" id="nextgame" href="#agenda" hidden><span class="k" id="ngLabel">Próximo jogo do Galo</span><span class="v" id="ngTitle"></span><span class="w" id="ngWhen"></span></a>
         <div class="ctas">
           <a class="btn solid" id="heroTicket" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">Comprar ingresso de jogo</a>
           <a class="btn ghost" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a>
           <a class="btn ghost" href="https://drive.google.com/file/d/1hqHA38wv0pZjnBODD_zX5GMTVFR5onuY/view?usp=sharing" target="_blank" rel="noopener">Ver cardápio</a>
         </div>
+        <a class="nextgame" id="nextgame" href="#agenda" hidden><span class="k" id="ngLabel">Próximo jogo do Galo</span><span class="v" id="ngTitle"></span><span class="w" id="ngWhen"></span></a>
+        <a class="hoje" id="hojeTelao" href="#programacao" hidden></a>
       </div>
       <aside class="scoreboard" aria-label="Números da casa">
         <div class="big">150<small>m²</small></div>
@@ -934,6 +1118,13 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
           <div><dt>7/7</dt><dd>Aberto todos os dias</dd></div>
         </dl>
       </aside>
+    </div>
+  </section>
+
+  <section class="ligasec" id="ligasSec" aria-labelledby="ligasT" hidden>
+    <div class="wrap">
+      <div class="ligah"><h2 id="ligasT">Passa tudo aqui</h2><p><strong><span id="ligasN"></span> competições</strong> na agenda. Toque na sua e veja os dias e horários.</p></div>
+      <div class="ligas" id="ligas"></div>
     </div>
   </section>
 
@@ -1025,15 +1216,18 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
         <div class="frow"><span class="flabel">Período</span>
           <div class="seg" role="group" aria-label="Filtrar por período. Clique de novo na opção marcada para ver tudo" id="periods">
             <button type="button" id="p-today" data-p="today" aria-pressed="false">Hoje</button>
-            <button type="button" id="p-week" data-p="week" aria-pressed="true">Essa semana</button>
+            <button type="button" id="p-week" data-p="week" aria-pressed="false">Essa semana</button>
             <button type="button" id="p-month" data-p="month" aria-pressed="false">Esse mês</button>
           </div>
-          <span class="fhint" id="periodHint">Clique de novo no período marcado para ver tudo</span>
+          <span class="fhint" id="periodHint">Mostrando toda a agenda</span>
         </div>
       </div>
+      <div id="hiveTop"></div>
+      <div class="ligatag" id="ligaTag" hidden></div>
       <div class="hive" id="hive"></div>
       <div class="hive-more" id="hiveMore" hidden><button type="button" class="btn ghost" id="hiveMoreBtn">Ver mais programação</button></div>
       <p class="hive-empty" id="hiveEmpty" hidden>Nada programado com esses filtros. Tente outro esporte ou amplie o período.</p>
+      <div class="fecho"><div><strong>Já escolheu o seu jogo?</strong><span>Garanta a mesa agora e chegue com lugar marcado.</span></div><div class="fb"><a class="btn solid" href="https://reserva.tagme.com.br/bar-da-massa" target=_blank rel=noopener>Reservar mesa</a><a class="btn ghost" href="https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa." target=_blank rel=noopener>Falar no WhatsApp</a></div></div>
       <p class="hive-note">Horários de Brasília. Datas e horários marcados "a confirmar" dependem da tabela oficial. Cada jogo do Galo mostra no card o que está incluído e a programação musical.</p>
     </div>
   </section>
@@ -1053,6 +1247,7 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
         <article class="sector"><img src="https://bardamassa.com.br/foto-setor-arquibancada.jpg" alt="Arquibancada com vista para o telão" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Arquibancada</h3><p>Degraus de estádio com vista privilegiada do telão de 150 m².</p></div></article>
         <article class="sector cam"><img src="https://bardamassa.com.br/foto-setor-camarote.jpg" alt="Camarote com vista para o telão de LED" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Camarote</h3><p>No alto, com vista exclusiva do telão de 150 m² e 4 TVs só para o Camarote.</p></div></article>
       </div>
+      <div class="fecho"><div><strong>O seu lugar na Massa</strong><span>Ingressos por setor para os jogos do Galo com venda aberta.</span></div><div class="fb"><a class="btn solid" href="https://ingressos.bardamassa.com.br" target=_blank rel=noopener>Garantir ingresso</a></div></div>
       <div class="notes">
         <p><strong>O que está incluído</strong>Cada jogo tem o seu formato: alguns incluem Open Food, e o Camarote pode ter Open Bar. Confira no card do jogo.</p>
         <p><strong>Couvert</strong>Cobrado em dias de jogo, eventos especiais e noites com música ao vivo.</p>
@@ -1114,6 +1309,7 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
         <figure><img src="https://bardamassa.com.br/foto-buffet.jpg" srcset="foto-buffet-m.jpg 640w, https://bardamassa.com.br/foto-buffet.jpg 1200w" sizes="(max-width:760px) 180px, 50vw" alt="Buffet do almoço" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Buffet liberado</figcaption></figure>
         <figure><img src="https://bardamassa.com.br/foto-sobremesa.jpg" srcset="foto-sobremesa-m.jpg 640w, https://bardamassa.com.br/foto-sobremesa.jpg 1200w" sizes="(max-width:760px) 180px, 50vw" alt="Sobremesa com calda de chocolate" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Sobremesas</figcaption></figure>
       </div>
+      <div class="fecho"><div><strong>Bateu a fome?</strong><span>Almoço, jantar e petiscos todos os dias, com jogo na tela.</span></div><div class="fb"><a class="btn solid" href="https://reserva.tagme.com.br/bar-da-massa" target=_blank rel=noopener>Reservar mesa</a><a class="btn ghost" href="https://drive.google.com/file/d/1hqHA38wv0pZjnBODD_zX5GMTVFR5onuY/view?usp=sharing" target=_blank rel=noopener>Ver cardápio</a></div></div>
     </div>
   </section>
 
@@ -1216,6 +1412,12 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
   </section>
 </main>
 
+<nav class="barra" aria-label="Ações rápidas">
+  <a class="p" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a>
+  <a href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6Z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg><span>Ingressos</span></a>
+  <a href="https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.8 1.7 3.6 3.6 4.4l1.2-1.1 1.7.8-.4 1.6c-3.6.2-6.9-3.1-6.7-6.7l1.6-.4.8 1.7z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20da%20Massa%2C%20Avenida%20Oleg%C3%A1rio%20Maciel%2C%201516%2C%20Lourdes%2C%20Belo%20Horizonte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Rota</span></a>
+</nav>
 <nav class="fab" aria-label="Atalhos">
   <button type="button" id="toTop" aria-label="Voltar ao topo" title="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
   <a href="https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa." target="_blank" rel="noopener" aria-label="WhatsApp comercial" title="WhatsApp comercial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.8 1.7 3.6 3.6 4.4l1.2-1.1 1.7.8-.4 1.6c-3.6.2-6.9-3.1-6.7-6.7l1.6-.4.8 1.7z" fill="currentColor" stroke="none"/></svg></a>
@@ -1413,7 +1615,8 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
     {d:'2027-01-21', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
     // Sex 22/01
     {d:'2027-01-22', t:'16h30', dur:115, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
-    {d:'2027-01-22', t:'16h45', dur:115, own:true, title:'Série A italiana e Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-22', t:'16h45', dur:115, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-22', t:'16h45', dur:115, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
     {d:'2027-01-22', t:'21h', label:'21h, 21h30, 22h e 23h', dur:270, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
     {d:'2027-01-22', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
     // Sáb 23/01
@@ -1634,6 +1837,17 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
   }
 
 
+  /* ---------- Contagem regressiva ---------- */
+  function contar(){
+    document.querySelectorAll('.cont[data-alvo]').forEach(function(c){
+      var s = Math.floor((new Date(c.dataset.alvo) - Date.now()) / 1000);
+      if (!(s > 0)){ c.hidden = true; return; }
+      var p = [[Math.floor(s/86400),'dias'],[Math.floor(s/3600)%24,'horas'],[Math.floor(s/60)%60,'min']];
+      c.innerHTML = p.map(function(y){ return '<span><b>'+String(y[0]).padStart(2,'0')+'</b>'+y[1]+'</span>'; }).join('');
+    });
+  }
+  setInterval(contar, 30000);
+
   /* ---------- Menu do celular ---------- */
   (function(){
     var b = document.getElementById('burger'), m = document.getElementById('mmenu');
@@ -1703,27 +1917,73 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
     return parts.length === 2 ? [parts[0].trim(), parts[1].trim()] : null;
   }
   // Galo em destaque: adversário dele, e Cruzeiro ou Flamengo em qualquer jogo, aparecem menores e em preto e branco
-  // Nas capas escuras usa a versão da ESPN para fundo escuro; se ela não existir, volta para a normal
-  function crestImg(name, other, claro){
-    var src = logoOf(name), dark = claro ? src : src.replace(/(espncdn.*\/(?:soccer|nba|nfl))\/500\//, '$1/500-dark/');
-    var low = !isGalo(name) && (isGalo(other) || /^(cruzeiro|flamengo)$/i.test(name));
-    return '<img src="'+dark+'"'+(dark === src ? '' : ' onerror="this.onerror=null;this.src=\''+src+'\'"')+' alt="" loading="lazy"'+(low ? ' class="low"' : '')+'>';
+  // Cada logo sai em duas versões (fundo claro e fundo escuro); o CSS mostra só a do modo escolhido
+  function duasLogos(src, dark, cls, alt){
+    var c = cls ? ' '+cls : '';
+    if (!dark || dark === src) return '<img src="'+src+'" alt="'+(alt || '')+'" loading="lazy"'+(cls ? ' class="'+cls+'"' : '')+'>';
+    return '<img class="lt'+c+'" src="'+src+'" alt="'+(alt || '')+'" loading="lazy">'
+      + '<img class="dk'+c+'" src="'+dark+'" alt="'+(alt || '')+'" loading="lazy" onerror="this.onerror=null;this.src=\''+src+'\'">';
+  }
+  function crestImg(name, other){
+    var src = logoOf(name), low = !isGalo(name) && (isGalo(other) || /^(cruzeiro|flamengo)$/i.test(name));
+    return duasLogos(src, src.replace(/(espncdn.*\/(?:soccer|nba|nfl))\/500\//, '$1/500-dark/'), low ? 'low' : '');
+  }
+  /* ---------- Logos das competições: usadas quando não há confronto definido ---------- */
+  var LL = 'https://a.espncdn.com/i/leaguelogos/soccer/', LT = 'https://a.espncdn.com/i/teamlogos/leagues/', WK = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
+  function lsoc(n, soClara){ return [LL+'500/'+n+'.png', soClara ? '' : LL+'500-dark/'+n+'.png']; }
+  // k = chave do filtro · n = nome na faixa · re = como a competição aparece no título ou no texto · l = [logo clara, logo escura]
+  var LIGAS = [
+    {k:'mineiro', n:'Campeonato Mineiro', re:/campeonato mineiro/i, l:lsoc(2360)},
+    {k:'copinha', n:'Copinha', re:/copinha/i, l:null},
+    {k:'brasileirao', n:'Brasileirão', re:/brasileir[aã]o/i, l:lsoc(85)},
+    {k:'copa-do-brasil', n:'Copa do Brasil', re:/copa do brasil/i, l:lsoc(528)},
+    {k:'libertadores', n:'Libertadores', re:/libertadores/i, l:lsoc(58)},
+    {k:'champions', n:'Champions League', re:/champions/i, l:lsoc(2)},
+    {k:'premier', n:'Premier League', re:/premier league/i, l:lsoc(23)},
+    {k:'laliga', n:'LaLiga', re:/la ?liga/i, l:lsoc(15)},
+    {k:'serie-a', n:'Série A italiana', re:/s[eé]rie a italiana|supercopa da it[aá]lia/i, l:lsoc(12)},
+    {k:'bundesliga', n:'Bundesliga', re:/bundesliga/i, l:lsoc(10)},
+    {k:'ligue1', n:'Ligue 1', re:/ligue 1/i, l:lsoc(9)},
+    {k:'fa-cup', n:'FA Cup', re:/fa cup/i, l:lsoc(40)},
+    {k:'copa-do-rei', n:'Copa do Rei', re:/copa do rei/i, l:lsoc(80)},
+    {k:'europa', n:'Europa League', re:/europa league/i, l:lsoc(2310)},
+    {k:'conference', n:'Conference League', re:/conference/i, l:lsoc(20296)},
+    {k:'copa-liga', n:'Copa da Liga Inglesa', re:/copa da liga inglesa|carabao/i, l:lsoc(41)},
+    {k:'nba', n:'NBA', re:/\bnba\b/i, l:[LT+'500/nba.png', LT+'500-dark/nba.png']},
+    {k:'nfl', n:'NFL', re:/\bnfl\b/i, l:[LT+'500/nfl.png', LT+'500-dark/nfl.png']},
+    {k:'ufc', n:'UFC', re:/\bufc\b/i, l:[LT+'500/ufc.png', '']},
+    {k:'ao', n:'Australian Open', re:/australian open/i, l:[WK+'b/b4/Australian_Open_Logo_2017.svg/250px-Australian_Open_Logo_2017.svg.png', '']},
+    {k:'f1', n:'Fórmula 1', re:/f[oó]rmula 1|\bf1\b/i, l:[WK+'2/2d/Formula_One_logo.svg/330px-Formula_One_logo.svg.png', '']},
+    {k:'eafc', n:'EAFC27', re:/eafc/i, l:[WK+'3/31/EA_Sports_FC_logo.svg/250px-EA_Sports_FC_logo.svg.png', ''], mono:true}
+  ];
+  function ligaOf(e){
+    if (!e || (e.kind !== 'sport' && e.kind !== 'galo')) return null;
+    for (var t = 0; t < 2; t++){
+      var s = t ? String(e.comp || '') : String(e.title || '');
+      for (var i = 0; i < LIGAS.length; i++) if (LIGAS[i].re.test(s)) return LIGAS[i];
+    }
+    return null;
+  }
+  function ligaImg(L){
+    if (!L) return '';
+    if (!L.l) return '<img src="'+GALO_CREST+'" alt="" loading="lazy">'; // Copinha: só acompanhamos os jogos do Galo
+    return duasLogos(L.l[0], L.l[1], L.mono ? 'mono' : '');
   }
   var semEscudo = {};
   function hasLogos(p){
     p.forEach(function(n){ if (!logoOf(n) && !semEscudo[n]){ semEscudo[n] = 1; console.warn('Falta cadastrar o escudo: '+n); } });
     return !!(logoOf(p[0]) && logoOf(p[1]));
   }
-  function crests(title, big, claro){
+  function crests(title, big){
     var p = duel(title);
     if (!p || !hasLogos(p)) return '';
-    return '<span class="crests'+(big ? ' big' : '')+'" aria-hidden="true">'+crestImg(p[0], p[1], claro)+'<b>x</b>'+crestImg(p[1], p[0], claro)+'</span>';
+    return '<span class="crests'+(big ? ' big' : '')+'" aria-hidden="true">'+crestImg(p[0], p[1])+'<b>x</b>'+crestImg(p[1], p[0])+'</span>';
   }
   // Confrontos citados dentro de um texto (ex.: "Hawks x 76ers e Mavericks x Spurs") ganham os escudos ao lado do nome
   function withCrests(text){
     return String(text || '').split(/( · e mais | · |, | e mais | e (?=[^·,]* x )|: )/).map(function(s){
       var p = / x /.test(s) ? duel(s) : null;
-      return p && hasLogos(p) ? '<span class="duel">'+crestImg(p[0], p[1], true)+esc(p[0])+' x '+esc(p[1])+crestImg(p[1], p[0], true)+'</span>' : esc(s);
+      return p && hasLogos(p) ? '<span class="duel">'+crestImg(p[0], p[1])+esc(p[0])+' x '+esc(p[1])+crestImg(p[1], p[0])+'</span>' : esc(s);
     }).join('');
   }
 
@@ -1764,7 +2024,7 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
         + '<div class="himg">'+(ev.imagem ? '<img src="'+esc(ev.imagem)+'" alt="" loading="lazy">' : '')
         +   '</div>'
         + '<div class="hb"><span class="hwhen">'+esc(WD[dt.getUTCDay()]+', '+dt.getUTCDate()+' '+MO[dt.getUTCMonth()]+' · '+twWhen(ev))+relTag(a.d, now)+'</span>'
-        +   crests(ev.titulo, false, true)
+        +   crests(ev.titulo)
         +   '<h4>'+vs(ev.titulo.split('|')[0].trim())+'</h4>'
         +   (ev.titulo.indexOf('|') > -1 ? '<span class="hsub">'+esc(ev.titulo.split('|').slice(1).join(' ').trim())+'</span>' : '')
         +   '<p>'+esc(TW_TEXTO[ev.id] || ev.resumo || '')+'</p>'
@@ -1785,7 +2045,7 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
 
   /* ---------- Colmeia: próximos eventos ---------- */
   var hive = document.getElementById('hive');
-  var filter = 'all', period = 'week', sport = null;
+  var filter = 'all', period = 'all', liga = null, sport = null;
   var PERIOD_DAYS = {today:0, week:6, month:30};
   function lastRegistered(now){
     var last = addDays(now.date, HOUSE_WEEKS*7);
@@ -1830,7 +2090,7 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
     if (e.soon) return '<span class="go off">Reservas em breve</span>';
     var gw2 = e.link ? null : inGaloWindow(e.d, e.start);
     if (gw2) return gw2.ticket ? '<a class="go" href="'+esc(gw2.ticket)+'" target="_blank" rel="noopener">Garanta seu ingresso <span aria-hidden="true">→</span></a>' : '<span class="go off">Reservas em breve</span>';
-    if (gw2 === false) return '<span class="go off">Chegue cedo e garanta seu lugar</span>';
+    if (gw2 === false) return '<span class="go off">É só chegar</span>';
     if (e.link) return '<a class="go" href="'+esc(e.link)+'" target="_blank" rel="noopener">'+esc(e.cta || 'Reservar mesa')+' <span aria-hidden="true">→</span></a>';
     return daysUntil(e.d, now) <= RESERVE_DAYS
       ? '<a class="go" href="'+TAGME+'" target="_blank" rel="noopener">Reservar mesa <span aria-hidden="true">→</span></a>'
@@ -1852,8 +2112,9 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
     var flag = isNext && !e.live ? '<span class="flag">Próximo jogo</span>' : '';
     var sp = spOf(e);
     var meta = [e.venue, e.tv ? 'Transmissão: '+e.tv : null].filter(Boolean).map(esc).join(' · ');
-    return '<article class="'+cls+' sp-'+sp+'" data-k="'+e.cat+'" data-s="'+(e.kind === 'galo' || e.kind === 'sport' ? sp : '')+'" data-days="'+daysUntil(e.d, now)+'">'
-      + '<div class="cover cv-'+artOf(e)+(crests(e.title) ? ' has-crests' : '')+'">'+ART.cover(artOf(e))+crests(e.title, true)+'<div class="shade"></div>'
+    var duo = crests(e.title, true), L = ligaOf(e), arte = duo ? duo : L ? '<span class="liga">'+ligaImg(L)+'</span>' : '';
+    return '<article class="'+cls+' sp-'+sp+'" data-l="'+(L ? L.k : '')+'" data-k="'+e.cat+'" data-s="'+(e.kind === 'galo' || e.kind === 'sport' ? sp : '')+'" data-days="'+daysUntil(e.d, now)+'">'
+      + '<div class="cover cv-'+artOf(e)+(duo ? ' has-crests' : arte ? ' has-liga' : '')+'">'+(arte || ART.cover(artOf(e)))+'<div class="shade"></div>'
       +   '<div class="hex"><b>'+(e.tbdDate ? '?' : day)+'</b><small>'+mo+'</small></div>'
       +   '<span class="status '+st.cls+'">'+st.txt+'</span>'
       + '</div>'
@@ -1877,7 +2138,7 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
     if (!keep) hiveLimit = HIVE_STEP;
     var shown = 0, max = period === 'all' ? Infinity : PERIOD_DAYS[period];
     hive.querySelectorAll('.ev').forEach(function(c){
-      var ok = (filter === 'all' || c.dataset.k === filter) && (!sport || c.dataset.s === sport) && (+c.dataset.days <= max);
+      var ok = (filter === 'all' || c.dataset.k === filter) && (!sport || c.dataset.s === sport) && (!liga || c.dataset.l === liga) && (+c.dataset.days <= max);
       if (ok) shown++;
       c.hidden = !ok || shown > hiveLimit;
     });
@@ -1914,18 +2175,21 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
         ? '<a class="go" href="'+esc(g.ticket)+'" target="_blank" rel="noopener">Comprar ingresso <span aria-hidden="true">→</span></a><small>Ingressos à venda por setor</small>'
         : '<span class="go off">Reservas em breve</span><small>'+esc(g.saleLabel || 'Siga o Instagram e saiba primeiro quando abrir')+'</small>';
       var duo = crests(e.title);
+      var alvo = !e.tbdDate && !e.live && g.t && n <= 45 ? ' data-alvo="'+e.d+'T'+hhmm(e.start).replace('h',':').replace(/:$/,':00').padStart(5,'0')+':00-03:00"' : '';
       return '<article class="bg-card'+(e.fin ? ' fin' : '')+'">'
         + (duo ? '<div class="bg-duo">'+duo+'</div>' : '<div class="bg-duo"><span class="crests"><img src="'+GALO_CREST+'" alt="Escudo do Galo"></span></div>')
         + '<div><div class="bg-when"><span>'+esc(date)+'</span>'+cd+'</div><h3>'+vs(e.title)+'</h3>'
-        + '<p class="bg-comp">'+esc(g.comp)+'</p>'+(meta ? '<p class="bg-meta">'+meta+'</p>' : '')+(g.note ? '<p class="bg-meta"><strong>'+esc(g.note)+'</strong></p>' : '')+'</div>'
+        + '<p class="bg-comp">'+esc(g.comp)+'</p>'+(meta ? '<p class="bg-meta">'+meta+'</p>' : '')+(g.note ? '<p class="bg-meta"><strong>'+esc(g.note)+'</strong></p>' : '')+(alvo ? '<div class="cont" role="timer"'+alvo+'></div>' : '')+'</div>'
         + '<div class="bg-cta">'+cta+'</div></article>';
     }).join('');
     sec.hidden = false;
+    contar();
   }
 
   function renderHive(now){
     var ev = upcoming(now);
     renderBig(now, ev);
+    renderLigas(now, ev);
     var firstGalo = -1;
     for (var i = 0; i < ev.length; i++){ if (ev[i].kind === 'galo'){ firstGalo = i; break; } }
     hive.innerHTML = ev.length
@@ -1963,7 +2227,7 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
       // clicar de novo na opção marcada limpa o período: sem restrições
       period = (period === b.dataset.p) ? 'all' : b.dataset.p;
       all.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.p === period ? 'true' : 'false'); });
-      document.getElementById('periodHint').textContent = period === 'all' ? 'Sem restrição de período: mostrando tudo o que está na agenda' : 'Clique de novo no período marcado para ver tudo';
+      document.getElementById('periodHint').textContent = period === 'all' ? 'Mostrando toda a agenda' : 'Clique de novo no período marcado para ver tudo';
       applyFilter();
     });
   });
@@ -1974,6 +2238,55 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
       applyFilter();
     });
   });
+
+  /* ---------- Faixa com todas as competições: mostra a próxima data e filtra a agenda ---------- */
+  function setLiga(k){
+    liga = k;
+    document.querySelectorAll('#ligas button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lg === k ? 'true' : 'false'); });
+    var tag = document.getElementById('ligaTag'), L = LIGAS.filter(function(y){ return y.k === k; })[0];
+    tag.hidden = !L;
+    if (L) tag.innerHTML = '<span>Mostrando só <strong>'+esc(L.n)+'</strong></span><button type="button">Ver tudo</button>';
+    if (L){ // zera os outros filtros para a competição aparecer inteira
+      filter = 'all'; sport = null; period = 'all';
+      document.querySelectorAll('#filters button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.f === 'all' ? 'true' : 'false'); });
+      document.querySelectorAll('#sports button,#periods button').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    }
+    applyFilter();
+  }
+  function hora(e){ var h = /\d{1,2}h(\d{2})?/.exec(e.t || ''); return h ? h[0] : (e.t || ''); }
+  function quando(e, now){
+    var dt = parse(e.d);
+    return (e.live ? 'Ao vivo agora' : e.d === now.date ? 'Hoje' : e.d === addDays(now.date,1) ? 'Amanhã' : WDS[dt.getUTCDay()]+' '+dt.getUTCDate()+'/'+String(dt.getUTCMonth()+1).padStart(2,'0'))
+      + (e.live ? '' : ' · '+(e.kind === 'galo' ? e.g.t || '' : hora(e)));
+  }
+  function renderLigas(now, ev){
+    var por = {};
+    ev.forEach(function(e){ var L = ligaOf(e); if (!L) return; (por[L.k] = por[L.k] || {L:L, e:e, dias:{}}).dias[e.d] = 1; });
+    var lista = LIGAS.filter(function(L){ return por[L.k]; }).map(function(L){ return por[L.k]; });
+    lista.sort(function(a,b){ return a.e.d < b.e.d ? -1 : a.e.d > b.e.d ? 1 : a.e.start - b.e.start; });
+    document.getElementById('ligasSec').hidden = !lista.length;
+    document.getElementById('ligasN').textContent = lista.length;
+    document.getElementById('ligas').style.setProperty('--n', lista.length > 8 ? Math.ceil(lista.length / 2) : lista.length);
+    document.getElementById('ligas').innerHTML = lista.map(function(o){
+      var n = Object.keys(o.dias).length;
+      return '<button type="button" data-lg="'+o.L.k+'" aria-pressed="'+(liga === o.L.k)+'"><span class="lgimg">'+ligaImg(o.L)+'</span><b>'+esc(o.L.n)+'</b><small>'+esc(quando(o.e, now))+'</small><em>'+n+(n === 1 ? ' data' : ' datas')+' na agenda</em></button>';
+    }).join('');
+    // "Hoje no telão": as logos do próximo dia com esporte, no topo do site
+    var esp = ev.filter(function(e){ return e.kind === 'sport' || e.kind === 'galo'; }), box = document.getElementById('hojeTelao');
+    if (!esp.length){ box.hidden = true; return; }
+    var d0 = esp[0].d, vistos = {}, itens = esp.filter(function(e){ return e.d === d0; }).filter(function(e){ var L = ligaOf(e), k = crests(e.title) ? e.title : L ? L.k : e.title; if (vistos[k]) return false; return vistos[k] = 1; }).slice(0, 5);
+    var dt = parse(d0);
+    box.innerHTML = '<span class="k">'+(d0 === now.date ? 'Hoje no telão' : d0 === addDays(now.date,1) ? 'Amanhã no telão' : WD[dt.getUTCDay()]+' no telão')+'</span><span class="lst">'
+      + itens.map(function(e){ return '<span class="hj">'+(crests(e.title) || '<span class="lgimg">'+ligaImg(ligaOf(e))+'</span>')+'<small>'+esc(e.live ? 'Agora' : hora(e))+'</small></span>'; }).join('')+'</span>';
+    box.hidden = false;
+  }
+  document.getElementById('ligas').addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if (!b) return;
+    var k = b.dataset.lg === liga ? null : b.dataset.lg;
+    setLiga(k); if (k) document.getElementById('hiveTop').scrollIntoView();
+  });
+  document.getElementById('ligaTag').addEventListener('click', function(ev){ if (ev.target.closest('button')) setLiga(null); });
+  ['filters','sports','periods'].forEach(function(id){ document.getElementById(id).addEventListener('click', function(){ if (liga) { liga = null; document.getElementById('ligaTag').hidden = true; document.querySelectorAll('#ligas button').forEach(function(b){ b.setAttribute('aria-pressed','false'); }); applyFilter(); } }); });
 
   /* ---------- Programação: hoje e semana ---------- */
   var daysEl = document.getElementById('days');
@@ -2022,8 +2335,8 @@ body.menu-on{overflow:hidden}body.menu-on .fab{display:none}
     if (it.e && (it.e.kind === 'galo' || it.e.kind === 'sport') && !it.e.t) t = '<span class="t tbd">Horário a confirmar</span>';
     var ak = it.art || artOf(it.e);
     var spk0 = it.sp || (it.art === 'musica' ? 'musica' : spOf(it.e));
-    var duo = it.e ? crests(it.title) : '';
-    var th = '<span class="th cv-'+ak+(ak === 'buffet' || ak === 'galo' ? '' : ' sp-'+spk0)+(duo ? ' duo' : '')+'">'+(duo || ART.thumb(ak))+'</span>';
+    var duo = it.e ? crests(it.title) : '', lg = !duo && it.e ? ligaImg(ligaOf(it.e)) : '';
+    var th = '<span class="th cv-'+ak+(ak === 'buffet' || ak === 'galo' ? '' : ' sp-'+spk0)+(duo ? ' duo' : lg ? ' lig' : '')+'">'+(duo || lg || ART.thumb(ak))+'</span>';
     var spk = it.art === 'buffet' ? '' : spk0;
     return '<li class="it '+it.tier+(spk ? ' sp-'+spk : '')+(done ? ' done' : '')+'">'+th+t
       + '<span class="n">'+vs(it.title)+'<small>'+(it.e && it.e.kind === 'sport' ? withCrests(it.sub) : esc(it.sub || ''))+'</small></span>'
