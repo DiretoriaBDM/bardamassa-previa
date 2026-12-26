@@ -1611,25 +1611,27 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
     return parts.length === 2 ? [parts[0].trim(), parts[1].trim()] : null;
   }
   // Galo em destaque: adversário dele, e Cruzeiro ou Flamengo em qualquer jogo, aparecem menores e em preto e branco
-  function crestImg(name, other){
+  // Nas capas escuras usa a versão da ESPN para fundo escuro; se ela não existir, volta para a normal
+  function crestImg(name, other, claro){
+    var src = logoOf(name), dark = claro ? src : src.replace(/(espncdn.*\/(?:soccer|nba|nfl))\/500\//, '$1/500-dark/');
     var low = !isGalo(name) && (isGalo(other) || /^(cruzeiro|flamengo)$/i.test(name));
-    return '<img src="'+logoOf(name)+'" alt="" loading="lazy"'+(low ? ' class="low"' : '')+'>';
+    return '<img src="'+dark+'"'+(dark === src ? '' : ' onerror="this.onerror=null;this.src=\''+src+'\'"')+' alt="" loading="lazy"'+(low ? ' class="low"' : '')+'>';
   }
   var semEscudo = {};
   function hasLogos(p){
     p.forEach(function(n){ if (!logoOf(n) && !semEscudo[n]){ semEscudo[n] = 1; console.warn('Falta cadastrar o escudo: '+n); } });
     return !!(logoOf(p[0]) && logoOf(p[1]));
   }
-  function crests(title, big){
+  function crests(title, big, claro){
     var p = duel(title);
     if (!p || !hasLogos(p)) return '';
-    return '<span class="crests'+(big ? ' big' : '')+'" aria-hidden="true">'+crestImg(p[0], p[1])+'<b>x</b>'+crestImg(p[1], p[0])+'</span>';
+    return '<span class="crests'+(big ? ' big' : '')+'" aria-hidden="true">'+crestImg(p[0], p[1], claro)+'<b>x</b>'+crestImg(p[1], p[0], claro)+'</span>';
   }
   // Confrontos citados dentro de um texto (ex.: "Hawks x 76ers e Mavericks x Spurs") ganham os escudos ao lado do nome
   function withCrests(text){
     return String(text || '').split(/( · e mais | · |, | e mais | e (?=[^·,]* x )|: )/).map(function(s){
       var p = / x /.test(s) ? duel(s) : null;
-      return p && hasLogos(p) ? '<span class="duel">'+crestImg(p[0], p[1])+esc(p[0])+' x '+esc(p[1])+crestImg(p[1], p[0])+'</span>' : esc(s);
+      return p && hasLogos(p) ? '<span class="duel">'+crestImg(p[0], p[1], true)+esc(p[0])+' x '+esc(p[1])+crestImg(p[1], p[0], true)+'</span>' : esc(s);
     }).join('');
   }
 
@@ -1670,7 +1672,7 @@ footer.onyx{border-color:rgba(255,255,255,.12)}
         + '<div class="himg">'+(ev.imagem ? '<img src="'+esc(ev.imagem)+'" alt="" loading="lazy">' : '')
         +   '</div>'
         + '<div class="hb"><span class="hwhen">'+esc(WD[dt.getUTCDay()]+', '+dt.getUTCDate()+' '+MO[dt.getUTCMonth()]+' · '+twWhen(ev))+relTag(a.d, now)+'</span>'
-        +   crests(ev.titulo)
+        +   crests(ev.titulo, false, true)
         +   '<h4>'+vs(ev.titulo.split('|')[0].trim())+'</h4>'
         +   (ev.titulo.indexOf('|') > -1 ? '<span class="hsub">'+esc(ev.titulo.split('|').slice(1).join(' ').trim())+'</span>' : '')
         +   '<p>'+esc(TW_TEXTO[ev.id] || ev.resumo || '')+'</p>'
