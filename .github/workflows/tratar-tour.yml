@@ -1,0 +1,33 @@
+name: Tratar imagens do tour (prévia)
+
+# Corrige a cor da Esplanada, põe a logo oficial na janela do telão que estava
+# sem sinal nas fotos e apaga pontos sem uso. Roda uma vez sobre as fotos originais.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tratar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet numpy opencv-python-headless
+      - run: python scripts/otimizar_tour.py tour
+      - name: Publicar
+        run: |
+          echo "Tamanho do tour: $(du -sh tour | cut -f1)"
+          git config user.name "Publicador do tour"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A tour
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git commit -q -m "Tour: cor da Esplanada, telão com a logo oficial e limpeza"
+          git pull --rebase -q origin main
+          git push origin HEAD:main
