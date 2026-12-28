@@ -50,8 +50,23 @@ jobs:
           echo "Tamanho do tour: $(du -sh tour | cut -f1)"
           git config user.name "Publicador do tour"
           git config user.email "actions@users.noreply.github.com"
+          git config http.postBuffer 157286400
+          # O GitHub recusa envio muito grande (erro 408): as fotos sobem em partes numa branch provisória
+          # e só no fim a main muda, de uma vez, com um commit só.
+          envia() { for t in 1 2 3 4; do git push -q "$@" && return 0; echo "Tentativa $t falhou"; sleep 20; done; return 1; }
+          BASE=$(git rev-parse HEAD)
+          ls tour/tiles | sort | split -l 20 - /tmp/parte-
+          for p in /tmp/parte-*; do
+            sed 's#^#tour/tiles/#' "$p" | git add -A --pathspec-from-file=-
+            git diff --cached --quiet && continue
+            git commit -q -m "Tour: envio em partes"
+            envia -f origin HEAD:refs/heads/tour-envio
+            echo "Enviado: $(basename "$p")"
+          done
           git add -A
+          git reset -q --soft "$BASE"
           if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
-          git commit -q -m "Tour: luz e cor novas, partida própria no telão do salão e do Camarote, telão em movimento"
+          git commit -q -m "Tour: luz e cor novas, partida própria no telão, setas juntas e atalho do Camarote"
           git pull --rebase -q origin main
-          git push origin HEAD:main
+          envia origin HEAD:main
+          git push -q origin --delete tour-envio || true
