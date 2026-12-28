@@ -5,7 +5,10 @@
 <title>Jornada do cliente</title>
 <meta name="claude:search" content="Protótipo de abertura em 3D para o site do Bar da Massa. A pessoa rola a página e um cliente de camisa listrada entra pela Esplanada, vira na Geral, passa pela Tribuna, vê a Arquibancada, sobe a escada atrás da adega e chega ao Camarote, com pequenos textos sobre a casa e botões que abrem o tour 360° no mesmo lugar. Site interativo com rolagem, scrollytelling em three.js, nas cores preto, branco e dourado.">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="preload" href="cena.bin?v=20261228b" as="fetch" crossorigin>
+<link rel="preload" href="gente.bin?v=20261228b" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap">
 <style>
@@ -17,21 +20,23 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk
 h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1;margin:0;text-wrap:balance}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
-.bt{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:700;text-decoration:none;border:2px solid var(--ink);white-space:nowrap}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink);white-space:nowrap;transition:transform .2s,background .2s,color .2s}
+.bt:hover{background:var(--ink);color:var(--bg)}.bt.ouro:hover{background:#d8a850;border-color:#d8a850;color:#121212}.bt:active{transform:scale(.97)}
 .bt.ouro{background:var(--ouro);border-color:var(--ouro);color:#121212}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:18px;padding:10px max(3.4vw,16px);background:color-mix(in srgb,var(--bg) 93%,transparent)}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:18px;padding:12px max(3.4vw,16px) 26px;pointer-events:none;background:linear-gradient(var(--bg) 0,color-mix(in srgb,var(--bg) 88%,transparent) 46%,color-mix(in srgb,var(--bg) 46%,transparent) 74%,transparent)}
+header>*{pointer-events:auto}
 header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit-mask:url(logo-branco.png) left/contain no-repeat;mask:url(logo-branco.png) left/contain no-repeat}
 .areas{display:flex;gap:4px;margin:0 auto}
 .areas button{font:500 15px "Space Grotesk",sans-serif;color:var(--mut);background:none;border:0;border-bottom:3px solid transparent;min-height:44px;padding:0 12px;cursor:pointer}
 .areas button[aria-current=true]{color:var(--ink);border-color:var(--ouro);font-weight:700}
 #modo{width:46px;height:46px;border:2px solid var(--linha);border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
 #agora{display:none;font:800 19px/1 "Big Shoulders Display",sans-serif;margin:0 auto}
-@media(max-width:900px){header{gap:10px;padding:7px 16px}header .logo{width:84px;height:43px}.areas{display:none}#agora{display:block}header .bt{padding:0 14px;min-height:44px}header .bt span{display:none}}
+@media(max-width:900px){header{gap:10px;padding:9px 16px 22px}header .logo{width:84px;height:43px}.areas{display:none}#agora{display:block}header .bt{padding:0 14px;min-height:44px}header .bt span{display:none}}
 @media(max-width:380px){#agora{display:none}#modo{margin-left:auto}}
 </style>
 <header>
@@ -53,27 +58,32 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
 .dica i{width:24px;height:38px;border:2px solid var(--ink);border-radius:14px;position:relative}
 .dica i::after{content:"";position:absolute;left:8px;top:6px;width:4px;height:8px;border-radius:2px;background:var(--ouro);animation:rola 1.5s infinite}
 @keyframes rola{70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
-.tx{position:absolute;left:0;top:0;width:290px;z-index:2;will-change:transform;visibility:hidden}
+.tx{position:absolute;left:0;top:0;width:clamp(196px,20vw,290px);z-index:2;will-change:transform;visibility:hidden}
 .tx h2{font-size:clamp(46px,4.6vw,76px);line-height:.92;margin-bottom:8px}
 .tx h3{font-size:clamp(27px,2.1vw,34px);margin-bottom:6px}
 .tx p{margin:0;color:var(--mut);max-width:26em}
-.tx.area{width:min(430px,84vw)}
-.tx.quadro{left:max(3.4vw,16px);top:auto;bottom:34px;background:var(--card);border-radius:6px;padding:20px 24px 22px;width:auto;max-width:400px}
+.tx:not(.quadro) p{color:color-mix(in srgb,var(--mut) 78%,var(--ink))}
+.tx.area{width:clamp(220px,25vw,430px)}
+#base{position:absolute;inset:auto 0 0;height:46%;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(to top,var(--bg) 6%,color-mix(in srgb,var(--bg) 72%,transparent) 42%,transparent)}
+.tx.quadro{left:max(3.4vw,16px);top:auto;bottom:38px;background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-radius:12px;padding:22px 28px 24px;width:auto;max-width:430px;box-shadow:0 18px 50px -18px rgba(0,0,0,.45);overflow:hidden}
+.tx.quadro::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ouro)}
 #carga{position:absolute;inset:auto 0 0;height:4px;background:var(--linha)}#carga b{display:block;height:100%;width:0;background:var(--ouro)}
-#lado{position:absolute;right:max(3.4vw,16px);top:88px;z-index:4;display:flex;gap:8px}
-#pular,#ver360{font:500 16px/1 "Space Grotesk",sans-serif;background:var(--card);color:var(--ink);border:0;border-radius:4px;padding:0 16px;min-height:44px;display:flex;align-items:center;gap:9px;cursor:pointer;text-decoration:none}
-#ver360{background:var(--ink);color:var(--bg);font-weight:700}
+#lado{position:absolute;right:max(3.4vw,16px);top:92px;z-index:4;display:flex;gap:8px}
+#pular,#ver360{font:500 15px/1 "Space Grotesk",sans-serif;background:color-mix(in srgb,var(--card) 76%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border:0;border-radius:999px;padding:0 18px;min-height:44px;display:flex;align-items:center;gap:9px;cursor:pointer;text-decoration:none}
+#ver360{background:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--bg);font-weight:700}
 .canto{text-decoration:none;position:absolute;left:0;top:0;z-index:2;visibility:hidden;border:0;background:none;padding:0;width:0;height:0;cursor:pointer;font:700 15px/1 "Space Grotesk",sans-serif}
 .canto i{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
-.canto i::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--ouro);border:4px solid #fff;box-shadow:0 0 0 2px #121212}
-.canto span{position:absolute;left:20px;top:-17px;height:34px;display:flex;align-items:center;white-space:nowrap;background:#121212;color:#fff;border-radius:4px;padding:0 12px}
+.canto i::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--ouro);border:3px solid #fff;box-shadow:0 0 0 0 rgba(224,166,60,.55),0 2px 10px rgba(0,0,0,.4);animation:pulsa 2.4s infinite}
+@keyframes pulsa{70%{box-shadow:0 0 0 14px rgba(224,166,60,0),0 2px 10px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 0 rgba(224,166,60,0),0 2px 10px rgba(0,0,0,.4)}}
+.canto span{position:absolute;left:20px;top:-17px;height:34px;display:flex;align-items:center;white-space:nowrap;background:rgba(14,14,15,.78);color:#fff;border-radius:999px;padding:0 14px}
 .canto.esq span{left:auto;right:20px}
+.canto span{transition:opacity .2s}.canto.mudo span{opacity:0}
 .canto:focus-visible{outline:0}.canto:focus-visible i{outline:3px solid var(--ouro)}
 #tour{position:fixed;inset:0;z-index:40;background:#0c0c0d}#tour[hidden]{display:none}
 #tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#fechaTour{position:absolute;left:12px;top:12px;z-index:2;font:700 16px/1 "Space Grotesk",sans-serif;background:var(--ouro);color:#121212;border:0;border-radius:4px;min-height:46px;padding:0 20px;cursor:pointer}
+#fechaTour{position:absolute;left:12px;top:12px;z-index:2;font:700 16px/1 "Space Grotesk",sans-serif;background:var(--ouro);color:#121212;border:0;border-radius:12px;min-height:46px;padding:0 20px;cursor:pointer}
 #trilha{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--ouro);transform-origin:left;transform:scaleX(0);z-index:4}
-@media(max-width:900px){
+@media(max-width:900px) and (max-aspect-ratio:6/5){
  #viagem{height:1600vh}
  #abre{inset:0 0 auto;transform:none;width:auto;padding:74px 16px 70px;background:linear-gradient(var(--bg) 76%,transparent)}
  #abre h1{font-size:clamp(54px,17vw,92px)}
@@ -82,8 +92,14 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
  #lado{top:auto;left:16px;right:16px;bottom:12px;justify-content:space-between}
  #pular,#ver360{padding:0 14px;font-size:15px}
  .canto span{font-size:14px;padding:0 10px}
- .tx{width:236px}.tx.area{width:300px}
+ .tx{width:236px}.tx.area{width:300px}#base{height:52%}
  .tx.quadro{width:auto;max-width:none;right:16px;bottom:66px;padding:16px 18px}
+}
+@media(max-height:540px) and (min-aspect-ratio:6/5){
+ header{padding:8px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}header .logo{width:74px;height:38px}#modo{width:42px;height:42px}header .bt{min-height:42px}
+ #abre{left:max(16px,env(safe-area-inset-left));top:57%;width:44vw}#abre h1{font-size:clamp(34px,12.5vh,62px)}#abre p{font-size:14px;margin:8px 0 10px}.dica{font-size:14px}.dica i{width:20px;height:31px}.dica i::after{left:6px}
+ #lado{top:62px;right:max(16px,env(safe-area-inset-right))}#pular,#ver360{min-height:40px;font-size:14px;padding:0 13px}
+ .tx.quadro{left:max(16px,env(safe-area-inset-left));bottom:18px;padding:11px 17px 13px;max-width:320px}.tx h2{font-size:33px;margin-bottom:4px}.tx h3{font-size:24px;margin-bottom:3px}.tx p{font-size:14px;line-height:1.38}
 }
 </style>
 <div id="viagem"><a id="inicio"></a>
@@ -94,12 +110,12 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
       <span class="dica"><i aria-hidden="true"></i>Role para entrar</span>
     </div>
     <div id="lado"><a id="ver360" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.6"/><path d="M12 2.5c2.6 0 4.6 4.2 4.6 9.5s-2 9.5-4.6 9.5-4.6-4.2-4.6-9.5 2-9.5 4.6-9.5z"/></svg>Ver em 360°</a><a id="pular" href="#mesa">Pular a caminhada</a></div>
-    <div id="carga"><b></b></div><div id="trilha"></div>
+    <div id="base"></div><div id="carga"><b></b></div><div id="trilha"></div>
   </div>
 </div>
 
 <style>
-#mesa{position:relative;z-index:5;background:var(--bg);padding:clamp(48px,7vw,110px) max(3.4vw,16px) 40px}
+#mesa{position:relative;z-index:5;background:var(--bg);padding:clamp(98px,9vw,130px) max(3.4vw,16px) 40px}
 #mesa .topo{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between}
 #mesa h2{font-size:clamp(48px,7vw,112px);line-height:.9;max-width:9em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -131,7 +147,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;bo
   </div>
   <footer><span>Protótipo da abertura. Daqui para baixo entram a agenda, os eventos, os setores e o cardápio do site atual.</span><span>@bardamassaoficial</span></footer>
 </section>
-<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
-<script type="module" src="./cena.js?v=202612262037"></script>
+<script type="importmap">{"imports":{"three":"./three.module.min.js","./luz.js":"./luz.js?v=20261228b","./gente.js":"./gente.js?v=20261228b","./pos.js":"./pos.js?v=20261228b"}}</script>
+<script type="module" src="./cena.js?v=20261228b"></script>
 </body>
 </html>
