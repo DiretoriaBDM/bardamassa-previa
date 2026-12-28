@@ -1,4 +1,5 @@
-"""Troca a imagem do telão interno pela mesma imagem em todos os pontos, na perspectiva certa e por trás do que está na frente."""
+"""Troca a imagem do telão interno pela mesma partida em todos os pontos (salão e Camarote), na perspectiva certa e por trás do que está na frente.
+geometria.json: posição de cada foto em relação ao telão. m<ponto>.png: onde o telão aparece. f<ponto>.png: hastes e grampos do vidro do Camarote, que perdem a cor da imagem antiga."""
 import cv2,numpy as np,json,os
 A=os.path.dirname(os.path.abspath(__file__))+'/telao/'
 G=json.load(open(A+'geometria.json')); c0,c1,RA=G['c']; D,EX,EZ=[np.array(G[k]) for k in ('D','ex','ez')]
@@ -23,4 +24,8 @@ def aplica(n,im,x,y,z):
     x1,x2=G['nos'][str(n)]['x']; un=707+(u-x1)*(1696-707)/(x2-x1)
     tx,ty=(un-60)/200*ST,(v-60)/200*ST; e=passo*ST/200; k=int(np.clip(round(np.log2(max(e,1))),0,3)); t=PIR[k]; f=2.**k
     r=cv2.remap(t,((tx+.5)/f-.5).astype(np.float32),((ty+.5)/f-.5).astype(np.float32),cv2.INTER_LINEAR if e>.7 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    if os.path.exists(f'{A}f{n}.png'):
+        h=cv2.remap(cv2.GaussianBlur(cv2.imread(f'{A}f{n}.png',0),(0,0),.9),(u-.5).astype(np.float32),(v-.5).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)[...,None]/255.; c_=im.astype(np.float32).min(2,keepdims=True)*.8; im=im*(1-h)+c_*h
+        # colunas de logos: o brilho em volta das letras fica sem azul
+        w=(np.clip((un-30)/12,0,1)*np.clip((266-un)/6,0,1)+np.clip((un-1487)/6,0,1)*np.clip((1735-un)/12,0,1))*np.clip((v-40)/12,0,1)*np.clip((800-v)/20,0,1); q=im.astype(np.float32); mx=q.max(2)+1e-3; k=(w*np.clip((q[...,0]-np.maximum(q[...,2],q[...,1]*.98))/mx/.035,0,1))[...,None]; im=q*(1-k)+(q@np.float32([.30,.45,.25]))[...,None]*k
     a=al[...,None]; return np.clip(im*(1-a)+r*a,0,255).astype(np.uint8)
