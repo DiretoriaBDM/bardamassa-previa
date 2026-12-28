@@ -1,8 +1,8 @@
 name: Tratar imagens do tour (prévia)
 
-# Parte sempre das fotos originais (Release tour-2026-12-25): padroniza a imagem do
-# telão interno, corrige PREMIUM no telão externo, tira o tom azul da Esplanada e
-# converte tudo para WebP. Se existir a pasta proximo/, ela entra junto (página nova).
+# Parte sempre das fotos originais (Release tour-2026-12-25): luz e cor, a mesma partida
+# no telão do salão e do Camarote, arte limpa no telão externo e conversão para WebP.
+# Pacotes pacote*.zip na raiz são abertos antes (scripts, página nova em proximo/, etc.).
 
 on:
   workflow_dispatch:
@@ -13,12 +13,19 @@ permissions:
 jobs:
   tratar:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Pacote enviado
-        run: if [ -f pacote.zip ]; then unzip -qo pacote.zip && rm pacote.zip; fi
+      - name: Pacotes enviados
+        run: |
+          for z in pacote*.zip; do
+            [ -f "$z" ] || continue
+            unzip -qo "$z"
+            rm "$z"
+          done
+          if [ -f apagar.txt ]; then while read -r f; do [ -n "$f" ] && rm -rf -- "$f"; done < apagar.txt; rm apagar.txt; fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,7 +40,7 @@ jobs:
           rm -rf tour/tiles tour/tratado.txt
           mv /tmp/orig/tour/tiles tour/tiles
           if [ -d proximo ]; then cp -r proximo/. tour/; rm -rf proximo; fi
-          rm -rf scripts/logo.png scripts/janelas.json scripts/__pycache__
+          rm -rf scripts/__pycache__
       - run: python scripts/otimizar_tour.py tour
       - name: Publicar
         run: |
@@ -45,6 +52,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
-          git commit -q -m "Tour: telão interno padronizado, PREMIUM corrigido e fotos mais leves"
+          git commit -q -m "Tour: luz e cor novas, partida própria no telão do salão e do Camarote, telão em movimento"
           git pull --rebase -q origin main
           git push origin HEAD:main
