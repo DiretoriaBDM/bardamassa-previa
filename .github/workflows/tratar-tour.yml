@@ -2,10 +2,21 @@ name: Tratar imagens do tour (prévia)
 
 # Parte sempre das fotos originais (Release tour-2026-12-25): luz e cor, a mesma partida
 # no telão do salão e do Camarote, arte limpa no telão externo e conversão para WebP.
-# Pacotes pacote*.zip na raiz são abertos antes (scripts, página nova em proximo/, etc.).
+# Pacotes pacote*.zip na raiz são abertos antes (scripts, página, fotos já tratadas, etc.).
+# As fotos novas da Arquibancada (pontos 201 a 207) chegam prontas, feitas por scripts/arquibancada.py: o robô guarda e devolve.
+# "Só abrir os pacotes" publica o que veio nos pacotes sem tratar as fotos de novo.
 
 on:
   workflow_dispatch:
+    inputs:
+      so_pacotes:
+        description: "Só abrir os pacotes (não tratar as fotos de novo)"
+        type: boolean
+        default: true
+      mensagem:
+        description: "O que mudou"
+        type: string
+        default: "Tour: fotos tratadas"
 
 permissions:
   contents: write
@@ -26,27 +37,37 @@ jobs:
             rm "$z"
           done
           if [ -f apagar.txt ]; then while read -r f; do [ -n "$f" ] && rm -rf -- "$f"; done < apagar.txt; rm apagar.txt; fi
+          if [ -d proximo ]; then cp -r proximo/. tour/; rm -rf proximo; fi
       - uses: actions/setup-python@v5
+        if: ${{ !inputs.so_pacotes }}
         with:
           python-version: "3.12"
       - run: pip install --quiet numpy opencv-python-headless
+        if: ${{ !inputs.so_pacotes }}
       - name: Fotos originais
+        if: ${{ !inputs.so_pacotes }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/orig
           gh release download tour-2026-12-25 --pattern "*.zip" --dir /tmp/orig
           unzip -q /tmp/orig/*.zip -d /tmp/orig
+          mkdir -p /tmp/novas
+          mv tour/tiles/node20[1-9] /tmp/novas/
           rm -rf tour/tiles tour/tratado.txt
           mv /tmp/orig/tour/tiles tour/tiles
-          if [ -d proximo ]; then cp -r proximo/. tour/; rm -rf proximo; fi
+          mv /tmp/novas/* tour/tiles/
           rm -rf scripts/__pycache__
       - run: python scripts/otimizar_tour.py tour
+        if: ${{ !inputs.so_pacotes }}
       - name: Publicar
+        env:
+          MENSAGEM: ${{ inputs.mensagem }}
         run: |
           rm -rf scripts/__pycache__
           test -z "$(find tour/tiles -name '*.jpg' | head -1)"
           test "$(find tour/tiles -name '*.webp' | wc -l)" -gt 9000
+          for n in $(grep -o '<panorama id="node[0-9]*"' tour/pano.xml | grep -o '[0-9]*'); do test -s "tour/tiles/node$n/cf_0/l_2/c_0/tile_0.webp" || { echo "Falta a foto do ponto $n"; exit 1; }; done
           echo "Tamanho do tour: $(du -sh tour | cut -f1)"
           git config user.name "Publicador do tour"
           git config user.email "actions@users.noreply.github.com"
@@ -66,7 +87,7 @@ jobs:
           git add -A
           git reset -q --soft "$BASE"
           if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
-          git commit -q -m "Tour: luz e cor novas, partida própria no telão, setas juntas e atalho do Camarote"
+          git commit -q -m "$MENSAGEM"
           git pull --rebase -q origin main
           envia origin HEAD:main
           git push -q origin --delete tour-envio || true
