@@ -2170,6 +2170,125 @@
     <media/>
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
+  <panorama id="node201">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node201/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
+      <level height="2470" predecode="0" preload="0" width="2470"/>
+      <level height="1235" predecode="0" preload="0" width="1235"/>
+      <level height="617" predecode="1" preload="1" width="617"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node201" source="" tags="Pano2VR8|mapa_interno" title="Arquibancada"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node202">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node202/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
+      <level height="2470" predecode="0" preload="0" width="2470"/>
+      <level height="1235" predecode="0" preload="0" width="1235"/>
+      <level height="617" predecode="1" preload="1" width="617"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node202" source="" tags="Pano2VR8|mapa_interno" title="Arquibancada"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node203">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node203/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
+      <level height="2470" predecode="0" preload="0" width="2470"/>
+      <level height="1235" predecode="0" preload="0" width="1235"/>
+      <level height="617" predecode="1" preload="1" width="617"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node203" source="" tags="Pano2VR8|mapa_interno" title="Arquibancada"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node204">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node204/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
+      <level height="2470" predecode="0" preload="0" width="2470"/>
+      <level height="1235" predecode="0" preload="0" width="1235"/>
+      <level height="617" predecode="1" preload="1" width="617"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node204" source="" tags="Pano2VR8|mapa_interno" title="Arquibancada"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node205">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node205/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
+      <level height="2470" predecode="0" preload="0" width="2470"/>
+      <level height="1235" predecode="0" preload="0" width="1235"/>
+      <level height="617" predecode="1" preload="1" width="617"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node205" source="" tags="Pano2VR8|mapa_interno" title="Arquibancada"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node206">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node206/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
+      <level height="2470" predecode="0" preload="0" width="2470"/>
+      <level height="1235" predecode="0" preload="0" width="1235"/>
+      <level height="617" predecode="1" preload="1" width="617"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node206" source="" tags="Pano2VR8|mapa_interno" title="Arquibancada"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node207">
+    <input height="2470" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node207/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2470">
+      <level height="2470" predecode="0" preload="0" width="2470"/>
+      <level height="1235" predecode="0" preload="0" width="1235"/>
+      <level height="617" predecode="1" preload="1" width="617"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node207" source="" tags="Pano2VR8|mapa_interno" title="Arquibancada"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
   <masternode>
     <userdata author="" comment="" copyright="" description="" tags="" title="" uuid="{563bca9d-07e7-4bdd-b40e-7482d97dbd5e}"/>
     <transition blendcolor="0x000000" blendtime="0.25" delay="none" enabled="1" softedge="0" type="crossdissolve" zoomafterinfov="140" zoomafteroutfov="40" zoomfov="40" zoomin="0" zoomout="0" zoomoutpause="1" zoomspeed="2"/>

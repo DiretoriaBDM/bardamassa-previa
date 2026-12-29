@@ -75,8 +75,9 @@ if __name__=='__main__':
     xml=open(raiz+'/pano.xml').read(); T={}
     for p in re.findall(r'<panorama id=.*?</panorama>',xml,re.S): T[int(re.search(r'id="node(\d+)"',p)[1])]=dict(enumerate(sorted(int(a) for a in re.findall(r'<level height="(\d+)"',p))))
     assert len(T)>50
+    T={n:t for n,t in T.items() if n<201} # as fotos novas da Arquibancada (201 a 207) já vêm tratadas por arquibancada.py
     for d in os.listdir(raiz+'/tiles'):
-        if int(d[4:]) not in T: shutil.rmtree(f'{raiz}/tiles/{d}')
+        if int(d[4:]) not in T and int(d[4:])<201: shutil.rmtree(f'{raiz}/tiles/{d}')
     for d in glob.glob(raiz+'/tiles/*/*/l_-1'): shutil.rmtree(d)
     if so: T={n:T[n] for n in so}
     for n in T: assert glob.glob(raiz+f'/tiles/node{n}/cf_0/l_2/c_0/tile_0.jpg'),f'faltam as fotos originais do ponto {n}'

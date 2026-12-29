@@ -16,10 +16,10 @@ def aplica(n,im,x,y,z):
     "im: imagem (uint8) e as direções de cada pixel; devolve a imagem nova ou None se o telão não aparece"
     u,v=ret_xy(n,x,y,z); dentro=(u>40)&(u<1756)&(v>50)&(v<800)
     if not dentro.any(): return None
-    m=cv2.imread(f'{A}m{n}.png',0).astype(np.float32)
+    m=cv2.imread(f'{A}m{n}.png',0).astype(np.float32); esc=m.shape[1]/1756 # as máscaras novas (201 a 207) têm o dobro do tamanho
     passo=np.abs(np.diff(u,axis=1)); passo=passo[dentro[:,1:]&dentro[:,:-1]]; passo=float(np.median(passo)) if passo.size else 1.
-    m=cv2.GaussianBlur(m,(0,0),max(.8,.55*passo))
-    al=cv2.remap(m,(u-.5).astype(np.float32),(v-.5).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)/255.
+    m=cv2.GaussianBlur(m,(0,0),max(.8,.55*passo*esc))
+    al=cv2.remap(m,(u*esc-.5).astype(np.float32),(v*esc-.5).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)/255.
     if al.max()<.02: return None
     x1,x2=G['nos'][str(n)]['x']; un=707+(u-x1)*(1696-707)/(x2-x1)
     tx,ty=(un-60)/200*ST,(v-60)/200*ST; e=passo*ST/200; k=int(np.clip(round(np.log2(max(e,1))),0,3)); t=PIR[k]; f=2.**k
