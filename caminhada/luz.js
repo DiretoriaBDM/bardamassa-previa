@@ -56,7 +56,7 @@ export const LUZ = RUIDO + `
 uniform float uMax,uMaxT,uLed,uNeon,uT,uAmbK,uAmbF,uAmbM,uSombK,uRefK,uRefY,uCorte,uAlto,uGol,uClaro; uniform vec3 uTela,uSol,uSolC,uOlho,uFundo; uniform samplerCube tAmbA,tAmbB; uniform sampler2D tSomb,tRef; uniform mat4 uSombM; uniform vec4 uPes[4]; uniform vec2 uTelaPx;
 vec3 envi(vec3 d,float r){float l=r*(1.7-.7*r)*6.5;vec3 a=textureLod(tAmbA,d,l).rgb;if(uAmbK>.002)a=mix(a,textureLod(tAmbB,d,l).rgb,uAmbK);return a*uAmbF;}
 vec2 brdf(float nv,float r){const vec4 c0=vec4(-1.,-.0275,-.572,.022),c1=vec4(1.,.0425,1.04,-.04);vec4 q=r*c0+c1;float a=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y;return vec2(-1.04,1.04)*a+q.zw;}
-float ggx(vec3 N,vec3 V,vec3 L,float r){vec3 H=normalize(L+V);float a=r*r,n=max(dot(N,H),0.),l=max(dot(L,H),.08),d=n*n*(a*a-1.)+1.;return min(a*a/(4.*d*d*l*l*(a*4.+2.)+1e-5),12.);}
+float ggx(vec3 N,vec3 V,vec3 L,float r){vec3 H=normalize(L+V+vec3(0.,1e-5,0.));float a=r*r,n=max(dot(N,H),0.),l=max(dot(L,H),.08),d=n*n*(a*a-1.)+1.;return min(a*a/(4.*d*d*l*l*(a*4.+2.)+1e-5),12.);}
 float sombra(vec3 p,vec3 n){vec4 q=uSombM*vec4(p+n*.02,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s.xy,vec2(.01)))||any(greaterThan(s.xy,vec2(.99)))||s.z>1.)return 1.;float r=0.,g=h31(p*917.)*6.283;vec2 t=vec2(1./1024.);for(int i=0;i<10;i++){float a=g+float(i)*2.39996,k=sqrt((float(i)+.5)/10.)*6.5;float d=textureLod(tSomb,s.xy+vec2(cos(a),sin(a))*k*t,0.).r;r+=smoothstep(.0,.004,s.z-d-.0012);}return 1.-r*.1;}
 float pes(vec3 p){float a=1.;for(int i=0;i<4;i++){vec4 q=uPes[i];if(q.w<=0.)continue;vec3 d=p-q.xyz;float k=dot(d.xz,d.xz)/(q.w*q.w);a*=1.-.62*exp(-k*2.2)*smoothstep(.20,.0,abs(d.y));}return a;}
 float baixo(vec3 p){float f=smoothstep(41.6,40.7,p.x)*smoothstep(36.3,37.2,p.x)*smoothstep(11.2,10.4,p.z),h=smoothstep(8.9,9.8,p.z)*smoothstep(11.2,10.4,p.z)*smoothstep(37.4,38.2,p.x)*smoothstep(43.6,42.6,p.x),k=smoothstep(42.1,43.,p.x)*smoothstep(50.8,49.8,p.x)*smoothstep(7.9,8.8,p.z)*smoothstep(13.9,13.,p.z);return 1.-uAlto*.62*max(f,max(h,k))*step(p.y,3.);}
@@ -67,7 +67,7 @@ export const comum = o => ({ ...U, ...o });
 /* ---------- pisos e paredes ---------- */
 const VA = `in vec2 aLuz;in vec3 aTan;in vec4 aTam;out vec3 vP,vN,vTg;out vec2 vUv,vL;out vec4 vTam;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;vN=normal;vTg=aTan;vUv=uv;vL=aLuz;vTam=aTam;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const FA = `precision highp float;precision highp sampler2D;` + LUZ + `uniform sampler2D tA,tB,tMapa,tMapaT;uniform vec2 uT2;uniform float uEspelho,uEmi,uMin,uFoto,uBev;in vec3 vP,vN,vTg;in vec2 vUv,vL;in vec4 vTam;out vec4 o;
-void main(){if(vP.y<max(uCorte,uMin))discard;vec2 u=vUv/uT2;vec4 a=texture(tA,u),b=texture(tB,u);if(uFoto>.5)a.a=0.;vec3 c=a.rgb*a.rgb;vec3 N=normalize(vN),Tg=normalize(vTg),Bt=cross(N,Tg);vec2 k=b.xy*2.-1.;
+void main(){if(vP.y<max(uCorte,uMin))discard;vec2 u=vUv/uT2;vec4 a=texture(tA,u),b=texture(tB,u);if(uFoto>.5)a.a=0.;vec3 c=a.rgb*a.rgb;vec3 N=normalize(vN+vec3(0.,1e-5,0.)),Tg=normalize(vTg),Bt=cross(N,Tg);vec2 k=b.xy*2.-1.;
 vec2 q=vTam.xy*vTam.zw,e=min(q,vTam.zw-q);vec2 sg=vec2(q.x<vTam.z*.5?-1.:1.,q.y<vTam.w*.5?-1.:1.);vec2 be=smoothstep(uBev,.0,e)*sg*.75;k+=be;vec3 n=normalize(Tg*k.x+Bt*k.y+N*sqrt(max(.05,1.-dot(k,k))));vec3 V=normalize(uOlho-vP);
 vec3 E=texture(tMapa,vL).rgb;E=E*E*uMax;float tl=texture(tMapaT,vL).r;E+=tl*tl*uMaxT*uTela;E*=mix(1.,sombra(vP,N),uSombK)*pes(vP)*baixo(vP);float r=b.z;
 vec3 cor=junta(c,r,a.a,n,V,E,1.);
@@ -84,13 +84,13 @@ const TIPOS = `vec3 detalhe(int t,vec3 p,vec3 c,inout float r,inout vec3 n,vec3 
  else if(t==4){float v=abs(vn3(p*4.+3.*vn3(p*3.))-.5)*2.;float w=smoothstep(.10,.0,v)*.35+smoothstep(.05,.0,abs(vn3(p*11.+vn3(p*5.)*2.)-.5))*.16;c=mix(c,vec3(.30,.29,.28),w);}
  return c;}`;
 const VP = `in vec4 aP,aN,iA,iB,iC;in vec2 iL;uniform sampler2D tVert,tSonda,tCor,tMats,tMats2;uniform float uEsc;uniform int uLargV;uniform float uMaxV,uMaxVT;out vec3 vP,vN,vO,vC,vE,vNo;flat out vec4 vM;out float vAO;
-void main(){vec3 p=aP.xyz*uEsc,n=normalize(aN.xyz);vO=p;vNo=n;vP=vec3(dot(iA,vec4(p,1.)),dot(iB,vec4(p,1.)),dot(iC,vec4(p,1.)))+(modelMatrix*vec4(0.,0.,0.,1.)).xyz;vN=normalize(vec3(dot(iA.xyz,n),dot(iB.xyz,n),dot(iC.xyz,n)));int m=int(aP.w*32767.+.5);vec4 a=texelFetch(tMats,ivec2(m,0),0);vC=a.rgb;vM=texelFetch(tMats2,ivec2(m,0),0);vM.w=float(m);vAO=aN.w;
+void main(){vec3 p=aP.xyz*uEsc,n=normalize(aN.xyz+vec3(0.,1e-5,0.));vO=p;vNo=n;vP=vec3(dot(iA,vec4(p,1.)),dot(iB,vec4(p,1.)),dot(iC,vec4(p,1.)))+(modelMatrix*vec4(0.,0.,0.,1.)).xyz;vN=normalize(vec3(dot(iA.xyz,n),dot(iB.xyz,n),dot(iC.xyz,n))+vec3(0.,1e-5,0.));int m=int(aP.w*32767.+.5);vec4 a=texelFetch(tMats,ivec2(m,0),0);vC=a.rgb;vM=texelFetch(tMats2,ivec2(m,0),0);vM.w=float(m);vAO=aN.w;
 if(iL.y>=0.&&m<6){vec4 q=texelFetch(tCor,ivec2(m,int(iL.y)),0);if(q.r+q.g+q.b>0.)vC=pow(q.rgb,vec3(2.2));}
 if(iL.x>=0.){int i=int(iL.x)+gl_VertexID;ivec2 c=ivec2(i%uLargV,i/uLargV);vec4 e=texelFetch(tVert,c,0);vE=e.rgb*e.rgb*uMaxV+e.a*e.a*uMaxVT*uTelaV;}
 else{int l=int(-iL.x-.5);vec3 w=vN*vN;ivec3 k=ivec3(vN.x<0.?1:0,vN.y<0.?3:2,vN.z<0.?5:4);vec4 x=texelFetch(tSonda,ivec2(k.x,l),0),y=texelFetch(tSonda,ivec2(k.y,l),0),z=texelFetch(tSonda,ivec2(k.z,l),0);vec4 e=x*x*w.x+y*y*w.y+z*z*w.z;vE=(e.rgb*uMaxV+e.a*uMaxVT*uTelaV)*vAO;}
 gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 const FP = `precision highp float;precision highp sampler2D;` + LUZ + TIPOS + `uniform float uMin;in vec3 vP,vN,vO,vC,vE,vNo;flat in vec4 vM;in float vAO;out vec4 o;
-void main(){if(vP.y<max(uCorte,uMin))discard;vec3 N=normalize(vN),V=normalize(uOlho-vP),c=vC;float r=vM.x,m=vM.y;int t=int(vM.z+.5);if(t==9){o=vec4(c*(uLed*3.4),1.);return;}
+void main(){if(vP.y<max(uCorte,uMin))discard;vec3 N=normalize(vN+vec3(0.,1e-5,0.)),V=normalize(uOlho-vP),c=vC;float r=vM.x,m=vM.y;int t=int(vM.z+.5);if(t==9){o=vec4(c*(uLed*3.4),1.);return;}
 c=detalhe(t,vO,c,r,N,vP);vec3 E=vE*mix(1.,sombra(vP,N),uSombK)*mix(1.,pes(vP),.6)*baixo(vP);vec3 cor=junta(c,clamp(r,.05,1.),m,N,V,E,1.);
 if(t==8){cor+=c*E*.55+c*vec3(1.,.62,.12)*.10*(.4+uLed);} if(t==10)cor+=c*uNeon;o=vec4(cor,1.);}`;
 export function matPeca(mats, largV) {

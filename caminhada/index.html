@@ -2,15 +2,29 @@
 <html lang="pt-BR" data-tour="../tour/">
 <head>
 <meta charset="utf-8">
-<title>Jornada do cliente</title>
-<meta name="claude:search" content="Protótipo de abertura em 3D para o site do Bar da Massa. A pessoa rola a página e um cliente de camisa listrada entra pela Esplanada, vira na Geral, passa pela Tribuna, vê a Arquibancada, sobe a escada atrás da adega e chega ao Camarote, com pequenos textos sobre a casa e botões que abrem o tour 360° no mesmo lugar. Site interativo com rolagem, scrollytelling em three.js, nas cores preto, branco e dourado.">
-<meta name="robots" content="noindex">
+<title>Caminhe pelo Bar da Massa | O maior sports bar da América Latina</title>
+<meta name="description" content="Role a tela e entre no Bar da Massa: da Esplanada ao telão de LED de 150 m², passando pelo chopp, pelo buffet, pela arquibancada e pelo Camarote. Lourdes, BH.">
+<link rel="canonical" href="https://bardamassa.com.br/caminhada/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Bar da Massa">
+<meta property="og:title" content="Entre no Bar da Massa sem sair de casa">
+<meta property="og:description" content="Role a tela e caminhe da Esplanada até o telão de LED de 150 m² do maior sports bar da América Latina.">
+<meta property="og:url" content="https://bardamassa.com.br/caminhada/">
+<meta property="og:image" content="https://bardamassa.com.br/og-caminhada.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>if(/github\.io$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0c0d">
-<link rel="preload" href="cena.bin?v=20261228b" as="fetch" crossorigin>
-<link rel="preload" href="gente.bin?v=20261228b" as="fetch" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="preload" href="cena.bin?v=20261228c" as="fetch" crossorigin>
+<link rel="preload" href="gente.bin?v=20261228c" as="fetch" crossorigin>
+<link rel="preload" href="../fontes/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<style id="fontes">@font-face{font-family:"Big Shoulders Display";font-weight:600 900;font-display:swap;src:url(../fontes/big-shoulders.woff2) format("woff2")}@font-face{font-family:"Space Grotesk";font-weight:400 700;font-display:swap;src:url(../fontes/space-grotesk.woff2) format("woff2")}</style>
 <style>
 :root{color-scheme:light;--bg:#f4f2ee;--chao:#e6e2da;--ink:#121212;--mut:#57534c;--ouro:#c4933d;--ouro-t:#7d5a17;--linha:#cfc9be;--card:#fff}
 :root[data-modo=escuro]{color-scheme:dark;--bg:#0c0c0d;--chao:#161617;--ink:#f6f4ef;--mut:#b9b4aa;--ouro-t:#dcae5b;--linha:#343436;--card:#1b1b1d}
@@ -40,7 +54,7 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
 @media(max-width:380px){#agora{display:none}#modo{margin-left:auto}}
 </style>
 <header>
-  <a class="logo" href="#inicio" aria-label="Bar da Massa, voltar ao início"></a>
+  <a class="logo" href="../" aria-label="Bar da Massa, voltar ao site"></a>
   <nav class="areas" aria-label="Áreas da casa"></nav>
   <span id="agora" aria-live="polite"></span>
   <button id="modo" aria-label="Trocar entre modo claro e escuro"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
@@ -48,7 +62,7 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
 </header>
 
 <style>
-#viagem{position:relative;height:1850vh}
+#viagem{position:relative;height:2030vh}
 #palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #abre{position:absolute;left:max(3.4vw,16px);top:50%;transform:translateY(-54%);width:min(46vw,640px);z-index:3}
@@ -84,7 +98,7 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
 #fechaTour{position:absolute;left:12px;top:12px;z-index:2;font:700 16px/1 "Space Grotesk",sans-serif;background:var(--ouro);color:#121212;border:0;border-radius:12px;min-height:46px;padding:0 20px;cursor:pointer}
 #trilha{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--ouro);transform-origin:left;transform:scaleX(0);z-index:4}
 @media(max-width:900px) and (max-aspect-ratio:6/5){
- #viagem{height:1600vh}
+ #viagem{height:1750vh}
  #abre{inset:0 0 auto;transform:none;width:auto;padding:74px 16px 70px;background:linear-gradient(var(--bg) 76%,transparent)}
  #abre h1{font-size:clamp(54px,17vw,92px)}
  #abre p{font-size:16px;margin:10px 0 0;max-width:21em}
@@ -123,6 +137,7 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
 .hor div{padding:18px 0}
 .hor h3{font-size:30px;margin-bottom:6px}
 .hor p{margin:0;color:var(--mut)}
+footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid var(--linha);margin-top:28px;padding-top:18px;font-size:15px;color:var(--mut)}
 @media(max-width:900px){.hor{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.hor{grid-template-columns:minmax(0,1fr)}.hor div{padding:14px 0;border-bottom:1px solid var(--linha)}.ctas .bt{flex:1 1 40%}}
@@ -133,7 +148,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;bo
     <h2>Pronto. Agora é a sua vez.</h2>
     <div class="ctas">
       <a class="bt ouro" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a>
-      <a class="bt" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">Ingressos</a>
+      <a class="bt" href="../#destaques">Jogos do Galo</a>
       <a class="bt" id="tourFim" href="../tour/">Tour 360°</a>
       <a class="bt" href="https://drive.google.com/file/d/1hqHA38wv0pZjnBODD_zX5GMTVFR5onuY/view" target="_blank" rel="noopener">Cardápio</a>
       <a class="bt" href="https://wa.me/5531983309415" target="_blank" rel="noopener">WhatsApp</a>
@@ -145,9 +160,9 @@ footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;bo
     <div><h3>Noite</h3><p>Segunda a quarta até 0h. Quinta a sábado até 1h. Domingo até 22h.</p></div>
     <div><h3>Onde fica</h3><p>Av. Olegário Maciel, 1516, Lourdes, na sede histórica do Galo.</p></div>
   </div>
-  <footer><span>Protótipo da abertura. Daqui para baixo entram a agenda, os eventos, os setores e o cardápio do site atual.</span><span>@bardamassaoficial</span></footer>
+  <footer><a href="../#agenda">Agenda de jogos e eventos</a><a href="../#jogos">Setores em dia de jogo</a><a href="../">Voltar ao site</a><a href="https://www.instagram.com/bardamassaoficial" target="_blank" rel="noopener">@bardamassaoficial</a></footer>
 </section>
-<script type="importmap">{"imports":{"three":"./three.module.min.js","./luz.js":"./luz.js?v=20261228b","./gente.js":"./gente.js?v=20261228b","./pos.js":"./pos.js?v=20261228b"}}</script>
-<script type="module" src="./cena.js?v=20261228b"></script>
+<script type="importmap">{"imports":{"three":"./three.module.min.js","./luz.js":"./luz.js?v=20261228c","./gente.js":"./gente.js?v=20261228c","./pos.js":"./pos.js?v=20261228c"}}</script>
+<script type="module" src="./cena.js?v=20261228c"></script>
 </body>
 </html>

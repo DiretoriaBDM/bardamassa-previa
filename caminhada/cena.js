@@ -14,7 +14,9 @@ const respira = () => new Promise(r => { const c = new MessageChannel(); c.port1
 
 /* ---------- Roteiro: u = telas roladas ---------- */
 // [u, metros andados no caminho]
-const PASSO = [[0, .9], [1.2, .9], [5, 18.2], [8.9, 35], [10.6, 41], [11.8, 41.9], [14.7, 53.6], [16.3, 60.2], [17.3, 63], [20.3, 73.38], [22.4, 73.38]];
+const PASSO = [[0, .9], [1.2, .9], [1.8, 1.9], [2.6, 4.9], [3.5, 9.6], [5, 18.2], [8.9, 35], [10.6, 41], [11.8, 41.9], [14.7, 53.6], [16.3, 60.2], [17.3, 63], [20.3, 73.38], [22.4, 73.38]];
+// [u, telas de rolagem]: o começo pede mais rolagem, para o cliente sair andando com calma
+const RITMO = [[0, 0], [1.2, 1.15], [1.8, 2.3], [2.6, 3.7], [3.5, 5], [5, 7], [8.9, 11.1], [22.4, 24.6]], RF = 24.6;
 const FIM = 22.4, CHEGA = [19.42, 20.78], SERVE = [20.7, 21.08], PEGA = [21.1, 21.42], GOL = 21.55;
 const AREAS = [['Esplanada', 1.9, 2.7], ['Geral', 5.5, 6.4], ['Tribuna', 9.1, 10.2], ['Arquibancada', 10.7, 11.4], ['Camarote', 17.1, 18.5]], VOLTA = 12.2; // da curva até a escada, a parte da adega é da Geral
 // Textos presos ao chão (z na Esplanada, x na Geral) e textos em quadro (de u até u). a = nome da área
@@ -41,8 +43,9 @@ const CAM = [
   { u: 1.1, giro: -76, alto: 9, H: 3.2, o: [-.35, 1.1, 0], m: { H: 3.9, o: [.25, 1.2, 0] } },
   { u: 2.2, giro: -84, alto: 17, H: 6.9, o: [2, .8, 1.2], m: { H: 7.4, o: [.5, .5, 1.4] } },
   { u: 4.3, giro: -92, alto: 15, H: 8.2, o: [2, 1.75, 1.2], m: { H: 8.2, o: [.5, 1.35, 1.4] } },
-  { u: 5.3, giro: -48, alto: 21, H: 7.2, o: [1.2, .9, .4], m: { H: 7.8, o: [.4, .6, .8] } },
-  { u: 6.3, giro: 8, alto: 18, H: 6.9, o: [2, .8, .6], m: { H: 7.4, o: [.5, .55, .8] } },
+  { u: 5.35, giro: -46, alto: 23, H: 7.8, o: [1.9, .9, -.6], m: { H: 8.4, o: [.9, .6, -.6] } },
+  { u: 6.3, giro: -26, alto: 20, H: 7.4, o: [1.9, .9, -.6], m: { H: 8, o: [.8, .6, -.4] } },
+  { u: 7.3, giro: -2, alto: 18, H: 6.9, o: [2, .8, .5], m: { H: 7.4, o: [.5, .55, .8] } },
   { u: 8.2, giro: 0, alto: 18, H: 6.9, o: [2, .8, .6], m: { H: 7.4, o: [.5, .55, .8] } },
   { u: 9.6, giro: -48, alto: 27, H: 8.6, o: [2.4, .4, 0], m: { H: 10.2, o: [1.4, -.5, 0] } },
   { u: 10.9, giro: -86, alto: 15, H: 11.4, p: [47.6, 1.35, .2], m: { H: 15.5, p: [47.4, -.6, .2] } },
@@ -63,7 +66,7 @@ const FOTOS = [[0.9, 1], [6.6, 14], [10.1, 12], [13.1, 11], [16, 7], [18.5, 5], 
 // lugar de cada foto do tour no caminho: as que não estão no corredor usam o ponto mais próximo
 const LUGAR = {1:0.9,3:18.5,5:18.5,7:16,9:16,11:13.1,12:10.1,14:6.6,15:60,16:59,17:57.9,18:56.3,19:48.2,20:48.2,21:48.2,22:41.4,23:41.4,24:41.4,25:41.4,26:41.4,27:41.4,28:41.4,29:41.4,30:41.4,31:41.4,32:41.4,33:39.4,34:39.4,35:39.4,36:44.8,37:44.8,38:44.8,39:48.2,43:52.8,45:50.6,46:44.8,47:37.2,48:37.2,49:37.2,50:37.2,51:34.9,52:33.8,53:34.9,54:33.8,55:33.8,56:33.8,58:32.8,59:31.6,60:31.6,61:31.6,62:31.6,63:31.6,64:31.6,65:31.6,66:30.4,67:30.4,68:30.4,69:30.4,70:30.4,71:29.4,72:28.4,73:28.4,74:28.4,75:28.4,76:28.4,78:26.3,80:26.3,81:26.3,82:26.3,83:26.3,85:25,86:25,87:25,88:25,89:25,91:25,93:23.2,94:22.1,95:23.2,96:23.2,97:23.2,98:22.1,99:22.1,100:22.1,102:20.8,129:73.4,130:73.4,131:61.4,132:63.8,133:65.6,134:65.7,135:66.9,136:68,137:68,138:68.9,139:69.9,140:70.1,141:71.1,142:72.5,143:72.8,144:73.4,145:73.4,146:73.4,147:73.4,148:73.4,149:73.4,150:73.4,151:55};
 // Pontos dourados na cena que abrem a foto do lugar: [posição, visível de u até u, nome, endereço no tour]
-const CANTOS = [[[18.3, 1.75, -11.5], 2, 4.4, 'Taças do Galo', 'canto-6'], [[25.6, 2.5, -1.5], 5.9, 8.2, 'Bar e chopeiras', 'canto-0'], [[31.2, 1.85, -1.8], 7, 9.1, 'Camisas do Galo', 'canto-2'], [[31.9, 1.9, 2.75], 7.4, 9.5, 'Palco', 'canto-1'], [[53, 3.6, 0], 10.4, 12, 'Telão de 150 m²', 'arquibancada'], [[39.05, 1.9, 12.2], 13, 14.5, 'Adega', 'canto-4'], [[45.6, 1.5, 11.6], 12.8, 15, 'Espaço kids', 'canto-5'], [[43.3, 3.75, 9.9], 16, 17.4, 'Arcade', 'canto-5']];
+const CANTOS = [[[18.3, 1.75, -11.5], 2, 4.4, 'Taças do Galo', 'canto-6'], [[23.27, 2.2, -2.47], 5.4, 7.7, 'Bar e chopeiras', 'canto-0'], [[31.2, 1.85, -1.8], 7, 9.1, 'Camisas do Galo', 'canto-2'], [[31.9, 1.9, 2.75], 7.4, 9.5, 'Palco', 'canto-1'], [[53, 3.6, 0], 10.4, 12, 'Telão de 150 m²', 'arquibancada'], [[39.05, 1.9, 12.2], 13, 14.5, 'Adega', 'canto-4'], [[45.6, 1.5, 11.6], 12.8, 15, 'Espaço kids', 'canto-5'], [[43.3, 3.75, 9.9], 16, 17.4, 'Arcade', 'canto-5']];
 
 
 /* ---------- Motor ---------- */
@@ -121,13 +124,13 @@ function enche(c, reflexo) { if (c) { pm.multiplyMatrices(c.projectionMatrix, c.
 const nS = J.nC + J.nP + J.inst.reduce((a, i) => a + (i.s != null ? i.q : 0), 0), sondaD = {}, visD = dC(J.vis), telaS = dC(J.sonda.tela); for (const m of ['claro', 'escuro']) { const e = dC(J.sonda[m]), d = new Uint8Array(8 * nS * 4); for (let i = 0; i < nS; i++) { for (let k = 0; k < 6; k++) { const o = (i * 8 + k) * 4, p = (i * 6 + k) * 3; d[o] = e[p]; d[o + 1] = e[p + 1]; d[o + 2] = e[p + 2]; d[o + 3] = telaS[i * 6 + k]; } d[(i * 8 + 6) * 4] = visD[i]; } const t = new T.DataTexture(d, 8, nS); t.needsUpdate = true; sondaD[m] = { t, d }; }
 // vidros
 const VG = 'out vec3 vP,vN;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}', MIST = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor };
-const vidroM = (k = 1) => new T.ShaderMaterial({ glslVersion: T.GLSL3, side: T.DoubleSide, ...MIST, uniforms: comum({ uK: { value: k } }), vertexShader: VG, fragmentShader: 'precision highp float;precision highp sampler2D;' + LUZ + 'uniform float uK;in vec3 vP,vN;out vec4 o;void main(){if(vP.y<uCorte)discard;vec3 V=normalize(uOlho-vP),N=normalize(vN);N*=sign(dot(N,V));float f=.04+.96*pow(1.-abs(dot(N,V)),5.);vec3 r=envi(reflect(-V,N),.03);o=vec4(r*f*uK+vec3(.004),.03+f*.4);}' }), vidroC = vidroM(1.5);
+const vidroM = (k = 1) => new T.ShaderMaterial({ glslVersion: T.GLSL3, side: T.DoubleSide, ...MIST, uniforms: comum({ uK: { value: k } }), vertexShader: VG, fragmentShader: 'precision highp float;precision highp sampler2D;' + LUZ + 'uniform float uK;in vec3 vP,vN;out vec4 o;void main(){if(vP.y<uCorte)discard;vec3 V=normalize(uOlho-vP),N=normalize(vN);N*=sign(dot(N,V));float f=.04+.96*pow(clamp(1.-abs(dot(N,V)),0.,1.),5.);vec3 r=envi(reflect(-V,N),.03);o=vec4(r*f*uK+vec3(.004),.03+f*.4);}' }), vidroC = vidroM(1.5);
 for (const gr of [0, 1, 5]) { const p = [], ix = []; J.vid.filter(v => v[9] == gr).forEach(([x, y, z, a, b, c, d, e, f], i) => { p.push(x, y, z, x + a, y + b, z + c, x + a + d, y + b + e, z + c + f, x + d, y + e, z + f); ix.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); }); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); const o = new T.Mesh(g, vidroC); o.renderOrder = 2; o.frustumCulled = false; o.userData.vidro = true; casa[gr].add(o); }
 
 /* ---------- Telões e placas ---------- */
 const jogo = await pJogo, vid = document.createElement('video'); vid.muted = vid.playsInline = true; vid.loop = false; vid.crossOrigin = 'anonymous'; vid.preload = 'auto'; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', '');
 const telaTx = jogo ? new T.VideoTexture(vid) : tela(1280, 748, (g, w, h) => { const d = g.createLinearGradient(0, 0, 0, h); d.addColorStop(0, '#23222a'); d.addColorStop(.42, '#5b5a60'); d.addColorStop(.45, '#3c8f42'); d.addColorStop(1, '#4aa650'); g.fillStyle = d; g.fillRect(0, 0, w, h); }); telaTx.colorSpace = T.NoColorSpace; telaTx.generateMipmaps = false; telaTx.minFilter = telaTx.magFilter = T.LinearFilter;
-if (jogo) { vid.src = (vid.canPlayType('video/webm;codecs="vp09.00.31.08"') ? 'jogo.webm' : 'jogo.mp4') + VER; vid.load(); }
+if (jogo) { vid.src = (cel.matches ? 'jogo-m.mp4' : vid.canPlayType('video/webm;codecs="vp09.00.31.08"') ? 'jogo.webm' : 'jogo.mp4') + VER; vid.load(); }
 const uTB = { value: 1.2 }, uLat = { value: tela(256, 1792, (g, W, H) => { g.fillStyle = '#050506'; g.fillRect(0, 0, W, H); for (let i = 0; i < 9; i++) g.drawImage(logoI, 38, 28 + i * 197, 180, 90); }) }, uGolT = { value: tela(1024, 600, (g, w, h) => { g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 400px "Big Shoulders Display",Impact,sans-serif'; g.fillText('GOOOL!', w / 2, h / 2 + 20, w - 40); }) };
 const telaoM = (lados) => new T.ShaderMaterial({ glslVersion: T.GLSL3, uniforms: comum({ tV: { value: telaTx }, tL: uLat, tG: uGolT, uTB, uLd: { value: lados } }), vertexShader: 'out vec2 vU;out vec3 vP;void main(){vU=uv;vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}', fragmentShader: 'precision highp float;precision highp sampler2D;' + LUZ + `uniform sampler2D tV,tL,tG;uniform float uTB,uLd;in vec2 vU;in vec3 vP;out vec4 o;void main(){if(vP.y<uCorte)discard;vec3 c;vec2 u=vU;if(uLd>0.&&(u.x<uLd||u.x>1.-uLd)){float x=u.x<uLd?u.x/uLd:(u.x-1.+uLd)/uLd;c=texture(tL,vec2(x,u.y)).rgb;c=c*c*.9+.0015;}else{if(uLd>0.)u.x=(u.x-uLd)/(1.-2.*uLd);c=pow(texture(tV,u).rgb,vec3(2.2));
 if(uGol>.001&&uLd>0.){vec2 p=(u-vec2(.5,.62))*vec2(1.71,1.);float a=atan(p.y,p.x)*9./3.14159+uT*.55;float r=smoothstep(.42,.58,abs(fract(a)-.5)*2.);vec3 b=mix(c*.10,vec3(.55,.36,.10)*(.25+.5*r),.72);float k=1.+.05*sin(uT*8.);vec2 q=p/vec2(1.24,.727)/k+.5;float t=q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.?texture(tG,q).a:0.;c=mix(c,mix(b,vec3(1.35,1.3,1.18),t),uGol);}}
@@ -139,8 +142,10 @@ const basico = (map, o = {}) => new T.MeshBasicMaterial({ map, toneMapped: false
 const placas = [], arteM = basico(fotoT(arteI)); { const m = new T.Mesh(plano, arteM); m.scale.set(1.93, 2.53, 1); const [ax, ay, az, ag] = J.arte; m.position.set(ax, ay, az); m.rotation.y = ag * Math.PI / 180; m.translateZ(.004); casa[5].add(m); }
 { const t = tela(1024, 320, (g, w, h) => { g.fillStyle = '#fff'; g.font = '900 128px "Big Shoulders Display",Impact,sans-serif'; g.textBaseline = 'middle'; g.lineWidth = 17; g.strokeStyle = '#fff'; g.lineCap = g.lineJoin = 'round'; for (const [n, y] of [['CAMAROTE', 82], ['ARCADE', 240]]) { g.fillText(n, 236, y + 6); g.beginPath(); g.moveTo(166, y); g.lineTo(26, y); g.moveTo(78, y - 48); g.lineTo(24, y); g.lineTo(78, y + 48); g.stroke(); } }, 1), m = new T.Mesh(plano, basico(t, { transparent: true, depthWrite: false })); m.scale.set(1.9, .594, 1); m.position.set(39.2, 2.2, 12.64); casa[0].add(m); }
 { const t = new T.CanvasTexture(logoCor('#f4f1ea')); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(plano, basico(t, { transparent: true, depthWrite: false })); m.scale.set(1.2, 1.2 * logoI.height / logoI.width, 1); m.position.set(36.535, .92, 13.42); m.rotation.y = -Math.PI / 2; casa[0].add(m); placas.push(m.material); }
+// escudo oficial no balcão do bar, no lado do corredor
+{ const m = new T.Mesh(plano, basico(fotoT(escI), { transparent: true, depthWrite: false })); m.scale.set(.62 * escI.width / escI.height, .62, 1); m.position.set(24.02, .585, -1.294); casa[0].add(m); placas.push(m.material); }
 // medalhas das chopeiras com a logo
-{ const mm = basico(new T.CanvasTexture(logoCor('#141416')), { transparent: true }); mm.map.anisotropy = 8; const im = new T.InstancedMesh(plano, mm, 6), o = new T.Object3D(); for (let i = 0; i < 6; i++) { o.position.set(25.6 - .62 + i * .248, 1.917, -1.5 + .127); o.rotation.x = -.209; o.scale.set(.074, .0372, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.frustumCulled = false; casa[0].add(im); }
+{ const mm = basico(new T.CanvasTexture(logoCor('#141416')), { transparent: true }); mm.map.anisotropy = 8; const im = new T.InstancedMesh(plano, mm, 6), o = new T.Object3D(); for (let i = 0; i < 6; i++) { o.position.set(23.272 + .127, 1.917, -2.474 + .62 - i * .248); o.rotation.set(-.209, Math.PI / 2, 0, 'YXZ'); o.scale.set(.074, .0372, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.frustumCulled = false; casa[0].add(im); }
 marca('telas'); prog(80); await respira();
 
 /* ---------- Caminho ---------- */
@@ -210,7 +215,7 @@ const jato = pc(new T.CylinderGeometry(.0056, .0043, 1, 12), liq.material, cena)
 /* O cliente acena na chegada, olha a casa no caminho, recebe o chopp e brinda no gol */
 const P0 = V3(), MESA = V3(J.mesa[0] - .02, J.mesa[1] + 1.066, J.mesa[2] + .02), copoMao = V3(), copoQ = Q4();
 function cliente(s, u, dt, t) {
-  const ola = 1 - faixa(u, .7, 1.25), volta = faixa(u, 20.35, 20.95), pega = lim((u - PEGA[0]) / (PEGA[1] - PEGA[0])), gol = faixa(u, 21.45, 21.75), tacas = faixa(u, 1.9, 2.3) * (1 - faixa(u, 4, 4.5)), telao = faixa(u, 10.5, 10.9) * (1 - faixa(u, 11.9, 12.3)), bar = faixa(u, 6.6, 7) * (1 - faixa(u, 7.9, 8.3)), estica = Math.sin(pega * Math.PI);
+  const ola = 1 - faixa(u, .7, 1.25), volta = faixa(u, 20.35, 20.95), pega = lim((u - PEGA[0]) / (PEGA[1] - PEGA[0])), gol = faixa(u, 21.45, 21.75), tacas = faixa(u, 1.9, 2.3) * (1 - faixa(u, 4, 4.5)), telao = faixa(u, 10.5, 10.9) * (1 - faixa(u, 11.9, 12.3)), bar = faixa(u, 5.9, 6.4) * (1 - faixa(u, 7.1, 7.6)), estica = Math.sin(pega * Math.PI);
   cli.uMo.set(.55 + .3 * Math.max(ola, volta) * (1 - gol), gol * (.8 + .2 * Math.sin(t * 5)), Math.max(0, Math.sin(t * 1.9 + Math.sin(t * .7) * 2) - .985) * 66);
   anima(cli, { s, dt, t, pl: plano2, ch: chao, para: volta > 0 ? [1.62, volta] : ola > 0 ? [2.42, ola] : null, incl: estica * .12, olha: [ola * -(.22 + .05 * Math.sin(t * .7)) + tacas * .5 + bar * .5 - telao * .25 + volta * (.25 + gol * .5), ola * -.02 - gol * .22 + estica * .1],
     maos(c) { // direita: aceno, copo e brinde. esquerda: punho para cima no gol
@@ -223,10 +228,10 @@ function cliente(s, u, dt, t) {
 }
 /* O garçom tira o chopp no bar da Geral e, no fim, vem do fundo do Camarote e serve a mesa */
 const queda = u => 11 * Math.pow(1 - faixa(u, 14.9, 16.2), 2); // altura de onde o mezanino desce
-const PG = [[0, 38.15, -5, 38.15, .75, 5.75], [1, 38.75, .75, .6, Math.PI, Math.PI / 2, .9425], [0, 38.75, 1.35, 39.15, 1.35, .4], [1, 39.15, .9, .45, Math.PI / 2, 0, .7069], [0, 39.6, .9, 39.6, .86, .04]], LG = 7.839, planoG = trilho(PG, LG), BX = 25.264, BZ = -.93, planoB = s => [BX + s, BZ, 0], alto3 = () => EY1 + queda(uAt), baixo = () => 0; let jeito = '';
+const PG = [[0, 38.15, -5, 38.15, .75, 5.75], [1, 38.75, .75, .6, Math.PI, Math.PI / 2, .9425], [0, 38.75, 1.35, 39.15, 1.35, .4], [1, 39.15, .9, .45, Math.PI / 2, 0, .7069], [0, 39.6, .9, 39.6, .86, .04]], LG = 7.839, planoG = trilho(PG, LG), BX = 24, BZ = -2.9, planoB = s => [BX - s, BZ, Math.PI], alto3 = () => EY1 + queda(uAt), baixo = () => 0; let jeito = '';
 function garcom(u, dt, t) {
   const bar = u > 4.2 && u < 11.3, mesa = u > 14.9; gar.gr.visible = band.visible = bar || mesa; gar.pes = null; if (!bar && !mesa) { chopp.visible = jato.visible = false; return; } const novo = bar ? 'bar' : 'mesa'; if (novo != jeito) { jeito = novo; gar.antes = null; gar.vel = gar.amp = gar.lado = 0; }
-  const s = bar ? 0 : lim((u - CHEGA[0]) / (CHEGA[1] - CHEGA[0])) * LG, serve = bar ? 0 : faixa(u, ...SERVE), depois = faixa(u, 21.1, 21.42), festa = faixa(u, 21.5, 21.75), perto = bar ? faixa(u, 5.6, 6.3) * (1 - faixa(u, 7.9, 8.6)) : 0;
+  const s = bar ? 0 : lim((u - CHEGA[0]) / (CHEGA[1] - CHEGA[0])) * LG, serve = bar ? 0 : faixa(u, ...SERVE), depois = faixa(u, 21.1, 21.42), festa = faixa(u, 21.5, 21.75), perto = bar ? faixa(u, 5.5, 6.1) * (1 - faixa(u, 7.2, 7.9)) : 0;
   gar.uMo.set(.7 * (1 - festa), festa * (.75 + .25 * Math.sin(t * 5 + 1)), Math.max(0, Math.sin(t * 1.7 + 2 + Math.sin(t * .6) * 2) - .985) * 66);
   anima(gar, { s, dt, t, pl: bar ? planoB : planoG, ch: bar ? baixo : alto3, para: depois > 0 ? [-Math.PI / 2 - .72, depois] : null, incl: serve * .3 * (1 - depois), torce: serve * .1 * (1 - depois), olha: [perto * .75 + depois * .5, perto * .12 + serve * (1 - depois) * .2 - festa * .15],
     maos(c) { const { F, D } = c, servindo = c.W(.40, c.by + 1.30 + Math.sin(c.f * 12.566 + 1) * .006 * c.amp, mix(-.17, -.13, c.amp)); band.position.copy(servindo).lerp(MESA, serve); band.position.y += Math.sin(serve * Math.PI) * .09; band.rotation.set(Math.sin(c.f * 6.2832) * .014 * c.amp, mix(c.yaw, Math.PI / 2, depois), 0, 'YXZ'); band.updateMatrixWorld();
@@ -236,11 +241,11 @@ function garcom(u, dt, t) {
       if (bar) { const m = band.position.clone().addScaledVector(F, .02).addScaledVector(D, -.215); m.set(25.66, 1.72, -1.13); braco(gar, 'R', perto * .0, m, D, F, D); }
       if (festa > 0) braco(gar, 'R', festa, oD.clone().addScaledVector(F, .10).addScaledVector(D, .15).addScaledVector(CIMA, .40 + Math.sin(t * 9 + 1) * .03), D.clone().addScaledVector(F, .2), CIMA.clone().addScaledVector(F, .1), F.clone(), [84, 88, -30]);
     } });
-  ilumina(gar, bar ? 23.6 : 75.2 - 1.2 * faixa(s, 4, LG)); ambP.amb.forEach((v, i) => v.copy(gar.amb[i]));
+  ilumina(gar, bar ? 25 : CM.L - .85 - 1.2 * faixa(s, 4, LG)); ambP.amb.forEach((v, i) => v.copy(gar.amb[i]));
   // chopp: na bandeja até o cliente pegar
-  chopp.visible = true; const mao = lim((u - PEGA[0]) / (PEGA[1] - PEGA[0])) >= .5; if (mao) { chopp.position.copy(copoMao); chopp.quaternion.copy(copoQ); } else { chopp.position.set(.02, .011, -.07).applyMatrix4(band.matrixWorld); chopp.quaternion.identity(); } encher(bar ? faixa(u, 5.6, 7.6) : 1, bar);
+  chopp.visible = true; const mao = lim((u - PEGA[0]) / (PEGA[1] - PEGA[0])) >= .5; if (mao) { chopp.position.copy(copoMao); chopp.quaternion.copy(copoQ); } else { chopp.position.set(.02, .011, -.07).applyMatrix4(band.matrixWorld); chopp.quaternion.identity(); } encher(bar ? faixa(u, 5.2, 7.1) : 1, bar);
 }
-function encher(q, bar) { const h = Math.max(.004, q * .117); liq.scale.y = h; liq.visible = q > .01; const b = .76 + q * .25; esp.position.y = .0115 + h; esp.scale.set(b, .5 + q * .5, b); esp.visible = q > .03; const y = band.position.y + .025 + h; jato.visible = !!bar && q > .002 && q < .985; jato.scale.y = Math.max(.01, 1.555 - y); jato.position.set(25.724, (1.555 + y) / 2, -1.232); }
+function encher(q, bar) { const h = Math.max(.004, q * .117); liq.scale.y = h; liq.visible = q > .01; const b = .76 + q * .25; esp.position.y = .0115 + h; esp.scale.set(b, .5 + q * .5, b); esp.visible = q > .03; const y = band.position.y + .025 + h; jato.visible = !!bar && q > .002 && q < .985; jato.scale.y = Math.max(.01, 1.555 - y); jato.position.set(23.54, (1.555 + y) / 2, -2.598); }
 /* Marcador do protagonista, como num jogo de futebol: aro no chão e seta sobre a cabeça */
 const ouroM = basico(null, { color: '#e0a63c', transparent: true, depthWrite: false }), aro = new T.Mesh(new T.RingGeometry(.36, .405, 72).rotateX(-Math.PI / 2), ouroM), seta = new T.Mesh(new T.ConeGeometry(.095, .14, 4).rotateX(Math.PI), basico(null, { color: '#f0b544' })); aro.renderOrder = 1; aro.frustumCulled = seta.frustumCulled = false; cena.add(aro, seta);
 /* Confete */
@@ -254,7 +259,7 @@ function ligaTour(a, h) { if (junto360) a.onclick = e => { if (e.metaKey || e.ct
 TEXTOS.forEach(t => { const d = document.createElement('div'); d.className = 'tx' + (t.a ? ' area' : '') + (t.u ? ' quadro' : ''); const h = document.createElement(t.a ? 'h2' : 'h3'), p = document.createElement('p'); h.textContent = t.h; p.textContent = t.p; d.append(h, p); palco.append(d); t.el = d; });
 const nav = $('.areas'); AREAS.forEach(([n, , u]) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => ir(u); nav.append(b); });
 CANTOS.forEach(c => { const b = document.createElement('a'); b.className = 'canto'; ligaTour(b, () => c[4]); b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = c[3]; b.setAttribute('aria-label', c[3] + ': abrir em 360 graus'); palco.append(b); c.el = b; c.v = V3(...c[0]); });
-const viagem = $('#viagem'), curso = () => viagem.offsetHeight - innerHeight, ir = u => scrollTo({ top: viagem.offsetTop + u / FIM * curso(), behavior: calmo ? 'auto' : 'smooth' });
+const viagem = $('#viagem'), curso = () => viagem.offsetHeight - innerHeight, ir = u => scrollTo({ top: viagem.offsetTop + paraR(u) / RF * curso(), behavior: calmo ? 'auto' : 'smooth' });
 
 
 /* ---------- Modo claro e escuro ---------- */
@@ -292,7 +297,11 @@ const GL = R.getContext(), limpa = () => { const f = U.uFundo.value; R.clear(tru
 /* ---------- Quadro a quadro ---------- */
 let W = 1, Hh = 1, dpr = 1, escala = 1, lentos = 0; const alvo = V3(), pr = V3(), ver = [true, false, false, false, false, true];
 function medir() { W = palco.clientWidth; Hh = palco.clientHeight; const mp = cel.matches ? 1.5e6 : 3.4e6; dpr = Math.min(devicePixelRatio, cel.matches ? 1.75 : 2, Math.sqrt(mp / (W * Hh))) * escala; dpr = Math.max(dpr, .5); R.setPixelRatio(dpr); R.setSize(W, Hh, false); const w = R.domElement.width, h = R.domElement.height; POS.tam(w, h, nivel > 0 ? 4 : 0); POS.op.foco = nivel > 2; POS.op.brilho = nivel > 0; POS.raio.value = h / 135; refT.setSize(w >> 1, h >> 1); U.uTelaPx.value.set(1 / w, 1 / h); cam.aspect = W / Hh; cam.updateProjectionMatrix(); }
-const posS = u => { for (let i = 1; i < PASSO.length; i++) if (u <= PASSO[i][0]) { const [a, x] = PASSO[i - 1], [b, y] = PASSO[i]; return mix(x, y, (u - a) / (b - a)); } return PASSO[PASSO.length - 1][1]; };
+// curva suave que passa pelos pontos sem voltar atrás, e o caminho de volta (de y para x)
+function curvaM(P) { const n = P.length, h = [], d = [], m = []; for (let i = 0; i < n - 1; i++) { h[i] = P[i + 1][0] - P[i][0]; d[i] = (P[i + 1][1] - P[i][1]) / h[i]; } m[0] = d[0]; m[n - 1] = d[n - 2]; for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i]);
+  return x => { if (x <= P[0][0]) return P[0][1]; if (x >= P[n - 1][0]) return P[n - 1][1]; let i = 0; while (x > P[i + 1][0]) i++; const t = (x - P[i][0]) / h[i], a = t * t, b = a * t; return (2 * b - 3 * a + 1) * P[i][1] + (b - 2 * a + t) * h[i] * m[i] + (3 * a - 2 * b) * P[i + 1][1] + (b - a) * h[i] * m[i + 1]; }; }
+const volta = (f, y, b) => { let a = 0; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (f(m) < y - 1e-4) a = m; else b = m; } return b; };
+const posS = curvaM(PASSO), deR = curvaM(RITMO.map(([u, r]) => [r, u])), paraR = u => u <= 0 ? 0 : u >= FIM ? RF : volta(deR, u, RF);
 function camera(u, x, y, z) {
   let i = 1; while (i < CAM.length - 1 && CAM[i].u < u) i++; const K = q => cel.matches ? { ...q, ...(q.m.p ? { o: null } : q.m.o ? { p: null } : {}), ...q.m } : q, a = K(CAM[i - 1]), b = K(CAM[i]), t = suave(lim((u - a.u) / (b.u - a.u)));
   const gi = mix(a.giro, b.giro, t) * Math.PI / 180, al = mix(a.alto, b.alto, t) * Math.PI / 180, H = mix(a.H, b.H, t), d = H / (2 * Math.tan(cam.fov * Math.PI / 360)), sg = Math.sin(gi), cg = Math.cos(gi), pt = q => q.p || [x + q.o[0] * cg + q.o[2] * sg, y + q.o[1], z - q.o[0] * sg + q.o[2] * cg], A = pt(a), C = pt(b);
@@ -304,9 +313,13 @@ let golIni = -1, tAg = 0; const golT = () => golIni < 0 ? -1 : tAg - golIni;
 // jogo no telão: laço de jogada, e o gol quando o cliente recebe o chopp
 function filme(festa, dt) { if (!jogo) return; const [a, b, c] = jogo.partes; if (vid.readyState < 2) return; if (vid.paused && !document.hidden) vid.play().catch(() => { }); const t = vid.currentTime; if (festa) { if (!filme.g) { filme.g = 1; vid.currentTime = b; } else if (t > c - .12) vid.currentTime = jogo.festa || b; } else { if (filme.g) { filme.g = 0; vid.currentTime = a; } else if (t > b - .10) vid.currentTime = a; } const i = lim(t * jogo.fps | 0, 0, jogo.cor.length - 1), q = jogo.cor[i]; for (let k = 0; k < 3; k++) corTela[k] = mix(corTela[k], q[k], lim(dt * 14)); }
 let uS = 0, tAnt = 0, areaAt = '', fotoAt = 0, uAt = 0, tCub = 0;
+// o cliente segue a rolagem em passo de gente: sai devagar, e só corre se ficar muito para trás
+function segue(uA, dt) {
+  const d = uA - uS; if (calmo || Math.abs(d) > 7) { uS = uA; return; } if (!(dt > 0) || !d) return; let p = d * (1 - Math.exp(-dt * 6)); const a = posS(uS), x = Math.max(0, Math.abs(posS(uA) - a) - 4), teto = (mix(1.45, 3.2, faixa(a, 1.5, 14)) + .55 * x + .13 * x * x) * dt, anda = Math.abs(posS(uS + p) - a); if (anda > 1e-6 && anda > teto) p *= teto / anda; uS += p;
+}
 function quadro(ms) {
   requestAnimationFrame(quadro); const dt = Math.min(.05, (ms - tAnt) / 1000 || .016); tAnt = ms; const topo = viagem.getBoundingClientRect(); if (topo.bottom < -40 || document.hidden || !camada.hidden) { if (!vid.paused) vid.pause(); return; }
-  const uA = lim(-topo.top / curso()) * FIM; uS = calmo ? uA : Math.abs(uA - uS) > 7 ? uA : mix(uS, uA, 1 - Math.exp(-dt * 7)); desenha(uS, dt, ms / 1000);
+  const uA = deR(lim(-topo.top / curso()) * RF); segue(uA, dt); desenha(uS, dt, ms / 1000);
   // se a placa não acompanha, tira primeiro o que menos se nota: foco, nitidez, reflexo
   if (dt > .030) { if (++lentos > 34) { lentos = 0; if (nivel > 2) nivel = 2; else if (escala > .72) escala -= .14; else if (nivel > 0) nivel--; medir(); } } else lentos = Math.max(0, lentos - .6);
 }
@@ -331,7 +344,7 @@ function desenha(u, dt, t) {
   R.setRenderTarget(POS.cenaT); limpa(); R.render(cena, cam); const dF = cam.position.distanceTo(t1.set(x, gy + 1, z)); const fl = faixa(u, 10.2, 10.8) * (1 - faixa(u, 12, 12.6)) + faixa(u, 20.2, 20.9); POS.aplica(cam, dF, dF * ((K.sol ? .72 : .6) + fl * 1.6), t); interfaceU(u);
 }
 function interfaceU(u) {
-  $('#abre').style.opacity = 1 - faixa(u, .75, 1.25); $('#abre').style.visibility = u > 1.3 ? 'hidden' : ''; $('#trilha').style.transform = `scaleX(${u / FIM})`; $('#pular').style.visibility = u > 20.4 || u < 1.25 ? 'hidden' : ''; $('#ver360').style.visibility = u < 1.25 ? 'hidden' : '';
+  $('#abre').style.opacity = 1 - faixa(u, .75, 1.25); $('#abre').style.visibility = u > 1.3 ? 'hidden' : ''; $('#trilha').style.transform = `scaleX(${paraR(u) / RF})`; $('#pular').style.visibility = u > 20.4 || u < 1.25 ? 'hidden' : ''; $('#ver360').style.visibility = u < 1.25 ? 'hidden' : '';
   const pj = (a, b, c) => { pr.set(a, b, c).project(cam); return [(pr.x * .5 + .5) * W, (-pr.y * .5 + .5) * Hh]; }; let prox = 1e5, chaoOp = 0;
   for (let i = TEXTOS.length - 1; i >= 0; i--) { const q = TEXTOS[i], e = q.el.style; let op;
     if (q.u) op = faixa(u, q.u[0], q.u[0] + .22) * (1 - faixa(u, q.u[1] - .22, q.u[1])); // quadro
@@ -343,9 +356,9 @@ function interfaceU(u) {
 }
 
 /* ---------- Ligação com o tour 360° ---------- */
-const uDe = s => { for (let i = 1; i < PASSO.length; i++) if (s <= PASSO[i][1]) { const [a, x] = PASSO[i - 1], [b, y] = PASSO[i]; return y == x ? a : mix(a, b, (s - x) / (y - x)); } return PASSO[PASSO.length - 1][0]; };
+const uDe = s => volta(posS, s, FIM);
 const fotoDe = u => { const s = posS(u); return FOTOS.reduce((a, b) => Math.abs(b[0] - s) < Math.abs(a[0] - s) ? b : a)[1]; }, uFoto = n => LUGAR[n] == null ? null : Math.max(1.35, uDe(LUGAR[n]));
-const pula = u => { if (u == null) return; uS = u; scrollTo({ top: viagem.offsetTop + u / FIM * curso(), behavior: 'instant' }); };
+const pula = u => { if (u == null) return; uS = u; scrollTo({ top: viagem.offsetTop + paraR(u) / RF * curso(), behavior: 'instant' }); };
 let ultimo = null; const camada = $('#tour');
 function abreTour(h) { ultimo = null; const q = camada.querySelector('iframe'); if (q) q.contentWindow.location.hash = '#' + h; else { const f = document.createElement('iframe'); f.title = 'Tour 360° do Bar da Massa'; f.allow = 'fullscreen; gyroscope; accelerometer'; f.src = TOUR + '?caminhada=1#' + h; camada.prepend(f); } camada.hidden = false; document.documentElement.style.overflow = 'hidden'; $('#fechaTour').focus({ preventScroll: true }); }
 function fechaTour() { if (camada.hidden) return; camada.hidden = true; document.documentElement.style.overflow = ''; if (ultimo != null) pula(uFoto(ultimo)); $('#ver360').focus({ preventScroll: true }); }
@@ -365,4 +378,4 @@ if (location.hash == '#fps') { // medidor de fluidez: abrir a página com #fps n
   const d = document.createElement('div'); d.id = 'fps'; d.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:30;background:#121212;color:#fff;padding:6px 10px;border-radius:4px;max-width:calc(100vw - 32px)'; document.body.append(d); let n = 0, t0 = performance.now(), pior = 0, ant = t0, tudo = [];
   (function f(t) { requestAnimationFrame(f); n++; pior = Math.max(pior, t - ant); ant = t; if (t - t0 > 1000) { tudo.push(Math.round(n * 1000 / (t - t0))); d.textContent = `quadros por segundo: ${tudo.slice(-9).join(' ')} | pior quadro ${pior.toFixed(0)} ms | nível ${nivel} | nitidez ${dpr.toFixed(2)} | ${(R.info.render.triangles / 1e3).toFixed(0)} mil triângulos, ${R.info.render.calls} peças, ${torcida.n} pessoas | ${MARCAS.join(', ')}`; n = 0; t0 = t; pior = 0; } })(t0);
 }
-window.cena3d = { desenha, posS, FIM, R, cam, U, CAM, TEXTOS, cli, gar, casa, plano2, chao, uFoto, fotoDe, POS, TOM, modo, captura, torcida, vid, filme, medir, nivel: v => { nivel = v; medir(); }, ensaio: v => { if (v) { POS.tam(96, 54, 0); refT.setSize(48, 27); } else medir(); } }; if (!doEndereco()) tAnt = performance.now(); requestAnimationFrame(quadro);
+window.cena3d = { desenha, posS, FIM, paraR, RF, R, cam, U, CAM, TEXTOS, cli, gar, casa, plano2, chao, uFoto, fotoDe, POS, TOM, modo, captura, torcida, vid, filme, medir, nivel: v => { nivel = v; medir(); }, ensaio: v => { if (v) { POS.tam(96, 54, 0); refT.setSize(48, 27); } else medir(); } }; if (!doEndereco()) tAnt = performance.now(); requestAnimationFrame(quadro);
