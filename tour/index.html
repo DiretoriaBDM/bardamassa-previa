@@ -539,6 +539,7 @@ function Mapa(){
     (function q(t){var u=Math.min(1,(t-t0)/ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;M.z=z0*Math.pow(z/z0,e);var k=Math.abs(z-z0)<.5?e:(1/z0-1/M.z)/(1/z0-1/z);M.x=x0+(x-x0)*k;M.y=y0+(y-y0)*k;des();if(u<1)an=requestAnimationFrame(q)})(t0)}
   function andar(f){if(M.f==f)return;M.f=f;F.classList.toggle('cima',!!f);if(f)imagens(ps,'s');des()}
   function foco(k,ms){M.k=k;var c=$('abas');c.querySelectorAll('button').forEach(function(b){var on=(b.dataset.k||'')==(k||'');b.setAttribute('aria-pressed',on);if(on&&cel.matches)c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:'smooth'})});
+    if(k){var st=function(n){var x=NOS[n]&&NOS[n].s;return x=='acesso'?'camarote':x};if(st(M.n)!=k)M.n=!M.novo&&st(atual)==k?+atual:SET[k].no;if(st(sel)!=k)mostra(M.n)}else{M.n=M.novo||atual==null?36:+atual;mostra(M.n)} /* o cartão mostra uma vista do setor escolhido */
     andar(k?ZON[k][0]:0);for(var n in P){P[n].el.classList.toggle('fora',!!k&&P[n].s!=k);P[n].el.tabIndex=!k||P[n].s==k?0:-1}
     R.forEach(function(r){r.el.classList.toggle('some',!!k&&r.k==k)});acende(null);
     var r=k?ZON[k][1]:[-16.6,-3.3,24.4,35.7],a=cabe(r);if(cel.matches&&k){var zm={esplanada:19,geral:26}[k]||0;if(a[2]<zm){var q=PT[atual]&&NOS[atual].s==k?P[atual]:P[SET[k].no];var hw=(M.W-28)/2/zm,hh=(M.H-M.p[0]-M.p[2])/2/zm,en=function(v,a,b){return a>b?(a+b)/2:Math.max(a,Math.min(b,v))};a=[en(q.x,r[0]+hw,r[2]-hw),en(q.y,r[1]+hh,r[3]-hh),zm]}}
