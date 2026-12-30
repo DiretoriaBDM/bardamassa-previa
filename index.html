@@ -15,7 +15,7 @@
 <link rel="preload" href="fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/abertura-1600.webp" imagesrcset="img/abertura-1200.webp 1200w, img/abertura-1600.webp 1600w, img/abertura-2200.webp 2200w" imagesizes="(min-width:1500px) 90vw, 100vw" media="(min-width:821px)">
 <link rel="preload" as="image" href="img/abertura-m-720.webp" imagesrcset="img/abertura-m-720.webp 720w, img/abertura-m-1000.webp 1000w" imagesizes="100vw" media="(max-width:820px)">
-<link rel="stylesheet" href="casa.css?v=20261229u">
+<link rel="stylesheet" href="casa.css?v=20261229v">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Bar da Massa">
@@ -405,7 +405,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
   <p class="rp-b"><span>Galo Esportes Bar Ltda</span><span>Av. Olegário Maciel, 1516, Lourdes, Belo Horizonte</span></p>
 </div></footer>
 
-<script src="casa.js?v=20261229u"></script>
+<script src="casa.js?v=20261229v"></script>
 <script>(function(){
 'use strict';
 /* A programação vem de programacao.json (tarefa semanal) e os eventos à venda de eventos.json (robô da Ticketwork, de hora em hora). */
@@ -491,7 +491,7 @@ function faixa(n){
 }
 
 /* ---------- competições e dias ---------- */
-function ultimo(n){var u=P.ate;futuros(n).forEach(function(e){var a=quando(e.inicio);if(a&&a.d>u)u=a.d});return u<n.d?n.d:u}
+function ultimo(n){var u=P.ate,q=soma(n.d,13);if(q>u)u=q;futuros(n).forEach(function(e){var a=quando(e.inicio);if(a&&a.d>u)u=a.d});return u<n.d?n.d:u}
 function pintaLigas(n){
   var c={};P.galo.concat(P.telao).forEach(function(r){var h=r.h.join?r.h:[r.h];if(r.d<n.d||acabou(r.d,h,r.liga,n))return;(c[r.liga]=c[r.liga]||{q:r.d+h[0].padStart(5,'0'),n:0}).n++});
   var ks=Object.keys(c).sort(function(a,b){return a==='mineiro'?-1:b==='mineiro'?1:c[b].n-c[a].n||(c[a].q<c[b].q?-1:1)});
@@ -527,8 +527,8 @@ function zap(d){
 function pintaPainel(n){
   var q=$('#painel');if(liga)return pintaLiga(n,q);
   var gs=galoDe(dia),ts=telaDe(dia),cs=casaDe(dia),f=fecha(dia),r=rel(dia,n),g=gs[0],u=g&&venda(vende(g,n)),lk=dif(dia,n.d),b='';
-  if(g){var j=gi(g)-ANTES;b='<p>Dia de jogo do Galo: a partir das '+hh(j)+', a entrada é por ingresso do setor.</p>'+(u?'<a class="bt o" href="'+esc(u)+'" target="_blank" rel="noopener">Comprar ingresso</a>':'')+(j>=870&&lk<=RESERVA?'<a class="bt'+(u?'':' o')+'" href="'+RES+'" target="_blank" rel="noopener">Reservar para o almoço</a>':'')}
-  else b=lk<=RESERVA?'<a class="bt o" href="'+RES+'" target="_blank" rel="noopener">Reservar mesa</a>':'<span class="bt x">Reservas em breve</span>';
+  if(g){var j=gi(g)-ANTES;b='<p>Dia de jogo do Galo: a partir das '+hh(j)+', a entrada é por ingresso do setor.</p>'+(u?'<a class="bt o" href="'+esc(u)+'" target="_blank" rel="noopener">Comprar ingresso</a>':'')+(j>=870&&lk<=RESERVA&&(lk||n.m<840)?'<a class="bt'+(u?'':' o')+'" href="'+RES+'" target="_blank" rel="noopener">Reservar para o almoço</a>':'')}
+  else b=!lk&&n.m>=f.m-60?'':lk<=RESERVA?'<a class="bt o" href="'+RES+'" target="_blank" rel="noopener">Reservar mesa</a>':'<span class="bt x">Reservas em breve</span>';
   q.innerHTML='<div class="pn-h"><h3>'+(r?'<em>'+r+'</em> ':'')+esc(r?longa(dia).replace(/^[^,]+, /,''):longa(dia))+'</h3><p>'+ic('h')+esc(f.x||'Casa aberta das 11h30 '+crase(f.t))+'</p></div>'
     +'<div class="pn-g"><div><h4>No telão e nas TVs</h4>'+(gs.length||ts.length?'<ul class="jo">'+gs.map(function(x){return linhaGalo(x,n)}).join('')+ts.map(function(x){return linha(x,dia,n)}).join('')+'</ul>':'<p style="padding:20px 0;color:var(--mt)">Os jogos deste dia ainda não saíram. Volte em breve.</p>')+'</div>'
     +'<div class="pn-c"><h4>Na casa</h4><ul class="cs">'+cs.map(function(c){return '<li>'+ic(c[0])+'<div><b>'+esc(c[1])+'</b><span>'+esc(c[2]||'')+'</span></div></li>'}).join('')+'</ul><div class="pn-b">'+b+'<a class="bt" href="'+esc(zap(dia))+'" target="_blank" rel="noopener">'+ic('w')+'Chamar a turma</a></div></div></div>';
