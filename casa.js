@@ -9,11 +9,11 @@
   function fora(u){return ' href="'+u+'" target="_blank" rel="noopener"'}
   function monta(){
     g=document.createElement('div');g.className='gaveta';g.id='gaveta';g.hidden=true;
-    var S=[['programacao','Programação'],['jogos','Jogos do Galo'],['cardapio','Comer e beber'],['eventos','Eventos'],['duvidas','Dúvidas'],['visite','Como chegar']];
+    var S=[['programacao','Programação'],['cardapio','Cardápio'],['jogos','Jogos do Galo'],['eventos','Eventos'],['duvidas','Dúvidas'],['visite','Como chegar']];
     g.innerHTML='<button class="g-v" tabindex="-1" aria-hidden="true"></button><div class="g-c" role="dialog" aria-modal="true" aria-label="Menu"><div class="g-t"><b>Menu</b><button class="g-x" aria-label="Fechar o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>'
       +'<nav class="g-n" aria-label="Seções">'+S.map(function(s){return '<a href="'+base+'#'+s[0]+'">'+s[1]+'</a>'}).join('')+'</nav>'
       +'<div class="g-d"><a href="'+base+'caminhada/"><img src="'+base+'img/caminhada-'+(escuro()?'escuro':'claro')+'-m.webp" alt="" loading="lazy"><b>Caminhada</b></a><a href="'+base+'tour/"><img src="'+base+'img/giro-560.webp" alt="" loading="lazy"><b>Tour 360°</b></a></div>'
-      +'<div class="g-a"><a class="g-o"'+fora(RES)+'>Reservar mesa</a><a'+fora(CARD)+'>Cardápio</a><a'+fora(ZAP)+'>WhatsApp</a><a'+fora('https://www.instagram.com/bardamassaoficial')+'>Instagram</a><button type="button" data-tema="txt"></button></div></div>';
+      +'<div class="g-a"><a class="g-o"'+fora(RES)+'>Reservar mesa</a><a'+fora(CARD)+'>Ver o cardápio</a><a'+fora(ZAP)+'>WhatsApp</a><a'+fora('https://www.instagram.com/bardamassaoficial')+'>Instagram</a><button type="button" data-tema="txt"></button></div></div>';
     document.body.appendChild(g);cor();
     g.addEventListener('click',function(e){if(e.target.closest('[data-tema]')){troca();return}if(e.target.closest('.g-v,.g-x')||(e.target.closest('a')&&!e.target.closest('a').target))fecha()});
     g.addEventListener('keydown',function(e){
