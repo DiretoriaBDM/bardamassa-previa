@@ -1,0 +1,39 @@
+name: Programação do site
+
+# Baixa para o próprio site os escudos e as logos que faltarem na programação.
+# Roda sozinho quando programacao.json ou o cadastro mudam; também dá para rodar em Actions > Run workflow.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['programacao.json', 'programacao/ligas.json', 'programacao/times.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-eventos
+  cancel-in-progress: false
+
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            programacao
+            logos
+      - run: pip install -q pillow && python3 programacao/logos.py
+      - name: Gravar
+        run: |
+          git config user.name "Programação do site"
+          git config user.email "actions@users.noreply.github.com"
+          git add --sparse logos
+          git diff --cached --quiet && { echo "Nada novo"; exit 0; }
+          git commit -q -m "Logos da programação"
+          for t in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 8; done; exit 1
