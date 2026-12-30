@@ -87,8 +87,8 @@ async function pacote(u) { const b = await baixa(u), a = await new Response(b.st
 const decod = B => ([k, o, l, c, s]) => { const f = B.subarray(o, o + l); if (k == 'r') return f.slice(); const r = new Uint8Array(c * s); if (k == 'v') MD.decodeVertexBuffer(r, c, s, f); else MD.decodeIndexBuffer(r, c, s, f); return r; };
 const malhas = dec => m => { const r = { n: m.n }, tp = { p: Int16Array, n: Int8Array, u: Uint16Array, j: Uint8Array, w: Uint8Array }; for (const k in m.f) { const a = dec(m.f[k]); r[k] = new tp[k](a.buffer); } const i = new Uint32Array(dec(m.i).buffer); r.i = m.n < 65536 ? Uint16Array.from(i) : i; if (m.q) { r.q = {}; for (const k in m.q) r.q[k] = new Int16Array(dec(m.q[k]).buffer); } return r; };
 async function imagem(u, op = {}) { const b = await baixa(u); let i; try { i = await createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', ...(op.lado ? { resizeWidth: op.lado, resizeQuality: 'high' } : {}) }); } catch (e) { i = new Image(); i.src = URL.createObjectURL(b); await i.decode(); } const t = new T.Texture(i); t.flipY = false; t.colorSpace = T.NoColorSpace; t.generateMipmaps = !op.dado; t.minFilter = op.dado == 2 ? T.NearestFilter : op.dado ? T.LinearFilter : T.LinearMipmapLinearFilter; t.magFilter = op.dado == 2 ? T.NearestFilter : T.LinearFilter; t.anisotropy = op.dado ? 1 : 8; t.needsUpdate = true; return t; }
-let modoAt = 'claro'; try { modoAt = localStorage.getItem('modo') || (document.documentElement.dataset.theme == 'dark' ? 'escuro' : 'claro'); } catch (e) { }
-if (modoAt != 'escuro') modoAt = 'claro'; document.documentElement.dataset.modo = modoAt;
+let modoAt = document.documentElement.dataset.bdm == 'dark' ? 'escuro' : 'claro'; // o modo claro ou escuro vale para o site inteiro (casa.js)
+document.documentElement.dataset.modo = modoAt;
 const mapas = {}, mapa = m => mapas[m] = mapas[m] || Promise.all([imagem(`mapa-${m}.webp`, { dado: 1 }), pacote(`vert-${m}.bin`).then(({ J: j, B }) => { const d = decod(B)(j.v), n = d.length / 4, a = new Uint8Array(1024 * Math.ceil(n / 1024) * 4); a.set(d); const t = new T.DataTexture(a, 1024, Math.ceil(n / 1024)); t.needsUpdate = true; return t; })]);
 const ATLAS = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'k1', 'k2'].map(k => 'g-' + k), PTX = [...['roupa', 'tenis', 'pele', 'cabelo', 'eyes_brown', 'eyebrows_eyebrow001', 'eyelashes_eyelashes02'].map(k => 'p-cliente-' + k), ...['roupa', 'tenis', 'meia', 'pele', 'cabelo', 'eyes_brown', 'eyebrows_eyebrow003', 'eyelashes_eyelashes02', 'avental'].map(k => 'p-garcom-' + k), 'p-roupa-n'];
 const tex = {}, puxa = l => Promise.all(l.map(async k => tex[k] = await imagem(k + '.webp', cel.matches && k.startsWith('g-') ? { lado: 512 } : {}))), foto = async u => { const i = new Image(); i.src = u + VER; await i.decode(); return i; };
@@ -268,12 +268,12 @@ const TOM = { // luz do telão, exposição, brilho e cor de cada modo
   escuro: { fundo: '#0c0c0d', led: 1.5, neon: 1.5, tb: 1.55, tl: 4.2, sol: 0, ex: .95, pt: 1.32, st: 1.30, br: .13, lim: 1.5, vi: .42, cor: [1.03, 1, .955], amb: .34, ambF: 1, arte: 1.3, so: .78 }
 };
 let K = TOM[modoAt], corTela = [.42, .60, .38], mapaPronto = false;
-async function modo(m, grava) {
-  if (grava) try { localStorage.setItem('modo', m); } catch (x) { } const [mp, vt] = await mapa(m); modoAt = m; K = TOM[m]; document.documentElement.dataset.modo = m; const F = POS.fim, C = J.modos.claro;
+async function modo(m) {
+  const [mp, vt] = await mapa(m); modoAt = m; K = TOM[m]; document.documentElement.dataset.modo = m; const F = POS.fim, C = J.modos.claro;
   U.tMapa.value = mp; U.tVert.value = vt; U.tSonda.value = sondaD[m].t; U.uMax.value = J.max[m]; U.uMaxT.value = J.max.tela; U.uFundo.value.set(K.fundo); U.uClaro.value = m == 'claro' ? 1 : 0; U.uLed.value = K.led; U.uNeon.value = K.neon; uTB.value = K.tb; U.uSolC.value.setRGB(...C.cs.map(v => v * K.sol)); U.uSombK.value = K.so; U.uAmbM.value = K.amb; U.uAmbF.value = K.ambF; arteM.color.setScalar(K.arte); placas.forEach(p => p.color.setScalar(m == 'claro' ? .85 : 1.1));
   F.uEx.value = K.ex; F.uPt.value = K.pt; F.uSt.value = K.st; F.uBr.value = K.br; F.uVi.value = K.vi; F.uCor.value.set(...K.cor); POS.lim.value = K.lim; mapaPronto = false;
 }
-$('#modo').onclick = () => modo(document.documentElement.dataset.modo == 'escuro' ? 'claro' : 'escuro', 1).then(() => captura());
+addEventListener('bdm-tema', e => modo(e.detail == 'dark' ? 'escuro' : 'claro').then(() => captura()));
 
 /* ---------- Reflexos do ambiente: quatro pontos da casa ---------- */
 const cinza = new T.WebGLCubeRenderTarget(4, { type: T.HalfFloatType }), CUBOS = [[15.4, 1.5, -8], [26, 1.7, .9], [40, 1.8, 1.5], [38, 4.9, .6]].map(p => ({ p: V3(...p), t: new T.WebGLCubeRenderTarget(128, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter }) })), cubo = new T.CubeCamera(.08, 70, cinza);
@@ -344,15 +344,15 @@ function desenha(u, dt, t) {
   R.setRenderTarget(POS.cenaT); limpa(); R.render(cena, cam); const dF = cam.position.distanceTo(t1.set(x, gy + 1, z)); const fl = faixa(u, 10.2, 10.8) * (1 - faixa(u, 12, 12.6)) + faixa(u, 20.2, 20.9); POS.aplica(cam, dF, dF * ((K.sol ? .72 : .6) + fl * 1.6), t); interfaceU(u);
 }
 function interfaceU(u) {
-  $('#abre').style.opacity = 1 - faixa(u, .75, 1.25); $('#abre').style.visibility = u > 1.3 ? 'hidden' : ''; $('#trilha').style.transform = `scaleX(${paraR(u) / RF})`; $('#pular').style.visibility = u > 20.4 || u < 1.25 ? 'hidden' : ''; $('#ver360').style.visibility = u < 1.25 ? 'hidden' : '';
+  $('#abre').style.opacity = 1 - faixa(u, .75, 1.25); $('#abre').style.visibility = u > 1.3 ? 'hidden' : ''; $('#trilha').style.transform = `scaleX(${paraR(u) / RF})`; $('#lado').style.visibility = u < 1.25 ? 'hidden' : '';
   const pj = (a, b, c) => { pr.set(a, b, c).project(cam); return [(pr.x * .5 + .5) * W, (-pr.y * .5 + .5) * Hh]; }; let prox = 1e5, chaoOp = 0;
   for (let i = TEXTOS.length - 1; i >= 0; i--) { const q = TEXTOS[i], e = q.el.style; let op;
     if (q.u) op = faixa(u, q.u[0], q.u[0] + .22) * (1 - faixa(u, q.u[1] - .22, q.u[1])); // quadro
     else { const fora = q.z != null; op = fora ? faixa(u, 1.95, 2.35) * (1 - faixa(u, 4.15, 4.55)) : faixa(u, 5.95, 6.4) * (1 - faixa(u, 8.5, 8.9)); if (op > 0) { let [X, Yt] = fora ? pj(12.48, 0, q.z) : pj(q.x, 0, 3.92); if (cel.matches) { X = Math.min(Math.max(16, X), prox - (q.a ? 300 : 236) - 26); prox = Math.max(16, X); } if (X < -480 || X > W + 40) op = 0; chaoOp = Math.max(chaoOp, op); e.transform = `translate(${X}px,${Math.min(Yt + (cel.matches ? 34 : 58), Hh - (cel.matches ? 190 : q.a ? 150 : 132))}px)`; } }
     e.visibility = op > .01 ? 'visible' : 'hidden'; e.opacity = op; }
   $('#base').style.opacity = chaoOp * .92;
-  for (const c of CANTOS) { const op = faixa(u, c[1], c[1] + .25) * (1 - faixa(u, c[2] - .25, c[2])); let ok = op > .02; if (ok) { const [X, Y] = pj(...c[0]); ok = X > 26 && X < W - 26 && Y > 70 && Y < Hh - 90; if (ok) { c.el.style.transform = `translate(${X}px,${Y}px)`; c.el.classList.toggle('esq', X > W - 210); c.el.classList.toggle('mudo', !cel.matches && Y < 168 && X > W - 560); } } c.el.style.visibility = ok ? 'visible' : 'hidden'; c.el.style.opacity = op; }
-  const ft = fotoDe(u); if (ft != fotoAt) { fotoAt = ft; $('#ver360').href = TOUR + '#node' + ft; } let ar = ''; for (const [n, q] of AREAS) if (u >= q) ar = n; if (u > VOLTA && u < AREAS[4][1]) ar = 'Geral'; if (ar != areaAt) { areaAt = ar; $('#agora').textContent = ar; [...nav.children].forEach(b => b.setAttribute('aria-current', b.textContent == ar)); }
+  for (const c of CANTOS) { const op = faixa(u, c[1], c[1] + .25) * (1 - faixa(u, c[2] - .25, c[2])); let ok = op > .02; if (ok) { const [X, Y] = pj(...c[0]); ok = X > 26 && X < W - 26 && Y > 100 && Y < Hh - 90; if (ok) { c.el.style.transform = `translate(${X}px,${Y}px)`; c.el.classList.toggle('esq', X > W - 210); c.el.classList.toggle('mudo', !cel.matches && Y < 176 && X > W - 780); } } c.el.style.visibility = ok ? 'visible' : 'hidden'; c.el.style.opacity = op; }
+  const ft = fotoDe(u); if (ft != fotoAt) { fotoAt = ft; $('#ver360').href = TOUR + '#node' + ft; const a3 = document.querySelector('.casa-abas .a3'); if (a3) a3.href = TOUR + '#node' + ft; } let ar = ''; for (const [n, q] of AREAS) if (u >= q) ar = n; if (u > VOLTA && u < AREAS[4][1]) ar = 'Geral'; if (ar != areaAt) { areaAt = ar; [...nav.children].forEach(b => { const eu = b.textContent == ar; b.setAttribute('aria-current', eu); if (eu && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }); }
 }
 
 /* ---------- Ligação com o tour 360° ---------- */

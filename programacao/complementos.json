@@ -1,23 +1,91 @@
 {
- "_": "O que o doc 09 não traz em tabela. Horários especiais: o que vale é a seção 1 do doc 09. Conferir a cada atualização.",
- "google": {"nota": "4,9", "avaliacoes": 187, "lida": "2026-12-25"},
+ "_": "O que o doc 09 não traz em tabela. Horários especiais: o que vale é a seção 1 do doc 09. Conferir a cada atualização. Avisos: promoções da casa que aparecem no dia (dias: 0 = domingo). Feriados: trocam o almoço para o buffet premium e tiram o happy hour.",
+ "google": {
+  "nota": "4,9",
+  "avaliacoes": 187,
+  "lida": "2026-12-25"
+ },
  "horarios": {
-  "2026-12-31": {"fecha": "16h", "txt": "Véspera de Ano Novo: almoço e bar até as 16h"},
-  "2027-01-01": {"fecha": "22h", "txt": "Ano Novo: aberto das 11h30 às 22h"},
-  "2027-01-18": {"fecha": "1h30", "txt": "Casa aberta até a 1h30 para os playoffs da NFL"},
-  "2027-01-24": {"fecha": "0h", "txt": "Casa aberta até a 0h para os playoffs da NFL"},
-  "2027-01-31": {"fecha": "0h", "txt": "Casa aberta até a 0h para as finais de conferência da NFL"}
+  "2026-12-31": {
+   "fecha": "16h",
+   "txt": "Véspera de Ano Novo: almoço e bar até as 16h"
+  },
+  "2027-01-01": {
+   "fecha": "22h",
+   "txt": "Ano Novo: aberto das 11h30 às 22h"
+  },
+  "2027-01-18": {
+   "fecha": "1h30",
+   "txt": "Casa aberta até a 1h30 para os playoffs da NFL"
+  },
+  "2027-01-24": {
+   "fecha": "0h",
+   "txt": "Casa aberta até a 0h para os playoffs da NFL"
+  },
+  "2027-01-31": {
+   "fecha": "0h",
+   "txt": "Casa aberta até a 0h para as finais de conferência da NFL"
+  }
  },
  "galo": {
-  "2027-01-06": {"det": "1ª rodada", "local": "Arena MRV"},
-  "2027-01-09": {"det": "2ª rodada", "local": "Parque do Sabiá, Uberlândia"},
-  "2027-01-13": {"det": "3ª rodada", "local": "Arena MRV"},
-  "2027-01-17": {"det": "4ª rodada, clássico", "local": "Mineirão"},
-  "2027-01-20": {"det": "5ª rodada", "local": "Arena MRV"},
-  "2027-01-23": {"det": "6ª rodada", "local": "Arena do Jacaré, Sete Lagoas"}
+  "2027-01-06": {
+   "det": "1ª rodada",
+   "local": "Arena MRV"
+  },
+  "2027-01-09": {
+   "det": "2ª rodada",
+   "local": "Parque do Sabiá, Uberlândia"
+  },
+  "2027-01-13": {
+   "det": "3ª rodada",
+   "local": "Arena MRV"
+  },
+  "2027-01-17": {
+   "det": "4ª rodada, clássico",
+   "local": "Mineirão"
+  },
+  "2027-01-20": {
+   "det": "5ª rodada",
+   "local": "Arena MRV"
+  },
+  "2027-01-23": {
+   "det": "6ª rodada",
+   "local": "Arena do Jacaré, Sete Lagoas"
+  }
  },
  "detalhes": {
   "2027-01-12|copa-liga": "Semifinal",
   "2027-01-13|copa-liga": "Semifinal"
- }
+ },
+ "feriados": {
+  "2027-01-01": "Ano Novo",
+  "2027-03-26": "Sexta-feira Santa",
+  "2027-04-21": "Tiradentes",
+  "2027-05-01": "Dia do Trabalho",
+  "2027-05-27": "Corpus Christi",
+  "2027-08-15": "Assunção de Nossa Senhora",
+  "2027-09-07": "Independência",
+  "2027-10-12": "Nossa Senhora Aparecida",
+  "2027-11-02": "Finados",
+  "2027-11-15": "Proclamação da República",
+  "2027-11-20": "Consciência Negra",
+  "2027-12-08": "Imaculada Conceição",
+  "2027-12-25": "Natal"
+ },
+ "avisos": [
+  {
+   "de": "2027-01-01",
+   "ate": "2027-01-31",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "i": "k",
+   "t": "Brinquedoteca grátis",
+   "x": "Para crianças de até 12 anos, de segunda a sexta em janeiro"
+  }
+ ]
 }

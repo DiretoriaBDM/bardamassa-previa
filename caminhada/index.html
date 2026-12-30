@@ -21,17 +21,18 @@
 <script>if(/github\.io$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0c0d">
-<link rel="preload" href="cena.bin?v=20261229a" as="fetch" crossorigin>
-<link rel="preload" href="gente.bin?v=20261229a" as="fetch" crossorigin>
+<link rel="preload" href="cena.bin?v=20261229u" as="fetch" crossorigin>
+<link rel="preload" href="gente.bin?v=20261229u" as="fetch" crossorigin>
 <link rel="preload" href="../fontes/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
-<style id="fontes">@font-face{font-family:"Big Shoulders Display";font-weight:600 900;font-display:swap;src:url(../fontes/big-shoulders.woff2) format("woff2")}@font-face{font-family:"Space Grotesk";font-weight:400 700;font-display:swap;src:url(../fontes/space-grotesk.woff2) format("woff2")}</style>
+<link rel="stylesheet" href="../casa.css?v=20261229u">
+<script>try{if(localStorage.getItem('bdm-theme')==='dark')document.documentElement.setAttribute('data-bdm','dark')}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#f4f2ee;--chao:#e6e2da;--ink:#121212;--mut:#57534c;--ouro:#c4933d;--ouro-t:#7d5a17;--linha:#cfc9be;--card:#fff}
 :root[data-modo=escuro]{color-scheme:dark;--bg:#0c0c0d;--chao:#161617;--ink:#f6f4ef;--mut:#b9b4aa;--ouro-t:#dcae5b;--linha:#343436;--card:#1b1b1d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;font-weight:900;line-height:1.02;margin:0;text-wrap:balance}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink);white-space:nowrap;transition:transform .2s,background .2s,color .2s}
@@ -41,24 +42,13 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<style>
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:18px;padding:12px max(3.4vw,16px) 26px;pointer-events:none;background:linear-gradient(var(--bg) 0,color-mix(in srgb,var(--bg) 88%,transparent) 46%,color-mix(in srgb,var(--bg) 46%,transparent) 74%,transparent)}
-header>*{pointer-events:auto}
-header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit-mask:url(logo-branco.png) left/contain no-repeat;mask:url(logo-branco.png) left/contain no-repeat}
-.areas{display:flex;gap:4px;margin:0 auto}
-.areas button{font:500 15px "Space Grotesk",sans-serif;color:var(--mut);background:none;border:0;border-bottom:3px solid transparent;min-height:44px;padding:0 12px;cursor:pointer}
-.areas button[aria-current=true]{color:var(--ink);border-color:var(--ouro);font-weight:700}
-#modo{width:46px;height:46px;border:2px solid var(--linha);border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
-#agora{display:none;font:800 19px/1 "Big Shoulders Display",sans-serif;margin:0 auto}
-@media(max-width:900px){header{gap:10px;padding:9px 16px 22px}header .logo{width:84px;height:43px}.areas{display:none}#agora{display:block}header .bt{padding:0 14px;min-height:44px}header .bt span{display:none}}
-@media(max-width:380px){#agora{display:none}#modo{margin-left:auto}}
-</style>
-<header>
-  <a class="logo" href="../" aria-label="Bar da Massa, voltar ao site"></a>
-  <nav class="areas" aria-label="Áreas da casa"></nav>
-  <span id="agora" aria-live="polite"></span>
-  <button id="modo" aria-label="Trocar entre modo claro e escuro"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
-  <a class="bt ouro" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar<span>&nbsp;mesa</span></a>
+<header class="casa">
+  <a class="casa-logo" href="../" aria-label="Bar da Massa, página inicial"></a>
+  <nav class="casa-abas" aria-label="Páginas do site"><a class="a1" href="../">Início</a><a class="a2" href="../caminhada/" aria-current="page">Caminhada</a><a class="a3" href="../tour/" aria-label="Tour 360°"><em><span>Tour&nbsp;</span>360°</em></a></nav>
+  <nav class="casa-links" aria-label="Seções"><a href="../#programacao">Programação</a><a href="../#jogos">Jogos do Galo</a><a href="../#cardapio">Comer e beber</a><a href="../#eventos">Eventos</a><a href="../#visite">Como chegar</a></nav>
+  <button class="casa-tema" type="button" data-tema="ic" aria-label="Trocar entre modo claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  <a class="casa-reserva" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a>
+  <button class="casa-menu" type="button" aria-label="Abrir o menu" aria-expanded="false"><span></span></button>
 </header>
 
 <style>
@@ -66,7 +56,7 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
 #palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #abre{position:absolute;left:max(3.4vw,16px);top:50%;transform:translateY(-54%);width:min(46vw,640px);z-index:3}
-#abre h1{font-size:clamp(52px,7vw,124px);line-height:.9}
+#abre h1{font-size:clamp(50px,6.6vw,120px);line-height:1}
 #abre p{font-size:clamp(17px,1.4vw,21px);max-width:30em;margin:18px 0 22px;color:var(--mut)}
 .dica{display:inline-flex;align-items:center;gap:10px;font-weight:700}
 .dica i{width:24px;height:38px;border:2px solid var(--ink);border-radius:14px;position:relative}
@@ -83,8 +73,11 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
 @media(min-width:901px) and (min-height:521px){.tx.area.quadro{max-width:500px}}
 .tx.quadro::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ouro)}
 #carga{position:absolute;inset:auto 0 0;height:4px;background:var(--linha)}#carga b{display:block;height:100%;width:0;background:var(--ouro)}
-#lado{position:absolute;right:max(3.4vw,16px);top:92px;z-index:4;display:flex;gap:8px}
-#pular,#ver360{font:500 15px/1 "Space Grotesk",sans-serif;background:color-mix(in srgb,var(--card) 76%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border:0;border-radius:999px;padding:0 18px;min-height:44px;display:flex;align-items:center;gap:9px;cursor:pointer;text-decoration:none}
+#lado{position:absolute;right:max(3.4vw,16px);top:calc(var(--topo) + 18px + env(safe-area-inset-top,0px));z-index:4;display:flex;align-items:center;gap:8px}
+.areas{display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 14px 40px -16px rgba(0,0,0,.45)}
+.areas button{flex:none;font:600 15px/1 "Space Grotesk",sans-serif;color:var(--mut);background:none;border:0;border-radius:999px;height:42px;padding:0 17px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.areas button:hover{color:var(--ink)}.areas button[aria-current=true]{background:var(--ouro);color:#121212}
+#ver360{font:500 15px/1 "Space Grotesk",sans-serif;background:color-mix(in srgb,var(--card) 76%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border:0;border-radius:999px;padding:0 20px;min-height:50px;white-space:nowrap;box-shadow:0 14px 40px -16px rgba(0,0,0,.45);display:flex;align-items:center;gap:9px;cursor:pointer;text-decoration:none}
 #ver360{background:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--bg);font-weight:700}
 .canto{text-decoration:none;position:absolute;left:0;top:0;z-index:2;visibility:hidden;border:0;background:none;padding:0;width:0;height:0;cursor:pointer;font:700 15px/1 "Space Grotesk",sans-serif}
 .canto i{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
@@ -100,20 +93,19 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
 #trilha{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--ouro);transform-origin:left;transform:scaleX(0);z-index:4}
 @media(max-width:900px) and (max-aspect-ratio:6/5){
  #viagem{height:1750vh}
- #abre{inset:0 0 auto;transform:none;width:auto;padding:74px 16px 70px;background:linear-gradient(var(--bg) 76%,transparent)}
- #abre h1{font-size:clamp(54px,17vw,92px)}
+ #abre{inset:0 0 auto;transform:none;width:auto;padding:calc(var(--topo) + 20px) 16px 70px;background:linear-gradient(var(--bg) 78%,transparent)}
+ #abre h1{font-size:clamp(46px,14.6vw,88px)}
  #abre p{font-size:16px;margin:10px 0 0;max-width:21em}
  #abre .dica{position:fixed;left:16px;right:16px;bottom:16px;justify-content:center;background:var(--card);border-radius:6px;padding:9px}
- #lado{top:auto;left:16px;right:16px;bottom:12px;justify-content:space-between}
- #pular,#ver360{padding:0 14px;font-size:15px}
+ #lado{top:auto;left:0;right:0;bottom:12px;padding:0 16px;gap:8px}.areas{flex:1;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.areas::-webkit-scrollbar{display:none}.areas button{height:40px;padding:0 14px;scroll-snap-align:center}
+ #ver360{flex:none;padding:0 15px;min-height:48px}#ver360 span{display:none}#ver360 b{font-weight:inherit}
  .canto span{font-size:14px;padding:0 10px}
  .tx{width:236px}.tx.area{width:300px}#base{height:52%}
  .tx.quadro{width:auto;max-width:none;right:16px;bottom:66px;padding:16px 18px}
 }
 @media(max-height:540px) and (min-aspect-ratio:6/5){
- header{padding:8px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}header .logo{width:74px;height:38px}#modo{width:42px;height:42px}header .bt{min-height:42px}
  #abre{left:max(16px,env(safe-area-inset-left));top:57%;width:44vw}#abre h1{font-size:clamp(34px,12.5vh,62px)}#abre p{font-size:14px;margin:8px 0 10px}.dica{font-size:14px}.dica i{width:20px;height:31px}.dica i::after{left:6px}
- #lado{top:62px;right:max(16px,env(safe-area-inset-right))}#pular,#ver360{min-height:40px;font-size:14px;padding:0 13px}
+ #lado{top:calc(var(--topo) + 10px);right:max(16px,env(safe-area-inset-right))}.areas button{height:34px;padding:0 11px;font-size:14px}#ver360{min-height:42px;font-size:14px;padding:0 13px}
  .tx.quadro{left:max(16px,env(safe-area-inset-left));bottom:18px;padding:11px 17px 13px;max-width:320px}.tx h2{font-size:33px;margin-bottom:4px}.tx h3{font-size:24px;margin-bottom:3px}.tx p{font-size:14px;line-height:1.38}
 }
 </style>
@@ -124,46 +116,28 @@ header .logo{display:block;width:108px;height:55px;background:var(--ink);-webkit
       <p>Role a página e entre no Bar da Massa. No caminho, você conhece a casa.</p>
       <span class="dica"><i aria-hidden="true"></i>Role para entrar</span>
     </div>
-    <div id="lado"><a id="ver360" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.6"/><path d="M12 2.5c2.6 0 4.6 4.2 4.6 9.5s-2 9.5-4.6 9.5-4.6-4.2-4.6-9.5 2-9.5 4.6-9.5z"/></svg>Ver em 360°</a><a id="pular" href="#mesa">Pular a caminhada</a></div>
+    <div id="lado"><nav class="areas" aria-label="Setores da casa"></nav><a id="ver360" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.6"/><path d="M12 2.5c2.6 0 4.6 4.2 4.6 9.5s-2 9.5-4.6 9.5-4.6-4.2-4.6-9.5 2-9.5 4.6-9.5z"/></svg><b><span>Ver em&nbsp;</span>360°</b></a></div>
     <div id="base"></div><div id="carga"><b></b></div><div id="trilha"></div>
   </div>
 </div>
 
 <style>
-#mesa{position:relative;z-index:5;background:var(--bg);padding:clamp(98px,9vw,130px) max(3.4vw,16px) 40px}
-#mesa .topo{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between}
-#mesa h2{font-size:clamp(48px,7vw,112px);line-height:.9;max-width:9em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;margin:clamp(32px,4vw,60px) 0 0;border-top:2px solid var(--ink)}
-.hor div{padding:18px 0}
-.hor h3{font-size:30px;margin-bottom:6px}
-.hor p{margin:0;color:var(--mut)}
-footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
-footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;border-top:1px solid var(--linha);margin-top:28px;padding-top:18px;font-size:15px;color:var(--mut)}
-@media(max-width:900px){.hor{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.hor{grid-template-columns:minmax(0,1fr)}.hor div{padding:14px 0;border-bottom:1px solid var(--linha)}.ctas .bt{flex:1 1 40%}}
+#mesa{position:relative;z-index:5;background:var(--bg);padding:clamp(84px,9vw,150px) max(3.4vw,16px) 30px}
+#mesa h2{font-size:clamp(54px,8vw,150px);line-height:.98;max-width:9em}
+#mesa>p{font-size:clamp(17px,1.4vw,21px);color:var(--mut);max-width:32em;margin:16px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}.ctas .bt{min-height:54px;padding:0 24px}
+#mesa footer{display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;border-top:1px solid var(--linha);margin-top:clamp(56px,7vw,120px);padding-top:18px;font-size:15px;color:var(--mut)}#mesa footer a{text-underline-offset:4px}
+@media(max-width:620px){.ctas .bt{flex:1 1 100%}}
 </style>
 <div id="tour" role="dialog" aria-modal="true" aria-label="Tour 360°" hidden><button id="fechaTour">Voltar à caminhada</button></div>
 <section id="mesa">
-  <div class="topo">
-    <h2>Pronto. Agora é a sua vez.</h2>
-    <div class="ctas">
-      <a class="bt ouro" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a>
-      <a class="bt" href="../#destaques">Jogos do Galo</a>
-      <a class="bt" id="tourFim" href="../tour/">Tour 360°</a>
-      <a class="bt" href="https://drive.google.com/file/d/1hqHA38wv0pZjnBODD_zX5GMTVFR5onuY/view" target="_blank" rel="noopener">Cardápio</a>
-      <a class="bt" href="https://wa.me/5531983309415" target="_blank" rel="noopener">WhatsApp</a>
-    </div>
-  </div>
-  <div class="hor">
-    <div><h3>Almoço</h3><p>Todos os dias, das 11h30 às 15h. Sábado tem feijoada com samba.</p></div>
-    <div><h3>Happy hour</h3><p>Segunda a sexta, das 16h30 às 19h30, com Chopp Brahma em dobro.</p></div>
-    <div><h3>Noite</h3><p>Segunda a quarta até 0h. Quinta a sábado até 1h. Domingo até 22h.</p></div>
-    <div><h3>Onde fica</h3><p>Av. Olegário Maciel, 1516, Lourdes, na sede histórica do Galo.</p></div>
-  </div>
-  <footer><a href="../#agenda">Agenda de jogos e eventos</a><a href="../#jogos">Setores em dia de jogo</a><a href="../">Voltar ao site</a><a href="https://www.instagram.com/bardamassaoficial" target="_blank" rel="noopener">@bardamassaoficial</a></footer>
+  <h2>Agora é a sua vez</h2>
+  <p>Você já conhece a casa. Escolha o seu lugar, veja o que vai passar e venha com a turma.</p>
+  <div class="ctas"><a class="bt ouro" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a><a class="bt" href="../tour/">Escolher meu lugar em 360°</a><a class="bt" href="../#programacao">Ver a programação</a></div>
+  <footer><span>Av. Olegário Maciel, 1516, Lourdes, na sede histórica do Galo</span><a href="https://www.instagram.com/bardamassaoficial" target="_blank" rel="noopener">@bardamassaoficial</a></footer>
 </section>
-<script type="importmap">{"imports":{"three":"./three.module.min.js","./luz.js":"./luz.js?v=20261229a","./gente.js":"./gente.js?v=20261229a","./pos.js":"./pos.js?v=20261229a"}}</script>
-<script type="module" src="./cena.js?v=20261229a"></script>
+<script src="../casa.js?v=20261229u" data-base="../"></script>
+<script type="importmap">{"imports":{"three":"./three.module.min.js","./luz.js":"./luz.js?v=20261229u","./gente.js":"./gente.js?v=20261229u","./pos.js":"./pos.js?v=20261229u"}}</script>
+<script type="module" src="./cena.js?v=20261229u"></script>
 </body>
 </html>

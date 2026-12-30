@@ -84,20 +84,24 @@ for L in doc.split('\n'):
 if not datas: ERRO.append('nenhuma linha de programação encontrada')
 ate = max(datas) if datas else HOJE
 if ate < HOJE+D.timedelta(days=6): AVISO.append(f'a programação só vai até {ate:%d/%m}: falta renovar o doc 09')
+# versão para o modo escuro: só entra se o arquivo existir (ou se a logo ainda não foi baixada)
+def tem(f): return os.path.exists(os.path.join(AQUI, '..', 'logos', f))
+def escuro(k): return tem(k+'-e.webp') or not tem(k+'.webp')
 def ficha_liga(l):
     r = dict(n=l['n'], e=l.get('e', 'futebol'))
     if l.get('l'):
-        r['l'] = [f"logos/liga-{l['k']}.webp"]+([f"logos/liga-{l['k']}-e.webp"] if l['l'][1] else []); r['u'] = [u for u in l['l'] if u]
+        r['l'] = [f"logos/liga-{l['k']}.webp"]+([f"logos/liga-{l['k']}-e.webp"] if l['l'][1] and escuro('liga-'+l['k']) else []); r['u'] = [u for u in l['l'] if u]
     if l.get('mono'): r['mono'] = 1
     return r
 def ficha_time(k):
     u = TIMES[k]['u']
     if not u.startswith('http'): return dict(l=[u])
     e = re.sub(r'/(soccer|nba|nfl)/500/', r'/\1/500-dark/', u) if 'espncdn' in u else u
-    return dict(l=[f'logos/{k}.webp']+([f'logos/{k}-e.webp'] if e != u else []), u=[u]+([e] if e != u else []))
+    return dict(l=[f'logos/{k}.webp']+([f'logos/{k}-e.webp'] if e != u and escuro(k) else []), u=[u]+([e] if e != u else []))
 novo = dict(versao=versao, gerado=(D.datetime.now(D.timezone(D.timedelta(hours=-3)))).strftime('%Y-%m-%dT%H:%M-03:00'), de=str(HOJE), ate=str(ate), google=COMP['google'],
     ligas={k: ficha_liga(l) for k, l in vistas.items()}, times={TIMES[k]['n'][0]: ficha_time(k) for k in sorted(usados)}, galo=jogos, telao=telao,
-    casa=dict(musica=musica, samba=samba, eafc=eafc, horarios={k: v for k, v in COMP['horarios'].items() if k >= str(HOJE)}))
+    casa=dict(musica=musica, samba=samba, eafc=eafc, horarios={k: v for k, v in COMP['horarios'].items() if k >= str(HOJE)},
+        feriados={k: v for k, v in COMP.get('feriados', {}).items() if str(HOJE) <= k <= str(ate+D.timedelta(days=60))}, avisos=[a for a in COMP.get('avisos', []) if a['ate'] >= str(HOJE)]))
 for x in AVISO: print('AVISO:', x)
 for x in ERRO: print('ERRO:', x)
 if ERRO: print(f'\n{len(ERRO)} erro(s): nada foi gravado.'); sys.exit(1)
@@ -106,7 +110,7 @@ def linhas(p):
     for g in p.get('galo', []): r.add((g['d'], g['h'], f"{g['casa']} x {g['fora']}"))
     for t in p.get('telao', []): r.add((t['d'], ', '.join(t['h']), ' x '.join(t['jogo']) if 'jogo' in t else t.get('t') or p['ligas'][t['liga']]['n']))
     for k, nm in (('musica', 'Música ao vivo'), ('samba', 'Samba no almoço')): r |= {(d, '', nm) for d in p.get('casa', {}).get(k, [])}
-    r |= {(d, '', v.get('t', 'EAFC27')) for d, v in p.get('casa', {}).get('eafc', {}).items()}; r |= {(d, 'fecha '+v['fecha'], v['txt']) for d, v in p.get('casa', {}).get('horarios', {}).items()}
+    r |= {(d, '', v.get('t', 'EAFC27')) for d, v in p.get('casa', {}).get('eafc', {}).items()}; r |= {(d, 'fecha '+v['fecha'], v['txt']) for d, v in p.get('casa', {}).get('horarios', {}).items()}; r |= {(a['ate'], 'até', a['t']) for a in p.get('casa', {}).get('avisos', [])}
     return {x for x in r if x[0] >= str(HOJE)}
 velho = json.load(open(SAIDA, encoding='utf-8')) if os.path.exists(SAIDA) else {}; a, b = linhas(velho), linhas(novo)
 json.dump(novo, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
