@@ -2691,6 +2691,193 @@
     <media/>
     <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
   </panorama>
+  <panorama id="node531">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node531/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node531" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node532">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node532/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node532" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node533">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node533/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node533" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node534">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node534/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node534" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node535">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node535/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node535" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node536">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node536/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node536" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node537">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node537/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node537" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node538">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node538/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node538" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node539">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node539/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node539" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node540">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node540/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node540" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
+  <panorama id="node541">
+    <input height="2044" levelbias="0.400" levelbiashidpi="1.000" levelingpitch="0" levelingroll="0" leveltilesize="1022" leveltileurl="tiles/node541/cf_%c/l_%l/c_%x/tile_%y.webp" overlap="1" width="2044">
+      <level height="2044" predecode="0" preload="0" width="2044"/>
+      <level height="1022" predecode="0" preload="0" width="1022"/>
+      <level height="511" predecode="1" preload="1" width="511"/>
+      <preview color="0x808080" strip="1"/>
+    </input>
+    <userdata author="" comment="" copyright="" customnodeid="" description="" heading="0" hideinlist="0" info="" nodeid="node541" source="" tags="Pano2VR8|mapa_interno" title="Geral"/>
+    <view fovmode="2" pannorth="0">
+      <start fov="100" pan="0" projection="4" tilt="0"/>
+      <flyin fov="170" pan="0" projection="9" tilt="-90"/>
+      <min fov="1" pan="0" tilt="-90"/>
+      <max fov="120" fovfisheye="360" fovstereographic="270" pan="360" scaletofit="0" tilt="90"/>
+    </view>
+    <media/>
+    <animation animsequence="Animation01" clipsrandom="0" syncanimationwithvideo="0" useinautorotation="0"/>
+  </panorama>
   <masternode>
     <userdata author="" comment="" copyright="" description="" tags="" title="" uuid="{563bca9d-07e7-4bdd-b40e-7482d97dbd5e}"/>
     <transition blendcolor="0x000000" blendtime="0.25" delay="none" enabled="1" softedge="0" type="crossdissolve" zoomafterinfov="140" zoomafteroutfov="40" zoomfov="40" zoomin="0" zoomout="0" zoomoutpause="1" zoomspeed="2"/>
