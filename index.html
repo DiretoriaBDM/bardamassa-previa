@@ -292,7 +292,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
   <div class="hd"><div><p class="eb">A casa</p><h2>Entre no bar sem sair de casa</h2></div><p class="in">Dois jeitos de conhecer cada canto antes de vir. Escolha o seu.</p></div>
   <div class="pt">
     <a class="pc" href="caminhada/"><div class="pm"><video id="vCam" muted loop playsinline preload="none" width="960" height="540" aria-hidden="true" tabindex="-1"></video><small>Imagem ilustrativa</small></div><div class="px"><p class="tg">Passeio em 3D</p><h3>Caminhada</h3><p>Role a tela e ande pelo bar: da Esplanada ao telão, do chopp ao Camarote.</p><span class="bt o">Começar a caminhada<svg><use href="#i-s"/></svg></span></div></a>
-    <a class="pc" href="tour/"><div class="pm"><video id="vGiro" muted loop playsinline preload="none" width="960" height="640" aria-hidden="true" tabindex="-1"></video><small>Imagem do telão ilustrativa</small></div><div class="px"><p class="tg">Fotos reais</p><h3>Tour 360°</h3><p>São 153 pontos da casa. Escolha o setor e veja a vista do seu lugar.</p><span class="bt o">Escolher meu lugar<svg><use href="#i-s"/></svg></span></div></a>
+    <a class="pc" href="tour/"><div class="pm"><video id="vGiro" muted loop playsinline preload="none" width="960" height="640" aria-hidden="true" tabindex="-1"></video><small>Imagem do telão ilustrativa</small></div><div class="px"><p class="tg">Fotos reais</p><h3>Tour 360°</h3><p>São 145 pontos da casa. Escolha o setor e veja a vista do seu lugar.</p><span class="bt o">Escolher meu lugar<svg><use href="#i-s"/></svg></span></div></a>
   </div>
   <dl class="nu">
     <div><dt>150<small> m²</small></dt><dd>Telão interno de LED, com até 4 jogos ao mesmo tempo</dd></div>
@@ -599,7 +599,7 @@ function filme(v,f){ // f() devolve [vídeo, imagem parada]
   addEventListener('bdm-tema',poe);
 }
 filme($('#vCam'),function(){var m='img/caminhada-'+(bdmSite.escuro()?'escuro':'claro')+(cel.matches?'-m':'');return [m+'.mp4',m+'.webp']});
-filme($('#vGiro'),function(){return ['img/giro'+(cel.matches?'-m':'')+'.mp4','img/giro-'+(cel.matches?560:960)+'.webp']});
+filme($('#vGiro'),function(){return ['img/giro'+(cel.matches?'-m':'')+'.mp4?v=20270101h','img/giro-'+(cel.matches?560:960)+'.webp?v=20270101h']});
 (function(){var v=$('#abV');if(calma)return;v.addEventListener('playing',function(){v.classList.add('on')});function vai(){filme(v,function(){return ['img/abertura'+(cel.matches?'-m':'')+'.mp4']})}if(document.readyState==='complete')setTimeout(vai,400);else addEventListener('load',function(){setTimeout(vai,400)})})();
 
 /* ---------- voltar ao topo e entrada das seções ---------- */
