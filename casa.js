@@ -1,7 +1,7 @@
 /* casa.js: modo claro/escuro e menu iguais em todas as páginas; ingressos, dia de jogo e "Salvar na agenda" */
 (function(){
   var r=document.documentElement, eu=document.currentScript, base=(eu&&eu.dataset.base)||'', g=null, volta=null;
-  var RES='https://reserva.tagme.com.br/bar-da-massa', CARD='https://drive.google.com/file/d/1hqHA38wv0pZjnBODD_zX5GMTVFR5onuY/view?usp=sharing',
+  var RES='https://reserva.tagme.com.br/bar-da-massa', CARD=base+'cardapio/',
       ZAP='https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa.';
   function escuro(){return r.getAttribute('data-bdm')==='dark'}
   function cor(){var m=document.querySelector('meta[name=theme-color]');if(m)m.content=escuro()?'#0d0d0f':'#ffffff';document.querySelectorAll('[data-tema]').forEach(function(b){b.setAttribute('aria-label',escuro()?'Mudar para o modo claro':'Mudar para o modo escuro');if(b.dataset.tema==='txt')b.textContent=escuro()?'Modo claro':'Modo escuro'})}
@@ -13,7 +13,7 @@
     g.innerHTML='<button class="g-v" tabindex="-1" aria-hidden="true"></button><div class="g-c" role="dialog" aria-modal="true" aria-label="Menu"><div class="g-t"><b>Menu</b><button class="g-x" aria-label="Fechar o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>'
       +'<nav class="g-n" aria-label="Seções">'+S.map(function(s){return '<a href="'+base+s[0]+'">'+s[1]+'</a>'}).join('')+'</nav>'
       +'<div class="g-d"><a href="'+base+'caminhada/"><img src="'+base+'img/caminhada-'+(escuro()?'escuro':'claro')+'-m.webp" alt="" loading="lazy"><b>Caminhada</b></a><a href="'+base+'tour/"><img src="'+base+'img/giro-560.webp" alt="" loading="lazy"><b>Tour 360°</b></a></div>'
-      +'<div class="g-a"><a class="g-o"'+fora(RES)+'>Reservar mesa</a><a'+fora(CARD)+'>Ver o cardápio</a><a'+fora(ZAP)+'>WhatsApp</a><a'+fora('https://www.instagram.com/bardamassaoficial')+'>Instagram</a><button type="button" data-tema="txt"></button></div></div>';
+      +'<div class="g-a"><a class="g-o"'+fora(RES)+'>Reservar mesa</a><a href="'+CARD+'">Ver o cardápio</a><a'+fora(ZAP)+'>WhatsApp</a><a'+fora('https://www.instagram.com/bardamassaoficial')+'>Instagram</a><button type="button" data-tema="txt"></button></div></div>';
     document.body.appendChild(g);cor();reserva();
     g.addEventListener('click',function(e){if(e.target.closest('[data-tema]')){troca();return}if(e.target.closest('.g-v,.g-x')||(e.target.closest('a')&&!e.target.closest('a').target))fecha()});
     g.addEventListener('keydown',function(e){
