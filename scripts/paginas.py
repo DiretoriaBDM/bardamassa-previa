@@ -3,7 +3,7 @@ import re,json,os
 import datetime as dt
 from html import escape
 from urllib.parse import quote
-V='20270101e' # versão de casa.css e casa.js, igual à do index.html
+V='20270101f' # versão de casa.css e casa.js, igual à do index.html
 s=open('index.html').read()
 css=re.search(r'<style>(.*?)</style>',s,re.S)[1]
 css=css.replace('url(fontes/','url(../fontes/').replace('url(img/','url(../img/')
@@ -265,16 +265,11 @@ var n=S.agora();[].slice.call(b.rows).forEach(function(r){if(r.dataset.d<n.d)r.r
 b.addEventListener('error',function(x){x.target.remove()},true);
 addEventListener('bdm-dados',function(x){pinta(x.detail)})})()</script>'''
 page('jogos-do-galo','Onde assistir ao jogo do Galo em BH | Bar da Massa','Todos os jogos do Atlético em telão de LED de 150 m², com arquibancada e chopp Brahma, em Lourdes, BH. Veja os próximos jogos e escolha o seu setor.',jg,js,LD)
-# ---- cardápio: imagens e PDF em cardapio/ (pagina-NN.webp, pagina-NN-m.webp e cardapio-bar-da-massa.pdf)
-CP=['Capa','Buffet à vontade, grelhados e feijoada com samba','Aquecimento e Primeiro Tempo: entradas e petiscos','Entre Taças, Segundo Tempo e Na Chapa: para dividir','Burgers, pizzas, Sub-10, sobremesas, sorvetes e café','Chopp, happy hour, cervejas, água, refrigerante e energético','Sem álcool, sucos e Manza',"Jack Daniel's, tequila e Licor 43",'Gin, clássicos com gin e vodka','Rum, licores, cachaça e whisky','Eventos, rotina da semana e espaços da casa']
-CV='1' # trocar a cada cardápio novo
-pg=''.join(f"""
-  <figure id="p{i}"><a href="pagina-{i:02d}.webp?v={CV}"><img src="pagina-{i:02d}.webp?v={CV}" srcset="pagina-{i:02d}-m.webp?v={CV} 561w, pagina-{i:02d}.webp?v={CV} 1234w" sizes="(max-width:820px) 100vw, 31vw" alt="Cardápio, página {i}: {escape(t)}" width="1234" height="3491" {'fetchpriority="high"' if i==1 else 'loading="lazy"'} decoding="async"></a></figure>""" for i,t in enumerate(CP,1))
-CSSC='<style>.cdp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,26px)}.cdp figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--ln)}.cdp img{display:block;width:100%;height:auto}.cdh h1{font-size:clamp(46px,5vw,98px);line-height:1}.cdh .ld{margin:16px 0 22px}.cdh{padding-top:clamp(28px,3.4vw,64px);padding-bottom:clamp(20px,2.4vw,44px)}@media (max-width:820px){.cdp{grid-template-columns:minmax(0,1fr);gap:0;padding:0!important}.cdp figure{border:0;border-radius:0}}</style>'
-page('cardapio','Cardápio | Bar da Massa','Cardápio do Bar da Massa: almoço, petiscos, pratos na chapa, hambúrguer, pizza, chopp Brahma e drinks, em Lourdes, BH.',f"""{CSSC}<section class="w cdh">
-  <p class="mg"><a href="../">Início</a> / Cardápio</p><h1>Cardápio</h1>
-  <p class="ld">Do chopp gelado ao prato que chega chiando na mesa.</p>
-  <div class="bts"><a class="bt o" href="{RES}" target="_blank" rel="noopener">Reservar mesa</a><a class="bt" href="cardapio-bar-da-massa.pdf?v={CV}" target="_blank" rel="noopener">Abrir em PDF</a></div>
-</section>
-<section class="w cdp" aria-label="Páginas do cardápio">{pg}
-</section>""")
+# ---- cardápio: todos os links abrem cardapio/cardapio-bar-da-massa.pdf; /cardapio/ só leva ao PDF
+os.makedirs('cardapio',exist_ok=True);open('cardapio/index.html','w').write('''<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cardápio | Bar da Massa</title>
+<link rel="canonical" href="https://bardamassa.com.br/cardapio/cardapio-bar-da-massa.pdf">
+<meta http-equiv="refresh" content="0;url=cardapio-bar-da-massa.pdf">
+<script>location.replace('cardapio-bar-da-massa.pdf')</script></head>
+<body style="font-family:sans-serif;background:#0f0f0f;color:#fff;text-align:center;padding:40px 20px"><a style="color:#c9a646" href="cardapio-bar-da-massa.pdf">Abrir o cardápio</a></body></html>
+''')
