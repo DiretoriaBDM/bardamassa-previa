@@ -3,7 +3,7 @@ name: Tratar imagens do tour (prévia)
 # Parte sempre das fotos originais (Release tour-2026-12-25): luz e cor, a mesma partida
 # no telão do salão e do Camarote, arte limpa no telão externo e conversão para WebP.
 # Pacotes pacote*.zip na raiz são abertos antes (scripts, página, fotos já tratadas, etc.).
-# As fotos novas da Arquibancada (pontos 201 a 207) chegam prontas, feitas por scripts/arquibancada.py: o robô guarda e devolve.
+# As fotos novas (pontos 201 em diante: Arquibancada, Espaço Kids e Arcade) chegam prontas, feitas por scripts/arquibancada.py e scripts/fotos-2027: o robô guarda e devolve.
 # "Só abrir os pacotes" publica o que veio nos pacotes sem tratar as fotos de novo.
 
 on:
@@ -53,7 +53,7 @@ jobs:
           gh release download tour-2026-12-25 --pattern "*.zip" --dir /tmp/orig
           unzip -q /tmp/orig/*.zip -d /tmp/orig
           mkdir -p /tmp/novas
-          mv tour/tiles/node20[1-9] /tmp/novas/
+          mv tour/tiles/node[2-9][0-9][0-9] /tmp/novas/
           rm -rf tour/tiles tour/tratado.txt
           mv /tmp/orig/tour/tiles tour/tiles
           mv /tmp/novas/* tour/tiles/
