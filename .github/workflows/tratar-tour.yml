@@ -37,6 +37,7 @@ jobs:
             rm "$z"
           done
           if [ -f apagar.txt ]; then while read -r f; do [ -n "$f" ] && rm -rf -- "$f"; done < apagar.txt; rm apagar.txt; fi
+          if [ -d our ]; then cp -r our/. tour/; rm -rf our; fi
           if [ -d proximo ]; then cp -r proximo/. tour/; rm -rf proximo; fi
       - uses: actions/setup-python@v5
         if: ${{ !inputs.so_pacotes }}
