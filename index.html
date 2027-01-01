@@ -15,7 +15,7 @@
 <link rel="preload" href="fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/abertura-1600.webp" imagesrcset="img/abertura-1200.webp 1200w, img/abertura-1600.webp 1600w, img/abertura-2200.webp 2200w" imagesizes="(min-width:1500px) 90vw, 100vw" media="(min-width:821px)">
 <link rel="preload" as="image" href="img/abertura-m-720.webp" imagesrcset="img/abertura-m-720.webp 720w, img/abertura-m-1000.webp 1000w" imagesizes="100vw" media="(max-width:820px)">
-<link rel="stylesheet" href="casa.css?v=20261230b">
+<link rel="stylesheet" href="casa.css?v=20270101b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Bar da Massa">
@@ -41,7 +41,7 @@ h1,h2,h3,h4{font-family:var(--dp);text-transform:uppercase;font-weight:900;line-
 h2{font-size:clamp(42px,5vw,92px)}
 img,video{display:block;max-width:100%}
 a{color:inherit;-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--ou);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--ot);outline-offset:3px;border-radius:6px}#inicio:focus{outline:0}
 .w{width:100%;max-width:1900px;margin:0 auto;padding-left:max(3.4vw,16px,env(safe-area-inset-left,0px));padding-right:max(3.4vw,16px,env(safe-area-inset-right,0px))}
 .sc{position:relative;padding:clamp(60px,6.2vw,120px) 0}.sc.al{background:var(--b2)}
 .an{position:absolute;top:0}
@@ -96,14 +96,14 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 .pt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.5vw,26px)}
 .pc{display:flex;flex-direction:column;border:1px solid var(--ln);border-radius:26px;overflow:hidden;background:var(--cd);text-decoration:none;box-shadow:var(--sb);transition:border-color .25s,transform .25s}
 .pc:hover{border-color:var(--ou);transform:translateY(-3px)}
-.pm{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1a1a1c}.pm video{width:100%;height:100%;object-fit:cover}
+.pm{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1a1a1c}.pm video,.pm img{width:100%;height:100%;object-fit:cover}
 .px{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:end;padding:clamp(20px,1.9vw,36px) clamp(20px,2vw,38px) clamp(22px,2.1vw,38px)}
 .px>*{grid-column:1}.px .bt{grid-column:2;grid-row:1/span 3}
 .tg{font-weight:600;font-size:15px;color:var(--ot)}
 .px h3{font-size:clamp(40px,3.9vw,72px);margin:2px 0 8px}.px p:not(.tg){color:var(--mt);max-width:27em;text-wrap:pretty}
 .nu{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(20px,3vw,56px);margin:clamp(36px,4.2vw,76px) 0}
-.nu div{border-top:2px solid var(--fg);padding-top:16px}.nu dt{font:900 clamp(58px,6.2vw,116px)/.84 var(--dp)}.nu dt small{font-size:.46em}.nu dd{margin-top:12px;color:var(--mt);max-width:20em;text-wrap:pretty}
-.ct{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1vw,18px)}
+.nu div{border-top:2px solid var(--fg);padding-top:16px}.nu dt{font:900 clamp(58px,6.2vw,116px)/.84 var(--dp)}.nu dt small{font-size:.46em}.nu dt .md{font-size:.34em}.nu dt{white-space:nowrap}.nu dd{margin-top:12px;color:var(--mt);max-width:20em;text-wrap:pretty}
+.ct{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
 .ct a{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;background:#121214}
 .ct img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.ct a:hover img{transform:scale(1.05)}
 .ct a::after,.cb figure::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,rgba(9,9,10,.86));pointer-events:none}
@@ -162,7 +162,8 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 .tk .es img.gl{width:70px;height:70px}.tk .es img.ri{width:48px;height:48px}
 .tk.px1{background:color-mix(in srgb,var(--ou) 16%,var(--bg))}.tk.px1 .tk-d{background:var(--ou);color:#121214;border-right-color:rgba(18,18,20,.5)}
 .tk-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}.tk-c{padding:6px 12px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600;font-size:14px;line-height:1.2}
-.hs{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 30px;margin-bottom:22px}.hs h3{font-size:clamp(34px,3.2vw,58px)}.hs p{color:var(--mt)}
+.hs{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 30px;margin-bottom:22px}.hs h3{font-size:clamp(34px,3.2vw,58px)}.hs p{color:var(--mt)}.fm{margin-top:clamp(44px,5vw,88px)}
+.aj{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.aj small{font-size:15px;font-weight:600;color:var(--mt)}.tk .aj{margin-top:6px}.tk .aj .bt{margin-top:0}
 .st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
 .st a{display:flex;flex-direction:column;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:var(--cd);text-decoration:none;transition:border-color .2s,transform .2s}.st a:hover{border-color:var(--ou);transform:translateY(-3px)}
 .st a:last-child{border-color:var(--ou)}.st img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.st div{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}.st h4{font-size:clamp(27px,2vw,36px)}.st p{font-size:15px;line-height:1.45;color:var(--mt);margin:8px 0 14px}
@@ -202,7 +203,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 @media (min-width:1700px){.jg{grid-template-columns:repeat(3,minmax(0,1fr))}.tk{grid-template-columns:124px minmax(0,1fr);-webkit-mask-image:radial-gradient(circle 12px at 124px 0,transparent 98%,#000),radial-gradient(circle 12px at 124px 100%,transparent 98%,#000);mask-image:radial-gradient(circle 12px at 124px 0,transparent 98%,#000),radial-gradient(circle 12px at 124px 100%,transparent 98%,#000)}.tk-d b{font-size:70px}}
 @media (max-width:1140px) and (min-width:821px){.ab-f{inset:0 0 0 49%}.ab-t{width:calc(49% - 6vw);min-width:0}.ab h1{font-size:clamp(38px,5.6vw,64px)}.ab .mao{font-size:34px}:root[data-bdm="dark"] .ab-f{inset:0 0 0 38%}}
 @media (max-width:1240px){
- .fx-w{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:repeat(3,minmax(0,1fr))}.rt{grid-template-columns:1fr 1fr}.jg{grid-template-columns:1fr 1fr}.px{grid-template-columns:1fr}.px .bt{grid-column:1;grid-row:auto;justify-self:start;margin-top:14px}
+ .fx-w{grid-template-columns:minmax(0,1fr)}.ct{grid-template-columns:repeat(3,minmax(0,1fr))}.st{grid-template-columns:repeat(3,minmax(0,1fr))}.rt{grid-template-columns:1fr 1fr}.jg{grid-template-columns:1fr 1fr}.px{grid-template-columns:1fr}.px .bt{grid-column:1;grid-row:auto;justify-self:start;margin-top:14px}
  .pn-g{grid-template-columns:minmax(0,1fr)}.pn-c{border-left:0}.pn-b{max-width:460px}
 }
 @media (max-width:820px){
@@ -214,10 +215,10 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
  .ab-f small{bottom:14px;right:16px}:root[data-bdm="dark"] .ab-f small{bottom:19%}
  .ab-t{width:auto;min-width:0;padding:22px 0 4px}.ab h1{font-size:clamp(50px,15.2vw,104px)}.ag{margin-bottom:12px}.ab .mao{margin:12px 0 16px;font-size:36px}.ld{margin-bottom:20px}.ab-b{max-width:none;gap:10px}.nt{margin-top:18px}
  .fx{padding-top:24px}.fx-c{min-height:0;gap:14px;padding:16px;flex-wrap:nowrap}
- .fx-g{position:relative;padding-top:18px}.fx-g .es img.gl{width:58px;height:58px}.fx-g .es img.ri{width:38px;height:38px}.fx-g .es{gap:6px}.fx-g .es i{display:none}.fx-g b{font-size:25px}.fx-g small{font-size:14px}.fx-q,.fx-q.v{position:absolute;right:14px;top:14px;display:flex;gap:4px;padding:5px 12px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600;font-size:13px}.fx-q b{font:inherit!important;color:inherit}.fx-q.v{background:var(--ou);color:#121214}.fx-q.v span{padding:0;background:none;font-size:13px}
+ .fx-g{position:relative}.fx-c.fx-g{padding-top:48px}.fx-g .es img.gl{width:58px;height:58px}.fx-g .es img.ri{width:38px;height:38px}.fx-g .es{gap:6px}.fx-g .es i{display:none}.fx-g b{font-size:25px}.fx-g small{font-size:14px}.fx-q,.fx-q.v{position:absolute;right:14px;top:14px;display:flex;gap:4px;padding:5px 12px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600;font-size:13px}.fx-q b{font:inherit!important;color:inherit}.fx-q.v{background:var(--ou);color:#121214}.fx-q.v span{padding:0;background:none;font-size:13px}
  .fx-l{overflow-x:auto;scrollbar-width:none;margin:0 -16px 0 0}.fx-l::-webkit-scrollbar{display:none}.fx-t>svg{display:none}
  .pt{grid-template-columns:minmax(0,1fr);gap:16px}.pc{border-radius:22px}.px h3{font-size:46px}.px .bt{justify-self:stretch}
- .nu{grid-template-columns:1fr 1fr;gap:28px 20px;margin:44px 0}.nu dt{font-size:64px}.nu dd{font-size:15px;line-height:1.45}
+ .nu{grid-template-columns:1fr 1fr;gap:28px 20px;margin:44px 0}.nu dt{font-size:64px}.nu dt .md{font-size:.25em}.nu dd{font-size:15px;line-height:1.45}
  .ct,.st,.rt,.jg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px;scroll-padding:0 16px}
  .ct::-webkit-scrollbar,.st::-webkit-scrollbar,.rt::-webkit-scrollbar,.jg::-webkit-scrollbar,.lg::-webkit-scrollbar{display:none}
  .ct>*{flex:0 0 62vw;max-width:300px}.st>*,.rt>*{flex:0 0 76vw;max-width:340px}.jg>*{flex:0 0 86vw;max-width:400px}.ct>*,.st>*,.rt>*,.jg>*{scroll-snap-align:start}.ct b{font-size:29px}
@@ -226,14 +227,14 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
  .dd{margin:20px -16px 14px}.dd .sq{display:none}.ds{padding:3px 16px;scroll-padding:0 16px}.di{width:70px;height:96px}
  .pn{border-radius:22px}.pn-h h3{font-size:38px}
  .jo li,.jo li.du{grid-template-columns:74px minmax(0,1fr) auto;gap:2px 14px}.jo .jh{grid-row:1/span 2;font-size:29px}.jo .jl,.jo li.du .es{grid-column:3;grid-row:1/span 2;justify-self:end}.jo .jn{grid-column:2;grid-row:1}.jo .vv{grid-column:2;grid-row:2;justify-self:start;margin-top:6px}.jn b{font-size:25px}
- .jo li.jg1{grid-template-columns:auto minmax(0,1fr);padding:18px 16px}.jo li.jg1 .es{grid-column:1/-1;grid-row:1;justify-self:start}.jo li.jg1 .jh{grid-column:1;grid-row:2;font-size:40px;align-self:center}.jo li.jg1 .jn{grid-column:2;grid-row:2}.jo li.jg1 .bt,.jo li.jg1 .vv{grid-column:1/-1;grid-row:3;justify-self:stretch;margin-top:10px}
+ .jo li.jg1{grid-template-columns:auto minmax(0,1fr);padding:18px 16px}.jo li.jg1 .es{grid-column:1/-1;grid-row:1;justify-self:start}.jo li.jg1 .jh{grid-column:1;grid-row:2;font-size:40px;align-self:center}.jo li.jg1 .jn{grid-column:2;grid-row:2}.jo li.jg1>.bt,.jo li.jg1 .aj,.jo li.jg1 .vv{grid-column:1/-1;grid-row:3;justify-self:stretch;margin-top:10px}
  .cb{grid-template-columns:1fr 1fr}.cb figure,.cb .c1{grid-column:1/-1;aspect-ratio:3/2}.cb .c2,.cb .c3{grid-column:span 1;aspect-ratio:3/4.200}.cb .c5{display:none}.cb .fc{left:16px;bottom:14px;font-size:27px}
  .et{grid-template-columns:minmax(0,1fr);border-radius:24px}.et-f{min-height:0;aspect-ratio:5/4}.et-t{padding:26px 20px 28px}.et-t .bt{width:100%}
  .dv{columns:1}.dv summary{font-size:18px;padding:18px 0}
  .vz{grid-template-columns:minmax(0,1fr)}.vz-f{border-radius:24px}.vz-f .bt{left:14px;right:14px;bottom:14px}.cn{grid-template-columns:1fr}
  .rp-g{grid-template-columns:1fr 1fr}.rp-l{grid-column:1/-1}.rp nav a{padding:10px 0}
  .ba{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:4px;align-items:stretch;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--ln)}
- .ba a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:13px;font-weight:600;line-height:1.1;text-decoration:none;border-radius:12px}.ba svg{width:22px;height:22px}.ba .p{background:var(--ou);color:#121214;font-size:16px;font-weight:700}
+ .ba a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:13px;font-weight:600;line-height:1.1;text-decoration:none;border-radius:12px}.ba svg{width:22px;height:22px}.ba .p{text-align:center;background:var(--ou);color:#121214;font-size:16px;font-weight:700}
  .su{bottom:calc(82px + env(safe-area-inset-bottom,0px));width:46px;height:46px}
 }
 @media (max-width:360px){.fx-g .es img.ri{display:none}.lc{font-size:14px}}
@@ -241,6 +242,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 @media (max-width:374px){.ab-b .bt{font-size:14px;gap:6px;padding:0 4px}.ab-b .bt svg{width:17px;height:17px}.ba a{font-size:12px}.ba .p{font-size:14px}}</style>
 </head>
 <body>
+<a class="pula" href="#inicio">Pular para o conteúdo</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="i-e" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/></symbol>
@@ -258,12 +260,12 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 <header class="casa">
   <a class="casa-logo" href="./" aria-label="Bar da Massa, página inicial"></a>
   <nav class="casa-abas" aria-label="Páginas do site"><a class="a1" href="./" aria-current="page">Início</a><a class="a2" href="./caminhada/">Caminhada</a><a class="a3" href="./tour/" aria-label="Tour 360°"><em><span>Tour&nbsp;</span>360°</em></a></nav>
-  <nav class="casa-links" aria-label="Seções"><a href="#programacao">Programação</a><a href="#cardapio">Cardápio</a><a href="#jogos">Jogos do Galo</a><a href="#eventos">Eventos</a><a href="#visite">Como chegar</a></nav>
+  <nav class="casa-links" aria-label="Seções"><a href="#programacao">Programação</a><a href="#cardapio">Cardápio</a><a href="jogos-do-galo/">Jogos do Galo</a><a href="eventos/">Eventos</a><a href="#visite">Como chegar</a></nav>
   <button class="casa-tema" type="button" data-tema="ic" aria-label="Trocar entre modo claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg></button>
   <a class="casa-reserva" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a>
   <button class="casa-menu" type="button" aria-label="Abrir o menu" aria-expanded="false"><span></span></button>
 </header>
-<main id="inicio">
+<main id="inicio" tabindex="-1">
 
 <section class="ab">
   <div class="ab-f">
@@ -275,7 +277,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
     <p class="ag" id="aberto"><i></i><span>Aberto todos os dias a partir das 11h30</span></p>
     <h1>O maior telão de LED indoor da América Latina</h1>
     <p class="mao">Todo jogo é em casa</p>
-    <p class="ld">São 150 m² de tela na sede histórica do Galo, em Lourdes. Chopp Brahma gelado, cozinha aberta todos os dias e a Massa reunida no maior sports bar do continente.</p>
+    <p class="ld">São 150 m² de tela na sede histórica do Galo, em Lourdes. Chopp Brahma gelado, cozinha aberta todos os dias e a Massa reunida no maior sports bar da América Latina.</p>
     <div class="bts ab-b"><a class="bt o" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a><a class="bt" id="abIng" href="#programacao">Ver a programação</a><a class="bt" id="abCard" href="https://drive.google.com/file/d/1hqHA38wv0pZjnBODD_zX5GMTVFR5onuY/view?usp=sharing" target="_blank" rel="noopener"><svg><use href="#i-p"/></svg>Ver o cardápio</a></div>
     <a class="nt" href="https://share.google/WZ9gRr5jdPyuctLF1" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span><b><span id="gNota">4,9</span> no Google</b><em><span id="gQtd">187</span> avaliações</em></a>
   </div></div>
@@ -290,20 +292,26 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
   <div class="hd"><div><p class="eb">A casa</p><h2>Entre no bar sem sair de casa</h2></div><p class="in">Dois jeitos de conhecer cada canto antes de vir. Escolha o seu.</p></div>
   <div class="pt">
     <a class="pc" href="caminhada/"><div class="pm"><video id="vCam" muted loop playsinline preload="none" width="960" height="540" aria-hidden="true" tabindex="-1"></video><small>Imagem ilustrativa</small></div><div class="px"><p class="tg">Passeio em 3D</p><h3>Caminhada</h3><p>Role a tela e ande pelo bar: da Esplanada ao telão, do chopp ao Camarote.</p><span class="bt o">Começar a caminhada<svg><use href="#i-s"/></svg></span></div></a>
-    <a class="pc" href="tour/"><div class="pm"><video id="vGiro" muted loop playsinline preload="none" width="960" height="640" aria-hidden="true" tabindex="-1"></video><small>Imagem do telão ilustrativa</small></div><div class="px"><p class="tg">Fotos reais</p><h3>Tour 360°</h3><p>São 115 pontos da casa. Escolha o setor e veja a vista do seu lugar.</p><span class="bt o">Escolher meu lugar<svg><use href="#i-s"/></svg></span></div></a>
+    <a class="pc" href="tour/"><div class="pm"><video id="vGiro" muted loop playsinline preload="none" width="960" height="640" aria-hidden="true" tabindex="-1"></video><small>Imagem do telão ilustrativa</small></div><div class="px"><p class="tg">Fotos reais</p><h3>Tour 360°</h3><p>São 153 pontos da casa. Escolha o setor e veja a vista do seu lugar.</p><span class="bt o">Escolher meu lugar<svg><use href="#i-s"/></svg></span></div></a>
   </div>
   <dl class="nu">
     <div><dt>150<small> m²</small></dt><dd>Telão interno de LED, com até 4 jogos ao mesmo tempo</dd></div>
     <div><dt>18</dt><dd>TVs 4K pelo salão, para ninguém perder um lance</dd></div>
     <div><dt>12<small> m²</small></dt><dd>Telão externo na Esplanada, para ver ao ar livre</dd></div>
-    <div><dt>350</dt><dd>Lugares em mais de 1.000 m² de casa</dd></div>
+    <div><dt><small class="md">mais de </small>350</dt><dd>Lugares em mais de 1.000 m² de casa</dd></div>
   </dl>
   <div class="ct" role="group" aria-label="Cantos da casa">
-    <a href="tour/#canto-2"><img src="img/canto-camisas-480.webp" srcset="img/canto-camisas-480.webp 480w, img/canto-camisas-720.webp 720w" sizes="(max-width:820px) 62vw, 20vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Camisas do Galo</b>História na parede</span></a>
-    <a href="tour/#canto-3"><img src="img/canto-escudo-480.webp" srcset="img/canto-escudo-480.webp 480w, img/canto-escudo-720.webp 720w" sizes="(max-width:820px) 62vw, 20vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Escudo no teto</b>Olhe para cima</span></a>
-    <a href="tour/#canto-1"><img src="img/canto-palco-480.webp" srcset="img/canto-palco-480.webp 480w, img/canto-palco-720.webp 720w" sizes="(max-width:820px) 62vw, 20vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Palco</b>Música ao vivo e resenha</span></a>
-    <a href="tour/#canto-5"><img src="img/canto-kids-480.webp" srcset="img/canto-kids-480.webp 480w, img/canto-kids-720.webp 720w" sizes="(max-width:820px) 62vw, 20vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Espaço Kids</b>Até 12 anos, ao lado do telão</span></a>
-    <a href="tour/#canto-4"><img src="img/canto-adega-480.webp" srcset="img/canto-adega-480.webp 480w, img/canto-adega-720.webp 720w" sizes="(max-width:820px) 62vw, 20vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Adega</b>Vinhos em taça e garrafa</span></a>
+    <a href="tour/#canto-2"><img src="img/canto-camisas-480.webp" srcset="img/canto-camisas-480.webp 480w, img/canto-camisas-720.webp 720w" sizes="(max-width:820px) 62vw, 17vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Camisas do Galo</b>História na parede</span></a>
+    <a href="tour/#canto-3"><img src="img/canto-escudo-480.webp" srcset="img/canto-escudo-480.webp 480w, img/canto-escudo-720.webp 720w" sizes="(max-width:820px) 62vw, 17vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Escudo no teto</b>Olhe para cima</span></a>
+    <a href="tour/#canto-1"><img src="img/canto-palco-480.webp" srcset="img/canto-palco-480.webp 480w, img/canto-palco-720.webp 720w" sizes="(max-width:820px) 62vw, 17vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Palco</b>Música ao vivo e resenha</span></a>
+    <a href="tour/#kids"><img src="img/canto-kids-480.webp" srcset="img/canto-kids-480.webp 480w, img/canto-kids-720.webp 720w" sizes="(max-width:820px) 62vw, 17vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Espaço Kids</b>Até 12 anos, ao lado do telão</span></a>
+    <a href="tour/#arcade"><img src="img/canto-arcade-480.webp" srcset="img/canto-arcade-480.webp 480w, img/canto-arcade-720.webp 720w" sizes="(max-width:820px) 62vw, 17vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Arcade</b>Fliperamas e jogos</span></a>
+    <a href="tour/#canto-4"><img src="img/canto-adega-480.webp" srcset="img/canto-adega-480.webp 480w, img/canto-adega-720.webp 720w" sizes="(max-width:820px) 62vw, 17vw" alt="" width="480" height="600" loading="lazy" decoding="async"><span><b>Adega</b>Vinhos em taça e garrafa</span></a>
+  </div>
+  <div class="hs fm"><h3>Aqui a família toda torce junto</h3><p>Tem diversão para as crianças e para os grandes também.</p></div>
+  <div class="pt">
+    <a class="pc" href="tour/#kids"><div class="pm"><img src="img/familia-kids-640.webp" srcset="img/familia-kids-640.webp 640w, img/familia-kids-1280.webp 1280w" sizes="(max-width:820px) 100vw, 46vw" alt="Espaço Kids do Bar da Massa" width="1280" height="853" loading="lazy" decoding="async"></div><div class="px"><h3>Espaço Kids</h3><p>Para crianças de até 12 anos.</p><p class="tg" id="kidsAv" hidden></p><span class="bt">Ver em 360°<svg><use href="#i-3"/></svg></span></div></a>
+    <a class="pc" href="tour/#arcade"><div class="pm"><img src="img/familia-arcade-640.webp" srcset="img/familia-arcade-640.webp 640w, img/familia-arcade-1280.webp 1280w" sizes="(max-width:820px) 100vw, 46vw" alt="Arcade do Bar da Massa, com fliperamas" width="1280" height="853" loading="lazy" decoding="async"></div><div class="px"><h3>Arcade</h3><p>Fliperamas e jogos no andar de cima. Menores de 10 anos, acompanhados dos pais.</p><span class="bt">Ver em 360°<svg><use href="#i-3"/></svg></span></div></a>
   </div>
 </div></section>
 
@@ -329,7 +337,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
   <div class="rt" id="rotina">
     <article data-r="ex"><img src="img/almoco-executivo-480.webp" srcset="img/almoco-executivo-480.webp 480w, img/almoco-executivo-900.webp 900w" sizes="(max-width:820px) 74vw, 24vw" alt="Buffet do almoço executivo" width="900" height="600" loading="lazy" decoding="async"><div><p class="qd">Segunda a sexta, 11h30 às 15h</p><h3>Almoço executivo</h3><p>Buffet liberado para o dia a dia, perto do trabalho e com jogo na tela.</p></div></article>
     <article data-r="hh"><img src="img/happy-hour-480.webp" srcset="img/happy-hour-480.webp 480w, img/happy-hour-900.webp 900w" sizes="(max-width:820px) 74vw, 24vw" alt="Brinde com Chopp Brahma no happy hour" width="900" height="600" loading="lazy" decoding="async"><div><p class="qd">Segunda a sexta, 16h30 às 19h30</p><h3>Happy hour</h3><p>Chopp Brahma em dobro e vinho em taça a R$ 19,90. Não vale em feriados. Em dia de jogo do Galo, só no Campeonato Mineiro.</p></div></article>
-    <article data-r="fj"><img src="img/feijoada-480.webp" srcset="img/feijoada-480.webp 480w, img/feijoada-900.webp 900w" sizes="(max-width:820px) 74vw, 24vw" alt="Feijoada na panela de pedra" width="900" height="600" loading="lazy" decoding="async"><div><p class="qd">Sábado, no almoço</p><h3>Feijoada com samba</h3><p>Buffet liberado com feijoada, frios, queijos, massas e proteínas, no compasso do pandeiro.</p></div></article>
+    <article data-r="fj"><img src="img/feijoada-480.webp" srcset="img/feijoada-480.webp 480w, img/feijoada-900.webp 900w" sizes="(max-width:820px) 74vw, 24vw" alt="Feijoada na panela de pedra" width="900" height="600" loading="lazy" decoding="async"><div><p class="qd">Sábado, no almoço</p><h3>Feijoada</h3><p>Buffet liberado com feijoada, frios, queijos, massas e proteínas.</p></div></article>
     <article data-r="pr"><img src="img/buffet-640.webp" srcset="img/buffet-640.webp 640w, img/buffet-1200.webp 1200w" sizes="(max-width:820px) 74vw, 24vw" alt="Mesa do buffet premium" width="1200" height="800" loading="lazy" decoding="async"><div><p class="qd">Domingo e feriado, no almoço</p><h3>Buffet premium</h3><p>O almoço para vir com a família, antes ou depois do jogo.</p></div></article>
   </div>
 </div></section>
@@ -350,7 +358,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 
 <section class="sc" id="eventos"><div class="w"><div class="et">
   <div class="et-f"><img src="img/plateia-900.webp" srcset="img/plateia-900.webp 900w, img/plateia-1600.webp 1600w, img/plateia-2200.webp 2200w" sizes="(max-width:820px) 100vw, 60vw" alt="Salão do Bar da Massa visto do alto, de frente para o telão" width="2200" height="1466" loading="lazy" decoding="async"><small>Imagem do telão ilustrativa</small></div>
-  <div class="et-t"><p class="eb">Eventos e grupos</p><h2>Seu evento com telão de estádio</h2><p>Aniversário, confraternização, evento da empresa ou o jogo com a turma toda. De uma mesa a um setor inteiro, com telão, cardápio e bebidas no formato que o seu grupo precisa.</p><a class="bt o" href="https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa." target="_blank" rel="noopener"><svg><use href="#i-w"/></svg>Falar com o comercial</a><a class="lk" style="margin-top:20px" href="eventos/">Ver os espaços e como funciona</a></div>
+  <div class="et-t"><p class="eb">Eventos e grupos</p><h2>Seu evento com telão de estádio</h2><p>Aniversário, confraternização, evento da empresa ou o jogo com a turma toda. De uma mesa a um setor inteiro, com telão, cardápio e bebidas no formato que o seu grupo precisa.</p><a class="bt o" href="https://wa.me/5531983309415?text=Ol%C3%A1%21%20Vi%20no%20site%20e%20quero%20fazer%20um%20evento%20no%20Bar%20da%20Massa.%0AOcasi%C3%A3o%3A%20%0AData%3A%20%0AN%C3%BAmero%20de%20pessoas%3A%20" target="_blank" rel="noopener"><svg><use href="#i-w"/></svg>Falar com o comercial</a><a class="lk" style="margin-top:20px" href="eventos/">Ver os espaços e como funciona</a></div>
 </div></div></section>
 
 <section class="sc al" id="duvidas"><div class="w">
@@ -359,7 +367,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
     <details><summary>Preciso reservar?</summary><p>Fora de dia de jogo do Galo, até metade da casa fica para reservas e o restante é por ordem de chegada. Em dia de jogo do Galo, a casa toda pode ser garantida por ingresso de setor, então vale comprar antes.</p></details>
     <details><summary>Como funcionam os ingressos em dia de jogo?</summary><p>Você escolhe o setor (Esplanada, Geral, Tribuna, Arquibancada ou Camarote) e garante o seu lugar em <a class="lk" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">ingressos.bardamassa.com.br</a>. O que está incluído aparece na página de compra de cada jogo.</p></details>
     <details><summary>Criança paga?</summary><p>Até 3 anos é isento. De 4 a 9 anos paga 50% do valor. A partir de 10 anos, valor integral.</p></details>
-    <details><summary>Tem espaço para as crianças?</summary><p>Tem. A brinquedoteca recebe crianças de até 12 anos e, em janeiro, é grátis de segunda a sexta. Nos outros dias, é sem custo, ou R$ 29,90 por criança quando houver recreador. O Arcade é uma área à parte, com fliperamas para todas as idades (menores de 10 anos, acompanhados dos pais).</p></details>
+    <details><summary>Tem espaço para as crianças?</summary><p>Tem. O Espaço Kids recebe crianças de até 12 anos, sem custo, ou a R$ 29,90 por criança quando houver recreador.<span data-av="k"> <b>Em janeiro, esse valor é isento de segunda a sexta.</b></span> O Arcade é uma área à parte, com fliperamas para todas as idades (menores de 10 anos, acompanhados dos pais).</p></details>
     <details><summary>Passam outros jogos além do Galo?</summary><p>Passam: futebol, NBA, NFL, UFC, tênis e Fórmula 1, conforme a <a class="lk" href="#programacao">programação</a>. Em dia de jogo do Galo, ele tem prioridade em todas as telas.</p></details>
     <details><summary>Tem couvert?</summary><p>Sim, em dias de jogo, eventos especiais e noites com música ao vivo.</p></details>
     <details><summary>Posso levar meu cachorro?</summary><p>Pode. Pets são bem-vindos na Esplanada, a nossa área externa. Cão-guia entra em todos os espaços.</p></details>
@@ -400,35 +408,29 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 <footer class="rp"><div class="w">
   <div class="rp-g">
     <div class="rp-l"><span class="lgt" role="img" aria-label="Bar da Massa"></span><p>Todo jogo é em casa</p></div>
-    <nav aria-label="O bar"><b>O bar</b><a href="#programacao">Programação</a><a href="#cardapio">Cardápio</a><a href="jogos-do-galo/">Onde assistir ao jogo do Galo</a><a href="eventos/">Aniversários e eventos</a></nav>
+    <nav aria-label="O bar"><b>O bar</b><a href="#programacao">Programação</a><a href="#cardapio">Cardápio</a><a href="jogos-do-galo/">Onde assistir ao jogo do Galo</a><a href="eventos/">Eventos</a><a href="aniversario/">Aniversário</a><a href="empresas/">Evento de empresa</a></nav>
     <nav aria-label="Conheça por dentro"><b>Conheça por dentro</b><a href="caminhada/">Caminhada</a><a href="tour/">Tour 360°</a><a href="#duvidas">Dúvidas</a><a href="#visite">Como chegar</a></nav>
     <nav aria-label="Venha"><b>Venha</b><a href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a><a href="https://ingressos.bardamassa.com.br" data-ing target="_blank" rel="noopener">Ingressos</a><a href="https://drive.google.com/file/d/1hqHA38wv0pZjnBODD_zX5GMTVFR5onuY/view?usp=sharing" target="_blank" rel="noopener">Cardápio em PDF</a><a href="https://www.instagram.com/bardamassaoficial" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
   <p class="rp-b"><span>Galo Esportes Bar Ltda</span><span>Av. Olegário Maciel, 1516, Lourdes, Belo Horizonte</span></p>
 </div></footer>
 
-<script src="casa.js?v=20261230b"></script>
+<script src="casa.js?v=20270101b"></script>
 <script>(function(){
 'use strict';
 /* A programação vem de programacao.json (tarefa semanal) e os eventos à venda de eventos.json (robô da Ticketwork, de hora em hora). */
 var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
-var ING='https://ingressos.bardamassa.com.br',INSTA='https://www.instagram.com/bardamassaoficial',SITE='https://bardamassa.com.br/',RES=bdmSite.RES;
+var B=bdmSite,INSTA='https://www.instagram.com/bardamassaoficial',SITE='https://bardamassa.com.br/',RES=bdmSite.RES;
 var WD=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],WC=['dom','seg','ter','qua','qui','sex','sáb'],MO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],ML=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-var DUR={nba:150,nfl:195,ufc:240,tenis:180,f1:120,futebol:115},ABRE=690,FECHA=[1320,1440,1440,1440,1500,1500,1500],ANTES=240,RESERVA=30;
+var DUR={nba:150,nfl:195,ufc:240,tenis:180,f1:120,futebol:115},ABRE=690,FECHA=[1320,1440,1440,1440,1500,1500,1500],ANTES=B.ANTES,RESERVA=30;
 var TW_TEXTO={}; // texto próprio de um evento da Ticketwork, pelo número: {'4240':'...'}
-var P=null,EV=[],dia=null,liga=null,leu=false,prova=/^(localhost|127\.0\.0\.1|.*github\.io)$/.test(location.hostname)&&(/[?&]agora=(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)/.exec(location.search));
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var P=null,EV=[],dia=null,liga=null,leu=false;
+var esc=B.esc,agora=B.agora,mins=B.mins,quando=B.quando,venda=B.venda; // as mesmas contas valem em todas as páginas: casa.js
 function ic(n){return '<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
-function agora(){
-  if(prova)return {d:prova[1],m:+prova[2]*60+ +prova[3]};
-  var p={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
-  return {d:p.year+'-'+p.month+'-'+p.day,m:+p.hour*60+ +p.minute};
-}
 function D(d){return new Date(d+'T12:00:00Z')}
 function soma(d,n){var x=D(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
 function dow(d){return D(d).getUTCDay()}
 function dif(a,b){return Math.round((D(a)-D(b))/864e5)}
-function mins(h){var m=/^(\d+)h(\d\d)?$/.exec(h);return m?+m[1]*60+ +(m[2]||0):null}
 function curta(d){var x=D(d);return WC[x.getUTCDay()]+', '+x.getUTCDate()+' '+MO[x.getUTCMonth()]}
 function longa(d){var x=D(d);return WD[x.getUTCDay()]+', '+x.getUTCDate()+' de '+ML[x.getUTCMonth()]}
 function rel(d,n){var k=dif(d,n.d);return k===0?'Hoje':k===1?'Amanhã':''}
@@ -450,14 +452,11 @@ function xis(a,b){return esc(a)+' <i>x</i> '+esc(b)}
 function logo(k){return k==='copinha'?'<img src="img/galo.webp" alt="" width="250" height="372">':img(P.ligas[k])}
 
 /* ---------- eventos à venda na Ticketwork ---------- */
-function quando(iso){var m=/^(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)/.exec(iso||'');return m?{d:m[1],m:+m[2]*60+ +m[3]}:null}
 function hh(m){var h=Math.floor(m/60)%24,i=m%60;return h+'h'+(i?('0'+i).slice(-2):'')}
-function limpa(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ')}
-function futuros(n){return EV.filter(function(e){var f=quando(e.fim)||quando(e.inicio);return f&&(f.d>n.d||(f.d===n.d&&f.m>n.m))})}
+function futuros(n){return B.futuros(EV,n)}
 function faixaHora(e){var a=quando(e.inicio),f=quando(e.fim);return f&&f.d===a.d&&f.m-a.m>=30&&f.m<1439?hh(a.m)+' às '+hh(f.m):'a partir das '+hh(a.m)}
 function daCasa(d,n){return futuros(n).filter(function(e){var a=quando(e.inicio);return a&&(!d||a.d===d)&&!P.galo.some(function(g){return vende(g,n)===e})})}
-function vende(g,n){var r=limpa(g.casa==='Galo'?g.fora:g.casa);return futuros(n).filter(function(e){var a=quando(e.inicio);return a&&a.d===g.d&&/ x /i.test(e.titulo)&&limpa(e.titulo).indexOf(r)>-1})[0]}
-function venda(e){return e&&e.vendas!=='em breve'?e.url:null}
+function vende(g,n){return B.vende(g,EV,n)}
 
 /* ---------- o que acontece em cada dia ---------- */
 function gi(g){return mins(g.h)}
@@ -521,7 +520,8 @@ function linha(r,d,n){
   var v=vivo(d,r.h,r.liga,n),f=acabou(d,r.h,r.liga,n),l=P.ligas[r.liga],nm=r.jogo?xis(r.jogo[0],r.jogo[1]):esc(r.t||l.n),sb=(r.jogo?[l.n]:[]).concat(r.det||[]).join(', '),mais=r.h.length>1?'Também às '+lista(r.h.slice(1)):'';
   return '<li class="'+(r.jogo?'du ':'')+(f?'foi':'')+'"><span class="jh">'+(r.ap?'<small>a partir das</small>':'')+r.h[0]+'</span>'+(r.jogo?duelo(r.jogo[0],r.jogo[1]):'<span class="jl">'+logo(r.liga)+'</span>')+'<span class="jn"><b>'+nm+'</b>'+(sb||mais?'<small>'+nq(sb+(sb&&mais?'. ':'')+mais)+'</small>':'')+'</span>'+(v?'<span class="vv">Ao vivo</span>':'<span></span>')+'</li>';
 }
-function botaoGalo(g,n){var u=venda(vende(g,n));return vivo(g.d,[g.h],g.liga,n)?'<span class="vv">Ao vivo</span>':u?'<a class="bt o" href="'+esc(u)+'" target="_blank" rel="noopener">Comprar ingresso</a>':'<span class="bt x">Reservas em breve</span>'}
+function emBreve(a){return '<span class="aj">'+(leu?'<small>Reservas em breve</small>':'')+a+'</span>'}
+function botaoGalo(g,n){if(acabou(g.d,[g.h],g.liga,n))return '<span></span>';var u=venda(vende(g,n));return vivo(g.d,[g.h],g.liga,n)?'<span class="vv">Ao vivo</span>':u?'<a class="bt o" href="'+esc(u)+'" target="_blank" rel="noopener">Comprar ingresso</a>':emBreve(B.agendaJogo(g))}
 function linhaGalo(g,n){return '<li class="jg1'+(acabou(g.d,[g.h],g.liga,n)?' foi':'')+'"><span class="jh">'+g.h+'</span>'+duelo(g.casa,g.fora)+'<span class="jn"><b>'+xis(g.casa,g.fora)+'</b><small>'+esc(P.ligas[g.liga].n+(g.det?', '+g.det:''))+(g.local?'<br>'+esc(g.local):'')+'</small></span>'+botaoGalo(g,n)+'</li>'}
 function zap(d){
   var t=['*'+longa(d).replace(/^./,function(c){return c.toUpperCase()})+' no Bar da Massa*'];
@@ -547,22 +547,31 @@ function pintaLiga(n,q){
 /* ---------- eventos da casa, jogos do Galo e rotina ---------- */
 function pintaEventos(n){
   var l=P?daCasa(null,n):[],b=$('#evs');b.hidden=!l.length;
-  b.innerHTML=l.map(function(e){var a=quando(e.inicio),u=venda(e),t=String(e.titulo).split('|');return '<article>'+(e.imagem?'<img src="'+esc(e.imagem)+'" alt="" loading="lazy">':'')+'<div><p class="qd">'+esc((rel(a.d,n)||curta(a.d))+', '+faixaHora(e))+'</p><h3>'+esc(t[0].trim())+'</h3><p>'+esc(TW_TEXTO[e.id]||(t[1]?t.slice(1).join(' ').trim():e.resumo||''))+'</p>'+(u?'<a class="bt o" href="'+esc(u)+'" target="_blank" rel="noopener">Garantir meu lugar</a>':'<span class="bt x">Reservas em breve</span>')+'</div></article>'}).join('');
+  b.innerHTML=l.map(function(e){var a=quando(e.inicio),u=venda(e),t=String(e.titulo).split('|');return '<article>'+(e.imagem?'<img src="'+esc(e.imagem)+'" alt="" loading="lazy">':'')+'<div><p class="qd">'+esc((rel(a.d,n)||curta(a.d))+', '+faixaHora(e))+'</p><h3>'+esc(t[0].trim())+'</h3><p>'+esc(TW_TEXTO[e.id]||(t[1]?t.slice(1).join(' ').trim():e.resumo||''))+'</p>'+(u?'<a class="bt o" href="'+esc(u)+'" target="_blank" rel="noopener">Garantir meu lugar</a>':emBreve(B.agenda({t:t[0].trim(),d:a.d,m:a.m,f:e.fim})))+'</div></article>'}).join('');
 }
 function pintaJogos(n){
   var l=P.galo.filter(function(g){return !acabou(g.d,[g.h],g.liga,n)}).slice(0,6),q=$('#jogosL');q.hidden=!l.length;
   q.innerHTML=l.map(function(g,i){var x=D(g.d),k=dif(g.d,n.d),v=vivo(g.d,[g.h],g.liga,n);
     return '<article class="tk'+(i?'':' px1')+'"><div class="tk-d">'+WC[x.getUTCDay()]+'<b>'+x.getUTCDate()+'</b>'+MO[x.getUTCMonth()]+'<em>'+g.h+'</em></div><div class="tk-i"><div class="tk-h">'+duelo(g.casa,g.fora)+(i||v?'':'<span class="tk-c">'+(k===0?'É hoje':k===1?'É amanhã':'Faltam '+k+' dias')+'</span>')+'</div><h3>'+xis(g.casa,g.fora)+'</h3><p>'+esc(P.ligas[g.liga].n+(g.det?', '+g.det:''))+(g.local?'<br>'+esc(g.local):'')+(g.tv?'<br>'+esc(g.tv):'')+'</p>'+botaoGalo(g,n)+'</div></article>'}).join('');
 }
-function rotina(n){var h=casaDe(n.d).map(function(c){return c[3]});$$('#rotina [data-r]').forEach(function(a){a.classList.toggle('hj',h.indexOf(a.dataset.r)>-1)})}
-function ingressos(n){ // sem venda aberta, os botões de ingresso levam aos próximos jogos
-  var on=!leu||futuros(n).some(venda),h=$('#abIng');$$('[data-ing]').forEach(function(a){a.href=on?ING:'#jogos';if(on)a.target='_blank';else a.removeAttribute('target')});
-  var g=P&&P.galo.filter(function(x){return venda(vende(x,n))&&!acabou(x.d,[x.h],x.liga,n)})[0];
-  if(g){h.href=venda(vende(g,n));h.target='_blank';h.rel='noopener';h.textContent='Comprar ingresso'}else{h.href='#programacao';h.removeAttribute('target');h.textContent='Ver a programação'}
+function rotina(n){
+  var h=casaDe(n.d).map(function(c){return c[3]}),w=dow(n.d),s=soma(n.d,w===6&&n.m>=900?7:6-w),sb=P.casa.samba.indexOf(s)>-1,f=$('#rotina [data-r="fj"]');
+  $$('#rotina [data-r]').forEach(function(a){a.classList.toggle('hj',h.indexOf(a.dataset.r)>-1)});
+  f.querySelector('h3').textContent=sb?'Feijoada com samba':'Feijoada'; // só fala em samba se o próximo sábado tiver
+  f.querySelector('p:last-child').textContent='Buffet liberado com feijoada, frios, queijos, massas e proteínas'+(sb?', no compasso do pandeiro.':'.');
+}
+function avisoKids(n){ // some sozinho quando o aviso vence
+  var a=P.casa.avisos.filter(function(a){return a.i==='k'&&n.d>=a.de&&n.d<=a.ate})[0],q=$('#kidsAv');
+  q.hidden=!a;if(a)q.textContent=a.t+' '+a.x.replace(/^Para crianças de até 12 anos,\s*/,'');
+  $$('[data-av="k"]').forEach(function(x){x.hidden=!a});
+}
+function ingressos(n){ // sem venda aberta, os botões de ingresso levam aos próximos jogos; no dia do jogo, "Reservar mesa" vira ingresso
+  var h=$('#abIng'),hoje=B.ingressos(P,EV,n,leu),g=P&&P.galo.filter(function(x){return venda(vende(x,n))&&!acabou(x.d,[x.h],x.liga,n)})[0];
+  if(g&&!hoje){h.href=venda(vende(g,n));h.target='_blank';h.rel='noopener';h.textContent='Comprar ingresso'}else{h.href='#programacao';h.removeAttribute('target');h.textContent='Ver a programação'}
 }
 function google(n){ // próximos jogos e horários especiais, para a busca do Google
-  var c={'@type':'BarOrPub','@id':SITE+'#bar',name:'Bar da Massa',url:SITE,address:'Av. Olegário Maciel, 1516, Lourdes, Belo Horizonte, MG, 30180-112'},H=function(m){m%=1440;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)};
-  var g=P.galo.filter(function(x){return x.d>=n.d&&dif(x.d,n.d)<=60}).map(function(x){var i=gi(x),f=i+115;return {'@type':'Event',name:x.casa+' x '+x.fora+' no telão do Bar da Massa',description:P.ligas[x.liga].n+' ao vivo no maior telão de LED indoor da América Latina, em Lourdes, BH.',startDate:x.d+'T'+H(i)+':00-03:00',endDate:(f>=1440?soma(x.d,1):x.d)+'T'+H(f)+':00-03:00',eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:c,image:[SITE+'og-bardamassa.jpg'],url:SITE+'#jogos',organizer:{'@type':'Organization',name:'Bar da Massa',url:SITE}}});
+  var c=B.LOCAL,H=function(m){m%=1440;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)};
+  var g=P.galo.filter(function(x){return x.d>=n.d&&dif(x.d,n.d)<=60}).map(function(x){return B.evento(x,P,SITE+'#jogos')});
   var o=Object.keys(P.casa.horarios).filter(function(d){return d>=n.d}).map(function(d){return {'@type':'OpeningHoursSpecification',validFrom:d,validThrough:d,opens:'11:30',closes:H(fecha(d).m)}});
   var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({'@context':'https://schema.org','@graph':g.concat([Object.assign({},c,{specialOpeningHoursSpecification:o})])});document.head.appendChild(s);
 }
@@ -599,7 +608,7 @@ if('IntersectionObserver' in window&&!calma){var io=new IntersectionObserver(fun
 
 /* ---------- dados ---------- */
 var chave='';
-function pinta(tudo){var n=agora(),c=n.d+Math.floor(n.m/5);if(!tudo&&c===chave)return;chave=c;topo(n);if(P){if(!dia||dia<n.d)dia=n.d;faixa(n);pintaLigas(n);pintaDias(n);pintaPainel(n);pintaJogos(n);rotina(n)}pintaEventos(n);ingressos(n)}
+function pinta(tudo){var n=agora(),c=n.d+Math.floor(n.m/5);if(!tudo&&c===chave)return;chave=c;topo(n);if(P){if(!dia||dia<n.d)dia=n.d;faixa(n);pintaLigas(n);pintaDias(n);pintaPainel(n);pintaJogos(n);rotina(n);avisoKids(n)}pintaEventos(n);ingressos(n)}
 function pega(us){return us.reduce(function(p,u){return p.catch(function(){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})})},Promise.reject())}
 topo(agora());
 pega(['programacao.json?t='+Math.floor(Date.now()/36e5),SITE+'programacao.json']).then(function(j){P=j;P.casa.avisos=P.casa.avisos||[];if(j.google){$('#gNota').textContent=j.google.nota;$('#gQtd').textContent=j.google.avaliacoes}pinta(true);google(agora());centra(false);endereco()}).catch(function(){});
