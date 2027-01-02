@@ -11,7 +11,9 @@
 <link rel="icon" href="../icone-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../icone-180.png">
 <script>try{if(localStorage.getItem('bdm-theme')==='dark')document.documentElement.setAttribute('data-bdm','dark')}catch(e){}if(/github\.io$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}</script>
-<link rel="stylesheet" href="../casa.css?v=20270101f">
+<link rel="preload" href="../fontes/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../casa.css?v=20270101i">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Bar da Massa">
@@ -21,7 +23,7 @@
 <meta property="og:image" content="https://bardamassa.com.br/og-bardamassa.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bar da Massa", "item": "https://bardamassa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Eventos", "item": "https://bardamassa.com.br/eventos/"}, {"@type": "ListItem", "position": 3, "name": "Aniversário em BH com telão de estádio", "item": "https://bardamassa.com.br/aniversario/"}]}</script>
-<style>:root{--bg:#fff;--b2:#f7f5f1;--cd:#fff;--fg:#121214;--mt:#5a5751;--ln:#e4e0d8;--l2:#cbc5b9;--ou:#C4933D;--ot:#7d5a17;--ok:#1d8a3c;--r:18px;--dp:"Big Shoulders Display","Oswald","Arial Narrow",Impact,sans-serif;--sb:0 1px 2px rgba(30,22,8,.05),0 16px 40px -22px rgba(30,22,8,.35);color-scheme:light}
+<style>:root{--bg:#fff;--b2:#f7f5f1;--cd:#fff;--fg:#121214;--mt:#5a5751;--ln:#e4e0d8;--l2:#cbc5b9;--ou:#C4933D;--ot:#7d5a17;--ok:#1a7f37;--r:18px;--dp:"Big Shoulders Display","Oswald","Arial Narrow",Impact,sans-serif;--sb:0 1px 2px rgba(30,22,8,.05),0 16px 40px -22px rgba(30,22,8,.35);color-scheme:light}
 :root[data-bdm="dark"]{--bg:#0d0d0f;--b2:#141416;--cd:#1a1a1d;--fg:#f6f4ef;--mt:#b8b4ac;--ln:#2a2a2e;--l2:#4a4a50;--ot:#e3b566;--ok:#63d581;--sb:0 16px 40px -20px rgba(0,0,0,.85);color-scheme:dark}
 @font-face{font-family:"Caveat";font-weight:700;font-display:swap;src:url(../fontes/caveat.woff2) format("woff2")}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -68,7 +70,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 .nt{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:22px;text-decoration:none;font-size:15px}
 .nt>span{color:var(--ou);letter-spacing:.08em;font-size:17px}.nt em{font-style:normal;color:var(--mt)}.nt:hover b{text-decoration:underline;text-underline-offset:3px}
 :root[data-bdm="dark"] .ab-f{inset:0 0 0 24%;border-radius:0;background:none;-webkit-mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,#000 34%);mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,#000 34%)}
-.fx{padding-top:20px}
+.fx{padding:20px 0 clamp(28px,3vw,52px)}
 .fx-w{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px}.fx-w>:only-child,.fx-w>[hidden]+*{grid-column:1/-1}
 .fx-c{display:flex;align-items:center;gap:clamp(14px,1.6vw,28px);min-height:112px;padding:16px clamp(16px,1.7vw,30px);border:1px solid var(--ln);border-radius:var(--r);background:var(--cd);text-decoration:none;box-shadow:var(--sb);transition:border-color .2s,transform .2s}
 .fx-c:hover{border-color:var(--ou)}
@@ -94,8 +96,8 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 .px h3{font-size:clamp(40px,3.9vw,72px);margin:2px 0 8px}.px p:not(.tg){color:var(--mt);max-width:27em;text-wrap:pretty}
 .nu{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(20px,3vw,56px);margin:clamp(36px,4.2vw,76px) 0}
 .nu div{border-top:2px solid var(--fg);padding-top:16px}.nu dt{font:900 clamp(58px,6.2vw,116px)/.84 var(--dp)}.nu dt small{font-size:.46em}.nu dt .md{font-size:.34em}.nu dt{white-space:nowrap}.nu dd{margin-top:12px;color:var(--mt);max-width:20em;text-wrap:pretty}
-.ct{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
-.ct a{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;background:#121214}
+.ct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
+.ct a{position:relative;display:block;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;background:#121214}
 .ct img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.ct a:hover img{transform:scale(1.05)}
 .ct a::after,.cb figure::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,rgba(9,9,10,.86));pointer-events:none}
 .ct span{position:absolute;z-index:1;left:18px;right:14px;bottom:16px;font-size:15px;line-height:1.3}.ct b{display:block;font:900 clamp(25px,2vw,36px)/.95 var(--dp);text-transform:uppercase;margin-bottom:4px}
@@ -143,7 +145,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 .ql li{border-top:1px solid var(--ln)}.ql button{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr) 20px;gap:14px;align-items:center;padding:14px 0;border:0;background:none;text-align:left;cursor:pointer}
 .ql b{font:900 26px/1 var(--dp);text-transform:uppercase}.ql b small{display:block;font:500 14px/1.3 "Space Grotesk",sans-serif;text-transform:none;color:var(--mt);margin-top:3px}.ql span{font-weight:600}.ql span small{display:block;font-weight:400;font-size:15px;color:var(--mt)}.ql svg{width:20px;height:20px;color:var(--mt)}.ql button:hover svg{color:var(--ot);transform:translateX(3px)}
 .ql svg{transition:transform .2s}
-.jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,22px);margin-bottom:clamp(44px,4.6vw,84px)}
+.jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,22px)}.jg-v{grid-column:1/-1;flex:1 1 auto!important;max-width:none!important;color:var(--mt)}.jg-o{margin-bottom:clamp(44px,4.6vw,84px)}
 .tk{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);border-radius:var(--r);background:var(--cd);-webkit-mask:radial-gradient(circle 11px at 104px 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 104px 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at 104px 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 104px 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
 .tk-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;border-right:2px dashed var(--l2);padding:18px 8px;font-size:15px;line-height:1.2}
 .tk-d b{font:900 58px/.86 var(--dp)}.tk-d em{font-style:normal;font-weight:700;margin-top:8px}
@@ -157,7 +159,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 .aj{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.aj small{font-size:15px;font-weight:600;color:var(--mt)}.tk .aj{margin-top:6px}.tk .aj .bt{margin-top:0}
 .st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
 .st a{display:flex;flex-direction:column;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:var(--cd);text-decoration:none;transition:border-color .2s,transform .2s}.st a:hover{border-color:var(--ou);transform:translateY(-3px)}
-.st a:last-child{border-color:var(--ou)}.st img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.st div{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}.st h4{font-size:clamp(27px,2vw,36px)}.st p{font-size:15px;line-height:1.45;color:var(--mt);margin:8px 0 14px}
+.st a:last-child{border-color:var(--ou)}.st img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.st div{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}.st h3,.st h4{font-size:clamp(27px,2vw,36px)}.st p{font-size:15px;line-height:1.45;color:var(--mt);margin:8px 0 14px}
 .st span{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-weight:600;font-size:15px}.st span svg{width:20px;height:20px;color:var(--ou)}.st a:hover span{text-decoration:underline;text-underline-offset:4px}
 .cb{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1vw,18px);margin-bottom:clamp(34px,3.6vw,64px)}
 .cb figure{position:relative;border-radius:var(--r);overflow:hidden;background:#121214;grid-column:span 4;aspect-ratio:16/10}
@@ -173,6 +175,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 :root[data-bdm="dark"] .et{background:var(--cd)}
 .et-f{position:relative;min-height:clamp(380px,38vw,720px)}.et-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%}.et-f small{right:auto;left:14px}
 .et-t{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,4vw,84px)}.et-t h2{font-size:clamp(42px,4.4vw,82px)}.et-t p:not(.eb){color:var(--mt);margin:18px 0 28px;font-size:clamp(17px,1.2vw,20px);text-wrap:pretty}
+.oc{display:flex;flex-wrap:wrap;gap:4px 24px;margin:16px 0 0;padding:0;list-style:none}.oc a{display:inline-block;padding:10px 0}
 .dv{columns:2;column-gap:clamp(24px,4vw,80px)}
 .dv details{break-inside:avoid;border-top:1px solid var(--l2)}.dv summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font-weight:600;font-size:19px;line-height:1.3;cursor:pointer;list-style:none}.dv summary::-webkit-details-marker{display:none}
 .dv summary::after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(var(--ot),var(--ot)) center/16px 2.5px no-repeat,linear-gradient(var(--ot),var(--ot)) center/2.5px 16px no-repeat;transition:transform .25s}.dv details[open] summary::after{transform:rotate(45deg)}
@@ -180,7 +183,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 .vz{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4.5vw,90px);align-items:center}
 .vz-f{position:relative;display:block;border-radius:30px;overflow:hidden;aspect-ratio:4/3}.vz-f img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.vz-f:hover img{transform:scale(1.03)}.vz-f .bt{position:absolute;left:20px;bottom:20px}
 .vz .mao{margin-bottom:20px}.vz h2{font-size:clamp(42px,4.6vw,86px)}.vz-e{color:var(--mt);font-size:clamp(17px,1.2vw,20px);margin:12px 0 28px}
-.hr div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--ln)}.hr div:first-child{border-top:2px solid var(--fg)}.hr b{font-weight:600}.hr .hj{color:var(--ot)}.hr .hj b{font-weight:700}.hr p{padding:12px 0 0;font-size:15px;color:var(--mt);border-top:1px solid var(--ln)}
+.hr div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--ln)}.hr div:first-child{border-top:2px solid var(--fg)}.hr b{font-weight:600}.hr .hj{color:var(--ot)}.hr .hj b{font-weight:700}.hr p strong{color:var(--ot);font-weight:700}.hr p{padding:12px 0 0;font-size:15px;color:var(--mt);border-top:1px solid var(--ln)}
 .cn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.cn a{padding:15px 18px;border:1px solid var(--ln);border-radius:14px;text-decoration:none;line-height:1.35;min-width:0}.cn a:hover{border-color:var(--ou)}.cn span{display:block;font-size:14px;color:var(--mt)}.cn b{font-weight:600;overflow-wrap:anywhere}
 .rp{border-top:1px solid var(--ln);background:var(--b2);padding:clamp(40px,4vw,72px) 0 28px}
 .rp-g{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px clamp(20px,3vw,60px)}
@@ -194,26 +197,27 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 @media (min-width:1700px){.jg{grid-template-columns:repeat(3,minmax(0,1fr))}.tk{grid-template-columns:124px minmax(0,1fr);-webkit-mask-image:radial-gradient(circle 12px at 124px 0,transparent 98%,#000),radial-gradient(circle 12px at 124px 100%,transparent 98%,#000);mask-image:radial-gradient(circle 12px at 124px 0,transparent 98%,#000),radial-gradient(circle 12px at 124px 100%,transparent 98%,#000)}.tk-d b{font-size:70px}}
 @media (max-width:1140px) and (min-width:821px){.ab-f{inset:0 0 0 49%}.ab-t{width:calc(49% - 6vw);min-width:0}.ab h1{font-size:clamp(38px,5.6vw,64px)}.ab .mao{font-size:34px}:root[data-bdm="dark"] .ab-f{inset:0 0 0 38%}}
 @media (max-width:1240px){
- .fx-w{grid-template-columns:minmax(0,1fr)}.ct{grid-template-columns:repeat(3,minmax(0,1fr))}.st{grid-template-columns:repeat(3,minmax(0,1fr))}.rt{grid-template-columns:1fr 1fr}.jg{grid-template-columns:1fr 1fr}.px{grid-template-columns:1fr}.px .bt{grid-column:1;grid-row:auto;justify-self:start;margin-top:14px}
+ .fx-w{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:repeat(3,minmax(0,1fr))}.rt{grid-template-columns:1fr 1fr}.jg{grid-template-columns:1fr 1fr}.px{grid-template-columns:1fr}.px .bt{grid-column:1;grid-row:auto;justify-self:start;margin-top:14px}
  .pn-g{grid-template-columns:minmax(0,1fr)}.pn-c{border-left:0}.pn-b{max-width:460px}
 }
 @media (max-width:820px){
  body{font-size:16px;padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  h2{font-size:clamp(42px,12.2vw,72px)}.hd{grid-template-columns:minmax(0,1fr)}.sc{padding:60px 0}
- .ab{display:block;min-height:0}.ab-f,:root[data-bdm="dark"] .ab-f{position:relative;inset:auto;aspect-ratio:1/1.02;max-height:58svh;width:100%;border-radius:0 0 28px 28px;-webkit-mask:none;mask:none}
- .ab-f img,.ab-f video{object-position:50% 0}
+ .ab{display:block;min-height:0}.ab-f,:root[data-bdm="dark"] .ab-f{position:relative;inset:auto;height:clamp(210px,34svh,360px);width:100%;border-radius:0 0 28px 28px;-webkit-mask:none;mask:none}
+ .ab-f img,.ab-f video{object-position:50% 42%}.ab-k{margin-bottom:8px;font-size:15px}
  :root[data-bdm="dark"] .ab-f{border-radius:0;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
  .ab-f small{bottom:14px;right:16px}:root[data-bdm="dark"] .ab-f small{bottom:19%}
- .ab-t{width:auto;min-width:0;padding:22px 0 4px}.ab h1{font-size:clamp(50px,15.2vw,104px)}.ag{margin-bottom:12px}.ab .mao{margin:12px 0 16px;font-size:36px}.ld{margin-bottom:20px}.ab-b{max-width:none;gap:10px}.nt{margin-top:18px}
- .fx{padding-top:24px}.fx-c{min-height:0;gap:14px;padding:16px;flex-wrap:nowrap}
+ .ab-t{width:auto;min-width:0;padding:18px 0 4px}.ab h1{font-size:clamp(42px,13vw,96px)}.ag{margin-bottom:10px}.ab .mao{margin:12px 0 16px;font-size:36px}.ld{margin-bottom:20px}.ab-b{max-width:none;gap:10px}.nt{margin-top:18px}
+ .fx{padding:24px 0 32px}.fx-c{min-height:0;gap:14px;padding:16px;flex-wrap:nowrap}
  .fx-g{position:relative}.fx-c.fx-g{padding-top:48px}.fx-g .es img.gl{width:58px;height:58px}.fx-g .es img.ri{width:38px;height:38px}.fx-g .es{gap:6px}.fx-g .es i{display:none}.fx-g b{font-size:25px}.fx-g small{font-size:14px}.fx-q,.fx-q.v{position:absolute;right:14px;top:14px;display:flex;gap:4px;padding:5px 12px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600;font-size:13px}.fx-q b{font:inherit!important;color:inherit}.fx-q.v{background:var(--ou);color:#121214}.fx-q.v span{padding:0;background:none;font-size:13px}
  .fx-l{overflow-x:auto;scrollbar-width:none;margin:0 -16px 0 0}.fx-l::-webkit-scrollbar{display:none}.fx-t>svg{display:none}
  .pt{grid-template-columns:minmax(0,1fr);gap:16px}.pc{border-radius:22px}.px h3{font-size:46px}.px .bt{justify-self:stretch}
+ .pt.ro{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 30px;scroll-padding:0 16px}.pt.ro::-webkit-scrollbar{display:none}.pt.ro>*{flex:0 0 80vw;max-width:340px;scroll-snap-align:start}.pt.ro .px{flex:1;align-content:start;grid-template-rows:auto auto 1fr}.pt.ro .px h3{font-size:38px}.pt.ro .px .bt{align-self:end}
  .nu{grid-template-columns:1fr 1fr;gap:28px 20px;margin:44px 0}.nu dt{font-size:64px}.nu dt .md{font-size:.25em}.nu dd{font-size:15px;line-height:1.45}
  .ct,.st,.rt,.jg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px;scroll-padding:0 16px}
  .ct::-webkit-scrollbar,.st::-webkit-scrollbar,.rt::-webkit-scrollbar,.jg::-webkit-scrollbar,.lg::-webkit-scrollbar{display:none}
- .ct>*{flex:0 0 62vw;max-width:300px}.st>*,.rt>*{flex:0 0 76vw;max-width:340px}.jg>*{flex:0 0 86vw;max-width:400px}.ct>*,.st>*,.rt>*,.jg>*{scroll-snap-align:start}.ct b{font-size:29px}
- .jg{margin-bottom:46px}.st h4,.rt h3{font-size:32px}
+ .ct>*{flex:0 0 62vw;max-width:300px;aspect-ratio:4/5!important}.st>*,.rt>*{flex:0 0 76vw;max-width:340px}.jg>*{flex:0 0 86vw;max-width:400px}.ct>*,.st>*,.rt>*,.jg>*{scroll-snap-align:start}.ct b{font-size:29px}
+.jg-o{margin-bottom:46px}.st h3,.st h4,.rt h3{font-size:32px}
  .lg{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;justify-content:start;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.lc{height:50px}
  .dd{margin:20px -16px 14px}.dd .sq{display:none}.ds{padding:3px 16px;scroll-padding:0 16px}.di{width:70px;height:96px}
  .pn{border-radius:22px}.pn-h h3{font-size:38px}
@@ -226,7 +230,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
  .rp-g{grid-template-columns:1fr 1fr}.rp-l{grid-column:1/-1}.rp nav a{padding:10px 0}
  .ba{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:4px;align-items:stretch;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--ln)}
  .ba a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:13px;font-weight:600;line-height:1.1;text-decoration:none;border-radius:12px}.ba svg{width:22px;height:22px}.ba .p{text-align:center;background:var(--ou);color:#121214;font-size:16px;font-weight:700}
- .su{bottom:calc(82px + env(safe-area-inset-bottom,0px));width:46px;height:46px}
+ .su{display:none}
 }
 @media (max-width:360px){.fx-g .es img.ri{display:none}.lc{font-size:14px}}
 @media print{.ba,.su{display:none}}
@@ -241,7 +245,7 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 .fo{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;padding:clamp(20px,2.4vw,44px);border:1px solid var(--ln);border-radius:26px;background:var(--cd);box-shadow:var(--sb)}.fo>div{min-width:0}.fo .tt{grid-column:1/-1}
 .fo label{display:block;font-weight:600;margin-bottom:8px}.fo label i{font-style:normal;font-weight:400;color:var(--mt)}
 .fo select,.fo input{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;height:54px;padding:0 16px;border:1px solid var(--mt);border-radius:12px;background:var(--bg);color:var(--fg);font:500 17px/1.2 "Space Grotesk",system-ui,sans-serif;text-align:left}.fo select{padding-right:40px;background:linear-gradient(45deg,transparent 50%,var(--ot) 50%) right 22px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ot) 50%) right 15px center/7px 7px no-repeat,var(--bg)}
-.fo [aria-invalid]{border:2px solid var(--ot)}.fo .er{margin-top:8px;font-size:15px;font-weight:600;color:var(--ot)}.fo .bt{width:100%}.fo small{display:block;margin-top:12px;font-size:15px;color:var(--mt)}
+.fo [aria-invalid]{border:2px solid var(--ot)}.fo .er{margin-top:8px;font-size:15px;font-weight:600;color:var(--ot)}.fo .bt{width:100%}.sg{margin-top:10px;padding:12px 16px;border-left:3px solid var(--ou);background:var(--b2);font-size:16px;line-height:1.45}.fo small{display:block;margin-top:12px;font-size:15px;color:var(--mt)}
 .tc{width:100%;border-collapse:collapse}.tc th{text-align:left}.tc thead th{font-size:15px;font-weight:600;color:var(--ot);padding:0 20px 12px 0}.tc tbody th,.tc td{padding:20px 20px 20px 0;border-top:1px solid var(--l2);vertical-align:top}.tc tbody th b{display:block;font:900 clamp(27px,2vw,36px)/1 var(--dp);text-transform:uppercase;margin-bottom:8px}.tc .lk{font-size:15px;white-space:nowrap}.tc td:nth-child(3) b{font:900 32px/1 var(--dp)}.tc td{color:var(--mt)}.tc td b{color:var(--fg)}
 .tb{width:100%;border-collapse:collapse;font-size:clamp(16px,1.2vw,19px)}.tb th{text-align:left;font-size:15px;font-weight:600;color:var(--ot);padding:0 14px 12px 0}.tb td{padding:18px 14px 18px 0;border-top:1px solid var(--l2);vertical-align:top}.tb td:first-child{font-weight:700;white-space:nowrap}.tb td small{display:block;font-size:14px;color:var(--mt);font-weight:400}
 .st p b{color:var(--fg)}
@@ -281,13 +285,13 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 <section class="w hp">
   <div><p class="mg"><a href="../">Início</a> / <a href="../eventos/">Eventos</a> / Aniversário</p><h1>Aniversário em BH com telão de estádio</h1>
   <p class="ld">Chame a turma para comemorar na sede histórica do Galo, em Lourdes. Tem telão de LED de 150 m², chopp Brahma gelado, petiscos e cozinha aberta todos os dias.</p>
-  <div class="bts"><a class="bt o" href="#proposta">Pedir proposta</a><a class="bt" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a></div></div>
+  <div class="bts"><a class="bt o" href="#proposta">Pedir proposta</a><a class="bt" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a></div><a class="nt" href="https://share.google/WZ9gRr5jdPyuctLF1" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span><b><span data-gn>4,9</span> no Google</b><em><span data-gq>187</span> avaliações</em></a></div>
   <div class="hp-f"><img src="../img/happy-hour-900.webp" srcset="../img/happy-hour-480.webp 480w, ../img/happy-hour-900.webp 900w" sizes="(max-width:820px) 100vw, 55vw" alt="Turma brindando com chopp Brahma no Bar da Massa" width="900" height="600" fetchpriority="high"></div>
 </section>
 <section class="sc al"><div class="w">
   <div class="hd"><div><p class="eb">Do seu jeito</p><h2>Mesa, setor ou a casa toda</h2></div></div>
   <div class="k3">
-    <div><h3>Na mesa</h3><p>A turma é pequena? Reserve uma mesa e comemore com o cardápio da casa.</p><a class="bt" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a></div>
+    <div><h3>Na mesa</h3><p>Reserve uma mesa e comemore com o cardápio da casa. Na semana do aniversário, reservas acima de 10 pessoas ganham uma <b>torta de cortesia</b>, com 24 horas de antecedência.</p><a class="bt" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a></div>
     <div><h3>Num setor só de vocês</h3><p>Cinco ambientes, de 44 a 120 pessoas sentadas, com cardápio e bebidas combinados para o grupo.</p><a class="bt" href="#espacos">Ver os espaços</a></div>
     <div><h3>Em dia de jogo</h3><p>Aniversário com o Galo no telão. A entrada é por ingresso do setor, e cada um garante o seu.</p><a class="bt" href="../jogos-do-galo/">Ver os próximos jogos</a></div>
   </div>
@@ -304,28 +308,28 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
 <section class="sc al" id="espacos"><div class="w">
   <div class="hd"><div><p class="eb">Espaços</p><h2>Cinco ambientes, do grupo pequeno à casa toda</h2></div><p class="in">Toque e veja cada espaço em 360°. Dá para juntar ambientes ou reservar a casa inteira, com mais de 350 lugares.</p></div>
   <div class="st">
-    <a href="../tour/#esplanada"><img src="../img/setor-esplanada-480.webp" srcset="../img/setor-esplanada-480.webp 480w, ../img/setor-esplanada-900.webp 900w" sizes="(max-width:820px) 74vw, 20vw" alt="Esplanada, área externa com telão" width="900" height="600" loading="lazy" decoding="async"><div><h4>Esplanada</h4><p><b>Até 60 pessoas sentadas.</b> Ao ar livre, com telão externo. Pets são bem-vindos.</p><span><svg><use href="#i-3"/></svg>Ver a vista</span></div></a>
-    <a href="../tour/#geral"><img src="../img/setor-geral-480.webp" srcset="../img/setor-geral-480.webp 480w, ../img/setor-geral-900.webp 900w" sizes="(max-width:820px) 74vw, 20vw" alt="Setor Geral com mesas, TVs e camisas do Galo" width="900" height="600" loading="lazy" decoding="async"><div><h4>Geral</h4><p><b>Até 96 pessoas sentadas.</b> Ao lado do bar, com 14 TVs ao redor e as camisas do Galo nas paredes.</p><span><svg><use href="#i-3"/></svg>Ver a vista</span></div></a>
-    <a href="../tour/#tribuna"><img src="../img/setor-tribuna-480.webp" srcset="../img/setor-tribuna-480.webp 480w, ../img/setor-tribuna-900.webp 900w" sizes="(max-width:820px) 74vw, 20vw" alt="Tribuna, com o escudo do Galo iluminado" width="900" height="600" loading="lazy" decoding="async"><div><h4>Tribuna</h4><p><b>Até 60 pessoas sentadas.</b> De frente para o telão principal, com mesas para a turma.</p><span><svg><use href="#i-3"/></svg>Ver a vista</span></div></a>
-    <a href="../tour/#arquibancada"><img src="../img/setor-arquibancada-480.webp" srcset="../img/setor-arquibancada-480.webp 480w, ../img/setor-arquibancada-900.webp 900w" sizes="(max-width:820px) 74vw, 20vw" alt="Arquibancada de frente para o telão" width="900" height="600" loading="lazy" decoding="async"><div><h4>Arquibancada</h4><p><b>Até 120 pessoas sentadas.</b> Degraus de estádio, bem de frente para o telão.</p><span><svg><use href="#i-3"/></svg>Ver a vista</span></div></a>
-    <a href="../tour/#camarote"><img src="../img/setor-camarote-480.webp" srcset="../img/setor-camarote-480.webp 480w, ../img/setor-camarote-900.webp 900w" sizes="(max-width:820px) 74vw, 20vw" alt="Camarote, no andar de cima" width="900" height="600" loading="lazy" decoding="async"><div><h4>Camarote</h4><p><b>Até 44 pessoas sentadas.</b> No alto, com vista exclusiva do telão e 4 TVs só para ele.</p><span><svg><use href="#i-3"/></svg>Ver a vista</span></div></a>
+    <a href="../tour/#esplanada"><img src="../img/setor-esplanada-480.webp" srcset="../img/setor-esplanada-480.webp 480w, ../img/setor-esplanada-900.webp 900w" sizes="(max-width:820px) 74vw, 20vw" alt="Esplanada, área externa com telão" width="900" height="600" loading="lazy" decoding="async"><div><h3>Esplanada</h3><p><b>Até 60 pessoas sentadas.</b> Ao ar livre, com telão externo. Pets são bem-vindos.</p><span><svg><use href="#i-3"/></svg>Ver a vista</span></div></a>
+    <a href="../tour/#geral"><img src="../img/setor-geral-480.webp" srcset="../img/setor-geral-480.webp 480w, ../img/setor-geral-900.webp 900w" sizes="(max-width:820px) 74vw, 20vw" alt="Setor Geral com mesas, TVs e camisas do Galo" width="900" height="600" loading="lazy" decoding="async"><div><h3>Geral</h3><p><b>Até 96 pessoas sentadas.</b> Ao lado do bar, com 14 TVs ao redor e as camisas do Galo nas paredes.</p><span><svg><use href="#i-3"/></svg>Ver a vista</span></div></a>
+    <a href="../tour/#tribuna"><img src="../img/setor-tribuna-480.webp" srcset="../img/setor-tribuna-480.webp 480w, ../img/setor-tribuna-900.webp 900w" sizes="(max-width:820px) 74vw, 20vw" alt="Tribuna, com o escudo do Galo iluminado" width="900" height="600" loading="lazy" decoding="async"><div><h3>Tribuna</h3><p><b>Até 60 pessoas sentadas.</b> De frente para o telão principal, com mesas para a turma.</p><span><svg><use href="#i-3"/></svg>Ver a vista</span></div></a>
+    <a href="../tour/#arquibancada"><img src="../img/setor-arquibancada-480.webp" srcset="../img/setor-arquibancada-480.webp 480w, ../img/setor-arquibancada-900.webp 900w" sizes="(max-width:820px) 74vw, 20vw" alt="Arquibancada de frente para o telão" width="900" height="600" loading="lazy" decoding="async"><div><h3>Arquibancada</h3><p><b>Até 120 pessoas sentadas.</b> Degraus de estádio, bem de frente para o telão.</p><span><svg><use href="#i-3"/></svg>Ver a vista</span></div></a>
+    <a href="../tour/#camarote"><img src="../img/setor-camarote-480.webp" srcset="../img/setor-camarote-480.webp 480w, ../img/setor-camarote-900.webp 900w" sizes="(max-width:820px) 74vw, 20vw" alt="Camarote, no andar de cima" width="900" height="600" loading="lazy" decoding="async"><div><h3>Camarote</h3><p><b>Até 44 pessoas sentadas.</b> No alto, com vista exclusiva do telão e 4 TVs só para ele.</p><span><svg><use href="#i-3"/></svg>Ver a vista</span></div></a>
   </div>
   <p class="ob">Imagem do telão ilustrativa. A disponibilidade muda em dia de jogo do Galo.</p>
 </div></section>
 <section class="sc" id="proposta"><div class="w pr">
   <div><p class="eb">Pedir proposta</p><h2>Do primeiro contato à festa</h2></div>
-  <ol class="ps"><li><span><b>Conte a ideia</b>Ocasião, data e número de pessoas.</span></li><li><span><b>Receba a proposta</b>Nosso time indica o espaço e monta opções de cardápio e bebidas para o seu grupo.</span></li><li><span><b>Garanta a data</b>Com o aceite da proposta e o sinal, o espaço é seu. Aí é só chamar a turma.</span></li></ol>
+  <ol class="ps"><li><span><b>Conte a ideia</b>Ocasião, data e número de pessoas.</span></li><li><span><b>Receba a proposta em até 2 dias</b>Nosso time indica o espaço e monta opções de cardápio e bebidas para o seu grupo.</span></li><li><span><b>Garanta a data</b>Com o aceite da proposta e o sinal, o espaço é seu. Aí é só chamar a turma.</span></li></ol>
   <form class="fo" id="fo" action="https://wa.me/5531983309415" target="_blank" novalidate>
     <div class="tt"><label for="f-oc">Ocasião</label><select id="f-oc" required><option value="">Escolha</option><option selected>Aniversário</option><option>Confraternização</option><option>Evento de empresa</option><option>Jogo com a turma</option></select><p class="er" id="e-oc" hidden>Escolha a ocasião.</p></div>
     <div><label for="f-dt">Data <i>(se já souber)</i></label><input id="f-dt" type="date"><p class="er" id="e-dt" hidden>Escolha uma data a partir de hoje.</p></div>
     <div><label for="f-pe">Número de pessoas</label><input id="f-pe" type="number" inputmode="numeric" min="1" step="1" required><p class="er" id="e-pe" hidden>Informe quantas pessoas, só com números.</p></div>
-    <div class="tt"><label for="f-am">Ambiente</label><select id="f-am"><option>Ainda não sei</option><option>Esplanada</option><option>Geral</option><option>Tribuna</option><option>Arquibancada</option><option>Camarote</option><option>A casa toda</option></select></div>
-    <div class="tt"><button class="bt o" type="submit"><svg aria-hidden="true"><use href="#i-w"/></svg>Enviar pelo WhatsApp</button><small>O WhatsApp abre com a mensagem pronta para você enviar. O site não guarda nada.</small></div>
+    <div class="tt"><label for="f-am">Ambiente</label><select id="f-am"><option>Ainda não sei</option><option>Esplanada</option><option>Geral</option><option>Tribuna</option><option>Arquibancada</option><option>Camarote</option><option>A casa toda</option></select><p class="sg" id="f-sg" aria-live="polite" hidden></p></div>
+    <div class="tt"><button class="bt o" type="submit"><svg aria-hidden="true"><use href="#i-w"/></svg>Enviar pelo WhatsApp</button><small>O WhatsApp abre com a mensagem pronta, e a proposta chega em até 2 dias. O site não guarda nada.</small></div>
   </form>
 </div></section>
 <section class="sc al"><div class="w">
   <div class="hd"><div><p class="eb">Dúvidas</p><h2>Antes da festa</h2></div></div>
-  <div class="dv"><details><summary>Preciso fechar um espaço?</summary><p>Não. Para um grupo menor, é só <a class="lk" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">reservar uma mesa</a>. Para ter um ambiente só de vocês, peça a proposta.</p></details><details><summary>Posso levar bolo ou decoração?</summary><p>Conte ao nosso time no WhatsApp e combinamos antes da data.</p></details><details><summary>Dá para mostrar fotos ou vídeo no telão?</summary><p>Dá. Conte ao nosso time o que você quer mostrar e combinamos o formato antes da data.</p></details><details><summary>Tem espaço para as crianças?</summary><p>Tem. O Espaço Kids recebe crianças de até 12 anos, e o Arcade tem fliperamas para todas as idades (menores de 10 anos, acompanhados dos pais).</p></details><details><summary>Tem couvert?</summary><p>Sim, em dias de jogo, eventos especiais e noites com música ao vivo.</p></details><details><summary>Onde fica?</summary><p>Na Av. Olegário Maciel, 1516, em Lourdes, Belo Horizonte, na sede histórica do Galo.</p></details></div>
+  <div class="dv"><details><summary>Preciso fechar um espaço?</summary><p>Não. Para um grupo menor, é só <a class="lk" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">reservar uma mesa</a>. Para ter um ambiente só de vocês, peça a proposta.</p></details><details><summary>Posso levar bolo ou decoração?</summary><p>Conte ao nosso time no WhatsApp e combinamos antes da data.</p></details><details><summary>Dá para mostrar fotos ou vídeo no telão?</summary><p>Dá. Conte ao nosso time o que você quer mostrar e combinamos o formato antes da data.</p></details><details><summary>Tem espaço para as crianças?</summary><p>Tem. O Espaço Kids recebe crianças de até 12 anos, sem custo, ou a R$ 29,90 por criança quando houver recreador.<span data-av="k" hidden> <b>Em janeiro, esse valor é isento de segunda a sexta.</b></span> O Arcade tem fliperamas para todas as idades (menores de 10 anos, acompanhados dos pais).</p></details><details><summary>Tem couvert?</summary><p>Sim, em dias de jogo, eventos especiais e noites com música ao vivo.</p></details><details><summary>Onde fica?</summary><p>Na Av. Olegário Maciel, 1516, em Lourdes, Belo Horizonte, na sede histórica do Galo.</p></details></div>
 </div></section>
 <section class="sc" id="visite"><div class="w"><div class="vz">
   <a class="vz-f" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20da%20Massa%2C%20Avenida%20Oleg%C3%A1rio%20Maciel%2C%201516%2C%20Lourdes%2C%20Belo%20Horizonte" target="_blank" rel="noopener"><img src="../img/fachada-900.webp" srcset="../img/fachada-900.webp 900w, ../img/fachada-1800.webp 1800w" sizes="(max-width:820px) 100vw, 50vw" alt="Fachada do Bar da Massa e a Esplanada, na Av. Olegário Maciel" width="1800" height="1200" loading="lazy" decoding="async"><span class="bt o"><svg><use href="#i-l"/></svg>Abrir a rota no mapa</span></a>
@@ -363,12 +367,19 @@ small{font-size:13px}.nq{white-space:nowrap}.sr{position:absolute!important;widt
   </div>
   <p class="rp-b"><span>Galo Esportes Bar Ltda</span><span>Av. Olegário Maciel, 1516, Lourdes, Belo Horizonte</span></p>
 </div></footer>
-<script src="../casa.js?v=20270101f" data-base="../"></script>
+<script src="../casa.js?v=20270101i" data-base="../"></script>
 <script>(function(){var f=document.getElementById('fo'),c=function(k){return document.getElementById('f-'+k)};c('dt').min=bdmSite.agora().d;
 function erro(k,on){var i=c(k),e=document.getElementById('e-'+k);e.hidden=!on;if(on){i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',e.id)}else{i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')}return on}
 var T={oc:function(){return !c('oc').value},dt:function(){var i=c('dt');return i.validity.badInput||!!i.value&&i.value<bdmSite.agora().d},pe:function(){return !/^[1-9]\d*$/.test(c('pe').value)}};
 Object.keys(T).forEach(function(k){c(k).addEventListener('input',function(){if(c(k).hasAttribute('aria-invalid'))erro(k,T[k]())})});
-document.addEventListener('click',function(e){var a=e.target.closest('[data-oc],[data-am]');if(!a)return;if(a.dataset.oc)c('oc').value=a.dataset.oc;if(a.dataset.am)c('am').value=a.dataset.am});
+var L={"Esplanada": 60, "Geral": 96, "Tribuna": 60, "Arquibancada": 120, "Camarote": 44},sg=document.getElementById('f-sg');
+function sugere(){var n=/^[1-9]\d*$/.test(c('pe').value)?+c('pe').value:0,a=c('am').value,k=Object.keys(L).filter(function(x){return L[x]>=n}),t='';
+if(n){var q=k.map(function(x){return x+' (até '+L[x]+')'}),de=n>1?'Para '+n+' pessoas sentadas':'Para você';
+t=n<=10?'Para um grupo deste tamanho, uma mesa reservada também resolve.':k.length===5?'Qualquer um dos cinco ambientes recebe o seu grupo sentado.':k.length?de+': '+(q.length>1?q.slice(0,-1).join(', ')+' ou '+q[q.length-1]:q[0])+'.':n<=350?de+', dá para juntar ambientes ou ter a casa toda, com mais de 350 lugares.':'Para um grupo deste tamanho, conte a ideia e montamos o formato com você.';
+if(L[a]&&L[a]<n)t=(a==='Camarote'?'O ':'A ')+a+' recebe até '+L[a]+' pessoas sentadas. '+t}
+sg.hidden=!t;sg.textContent=t}
+c('pe').addEventListener('input',sugere);c('am').addEventListener('change',sugere);
+document.addEventListener('click',function(e){var a=e.target.closest('[data-oc],[data-am]');if(!a)return;if(a.dataset.oc)c('oc').value=a.dataset.oc;if(a.dataset.am){c('am').value=a.dataset.am;sugere()}});
 f.addEventListener('submit',function(e){e.preventDefault();var r=Object.keys(T).filter(function(k){return erro(k,T[k]())});if(r.length){c(r[0]).focus();return}
 var d=c('dt').value,m='Olá! Vi no site e quero fazer um evento no Bar da Massa.\nOcasião: '+c('oc').value+'\nData: '+(d?d.split('-').reverse().join('/'):'a combinar')+'\nNúmero de pessoas: '+c('pe').value+'\nAmbiente: '+c('am').value,a=document.createElement('a');
 a.href='https://wa.me/5531983309415?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()})})()</script>

@@ -29,7 +29,7 @@
   /* ---------- ingressos: venda aberta na Ticketwork (eventos.json) cruzada com os jogos do Galo (programacao.json) ---------- */
   var SITE='https://bardamassa.com.br/',ING='https://ingressos.bardamassa.com.br',ANTES=240,DURA=115,hoje=null, // ANTES: minutos antes do jogo em que a entrada passa a ser por ingresso
       prova=/^(localhost|127\.0\.0\.1|.*github\.io)$/.test(location.hostname)&&(/[?&]agora=(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)/.exec(location.search)),
-      LOCAL={'@type':'BarOrPub','@id':SITE+'#bar',name:'Bar da Massa',url:SITE,address:'Av. Olegário Maciel, 1516, Lourdes, Belo Horizonte, MG, 30180-112'};
+      LOCAL={'@type':'BarOrPub','@id':SITE+'#bar',name:'Bar da Massa',url:SITE,address:{'@type':'PostalAddress',streetAddress:'Av. Olegário Maciel, 1516',addressLocality:'Belo Horizonte',addressRegion:'MG',postalCode:'30180-112',addressCountry:'BR'}};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function agora(){
     if(prova)return {d:prova[1],m:+prova[2]*60+ +prova[3]};
@@ -86,7 +86,10 @@
   /* ---------- fora da inicial, os dados são lidos aqui (a inicial lê os dela) e avisados pelo evento "bdm-dados" ---------- */
   if(base)(function(){
     var P=null,EV=[],leu=false;
-    function pinta(){var n=agora();ingressos(P,EV,n,leu);dispatchEvent(new CustomEvent('bdm-dados',{detail:{P:P,EV:EV,n:n,leu:leu}}))}
+    function pinta(){var n=agora();ingressos(P,EV,n,leu);
+      if(P&&P.google){document.querySelectorAll('[data-gn]').forEach(function(x){x.textContent=P.google.nota});document.querySelectorAll('[data-gq]').forEach(function(x){x.textContent=P.google.avaliacoes})}
+      if(P)document.querySelectorAll('[data-av="k"]').forEach(function(x){x.hidden=!(P.casa.avisos||[]).some(function(a){return a.i==='k'&&n.d>=a.de&&n.d<=a.ate})});
+      dispatchEvent(new CustomEvent('bdm-dados',{detail:{P:P,EV:EV,n:n,leu:leu}}))}
     function pega(us){return us.reduce(function(p,u){return p.catch(function(){return fetch(u,{cache:'no-store'}).then(function(x){if(!x.ok)throw 0;return x.json()})})},Promise.reject())}
     function vai(){
       pega([base+'programacao.json?t='+Math.floor(Date.now()/36e5),SITE+'programacao.json']).then(function(j){P=j;pinta()}).catch(function(){});

@@ -3,7 +3,7 @@ import re,json,os
 import datetime as dt
 from html import escape
 from urllib.parse import quote
-V='20270101f' # versão de casa.css e casa.js, igual à do index.html
+V='20270101i' # versão de casa.css e casa.js, igual à do index.html
 s=open('index.html').read()
 css=re.search(r'<style>(.*?)</style>',s,re.S)[1]
 css=css.replace('url(fontes/','url(../fontes/').replace('url(img/','url(../img/')
@@ -29,7 +29,7 @@ EX='''
 .fo{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;padding:clamp(20px,2.4vw,44px);border:1px solid var(--ln);border-radius:26px;background:var(--cd);box-shadow:var(--sb)}.fo>div{min-width:0}.fo .tt{grid-column:1/-1}
 .fo label{display:block;font-weight:600;margin-bottom:8px}.fo label i{font-style:normal;font-weight:400;color:var(--mt)}
 .fo select,.fo input{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;height:54px;padding:0 16px;border:1px solid var(--mt);border-radius:12px;background:var(--bg);color:var(--fg);font:500 17px/1.2 "Space Grotesk",system-ui,sans-serif;text-align:left}.fo select{padding-right:40px;background:linear-gradient(45deg,transparent 50%,var(--ot) 50%) right 22px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ot) 50%) right 15px center/7px 7px no-repeat,var(--bg)}
-.fo [aria-invalid]{border:2px solid var(--ot)}.fo .er{margin-top:8px;font-size:15px;font-weight:600;color:var(--ot)}.fo .bt{width:100%}.fo small{display:block;margin-top:12px;font-size:15px;color:var(--mt)}
+.fo [aria-invalid]{border:2px solid var(--ot)}.fo .er{margin-top:8px;font-size:15px;font-weight:600;color:var(--ot)}.fo .bt{width:100%}.sg{margin-top:10px;padding:12px 16px;border-left:3px solid var(--ou);background:var(--b2);font-size:16px;line-height:1.45}.fo small{display:block;margin-top:12px;font-size:15px;color:var(--mt)}
 .tc{width:100%;border-collapse:collapse}.tc th{text-align:left}.tc thead th{font-size:15px;font-weight:600;color:var(--ot);padding:0 20px 12px 0}.tc tbody th,.tc td{padding:20px 20px 20px 0;border-top:1px solid var(--l2);vertical-align:top}.tc tbody th b{display:block;font:900 clamp(27px,2vw,36px)/1 var(--dp);text-transform:uppercase;margin-bottom:8px}.tc .lk{font-size:15px;white-space:nowrap}.tc td:nth-child(3) b{font:900 32px/1 var(--dp)}.tc td{color:var(--mt)}.tc td b{color:var(--fg)}
 .tb{width:100%;border-collapse:collapse;font-size:clamp(16px,1.2vw,19px)}.tb th{text-align:left;font-size:15px;font-weight:600;color:var(--ot);padding:0 14px 12px 0}.tb td{padding:18px 14px 18px 0;border-top:1px solid var(--l2);vertical-align:top}.tb td:first-child{font-weight:700;white-space:nowrap}.tb td small{display:block;font-size:14px;color:var(--mt);font-weight:400}
 .st p b{color:var(--fg)}
@@ -62,6 +62,8 @@ def page(dir,title,desc,main,js='',extra='',pai=None,pede=False):
 <link rel="icon" href="../icone-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../icone-180.png">
 <script>try{{if(localStorage.getItem('bdm-theme')==='dark')document.documentElement.setAttribute('data-bdm','dark')}}catch(e){{}}if(/github\\.io$/.test(location.hostname)){{var m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}}</script>
+<link rel="preload" href="../fontes/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../casa.css?v={V}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -97,6 +99,7 @@ def faq(l): return '<div class="dv">'+''.join(f'<details><summary>{q}</summary><
 st=setores
 for nome,txt in {'Esplanada':'<b>Até 60 pessoas sentadas.</b> Ao ar livre, com telão externo. Pets são bem-vindos.','Geral':'<b>Até 96 pessoas sentadas.</b> Ao lado do bar, com 14 TVs ao redor e as camisas do Galo nas paredes.','Tribuna':'<b>Até 60 pessoas sentadas.</b> De frente para o telão principal, com mesas para a turma.','Arquibancada':'<b>Até 120 pessoas sentadas.</b> Degraus de estádio, bem de frente para o telão.','Camarote':'<b>Até 44 pessoas sentadas.</b> No alto, com vista exclusiva do telão e 4 TVs só para ele.'}.items():
     st,n=re.subn(rf'(<h4>{nome}</h4><p>).*?(</p>)',rf'\g<1>{txt}\2',st);assert n==1
+st,setores=[x.replace('<h4>','<h3>').replace('</h4>','</h3>') for x in (st,setores)] # título logo abaixo do h2 da página
 # lotação de cada setor, usada no formulário e no comparador
 LUG={'Esplanada':60,'Geral':96,'Tribuna':60,'Arquibancada':120,'Camarote':44}
 assert all(f'<b>Até {q} pessoas sentadas.</b>' in st for q in LUG.values())
@@ -108,28 +111,38 @@ def proposta(oc='',fim='à festa'):
     am=''.join(f'<option>{a}</option>' for a in ['Ainda não sei',*LUG,'A casa toda'])
     return f"""<section class="sc" id="proposta"><div class="w pr">
   <div><p class="eb">Pedir proposta</p><h2>Do primeiro contato {fim}</h2></div>
-  <ol class="ps"><li><span><b>Conte a ideia</b>Ocasião, data e número de pessoas.</span></li><li><span><b>Receba a proposta</b>Nosso time indica o espaço e monta opções de cardápio e bebidas para o seu grupo.</span></li><li><span><b>Garanta a data</b>Com o aceite da proposta e o sinal, o espaço é seu. Aí é só chamar a turma.</span></li></ol>
+  <ol class="ps"><li><span><b>Conte a ideia</b>Ocasião, data e número de pessoas.</span></li><li><span><b>Receba a proposta em até 2 dias</b>Nosso time indica o espaço e monta opções de cardápio e bebidas para o seu grupo.</span></li><li><span><b>Garanta a data</b>Com o aceite da proposta e o sinal, o espaço é seu. Aí é só chamar a turma.</span></li></ol>
   <form class="fo" id="fo" action="https://wa.me/5531983309415" target="_blank" novalidate>
     <div class="tt"><label for="f-oc">Ocasião</label><select id="f-oc" required><option value="">Escolha</option>{op}</select><p class="er" id="e-oc" hidden>Escolha a ocasião.</p></div>
     <div><label for="f-dt">Data <i>(se já souber)</i></label><input id="f-dt" type="date"><p class="er" id="e-dt" hidden>Escolha uma data a partir de hoje.</p></div>
     <div><label for="f-pe">Número de pessoas</label><input id="f-pe" type="number" inputmode="numeric" min="1" step="1" required><p class="er" id="e-pe" hidden>Informe quantas pessoas, só com números.</p></div>
-    <div class="tt"><label for="f-am">Ambiente</label><select id="f-am">{am}</select></div>
-    <div class="tt"><button class="bt o" type="submit"><svg aria-hidden="true"><use href="#i-w"/></svg>Enviar pelo WhatsApp</button><small>O WhatsApp abre com a mensagem pronta para você enviar. O site não guarda nada.</small></div>
+    <div class="tt"><label for="f-am">Ambiente</label><select id="f-am">{am}</select><p class="sg" id="f-sg" aria-live="polite" hidden></p></div>
+    <div class="tt"><button class="bt o" type="submit"><svg aria-hidden="true"><use href="#i-w"/></svg>Enviar pelo WhatsApp</button><small>O WhatsApp abre com a mensagem pronta, e a proposta chega em até 2 dias. O site não guarda nada.</small></div>
   </form>
 </div></section>"""
 FJ="""<script>(function(){var f=document.getElementById('fo'),c=function(k){return document.getElementById('f-'+k)};c('dt').min=bdmSite.agora().d;
 function erro(k,on){var i=c(k),e=document.getElementById('e-'+k);e.hidden=!on;if(on){i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',e.id)}else{i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')}return on}
 var T={oc:function(){return !c('oc').value},dt:function(){var i=c('dt');return i.validity.badInput||!!i.value&&i.value<bdmSite.agora().d},pe:function(){return !/^[1-9]\\d*$/.test(c('pe').value)}};
 Object.keys(T).forEach(function(k){c(k).addEventListener('input',function(){if(c(k).hasAttribute('aria-invalid'))erro(k,T[k]())})});
-document.addEventListener('click',function(e){var a=e.target.closest('[data-oc],[data-am]');if(!a)return;if(a.dataset.oc)c('oc').value=a.dataset.oc;if(a.dataset.am)c('am').value=a.dataset.am});
+var L=LUGARES,sg=document.getElementById('f-sg');
+function sugere(){var n=/^[1-9]\\d*$/.test(c('pe').value)?+c('pe').value:0,a=c('am').value,k=Object.keys(L).filter(function(x){return L[x]>=n}),t='';
+if(n){var q=k.map(function(x){return x+' (até '+L[x]+')'}),de=n>1?'Para '+n+' pessoas sentadas':'Para você';
+t=n<=10?'Para um grupo deste tamanho, uma mesa reservada também resolve.':k.length===5?'Qualquer um dos cinco ambientes recebe o seu grupo sentado.':k.length?de+': '+(q.length>1?q.slice(0,-1).join(', ')+' ou '+q[q.length-1]:q[0])+'.':n<=350?de+', dá para juntar ambientes ou ter a casa toda, com mais de 350 lugares.':'Para um grupo deste tamanho, conte a ideia e montamos o formato com você.';
+if(L[a]&&L[a]<n)t=(a==='Camarote'?'O ':'A ')+a+' recebe até '+L[a]+' pessoas sentadas. '+t}
+sg.hidden=!t;sg.textContent=t}
+c('pe').addEventListener('input',sugere);c('am').addEventListener('change',sugere);
+document.addEventListener('click',function(e){var a=e.target.closest('[data-oc],[data-am]');if(!a)return;if(a.dataset.oc)c('oc').value=a.dataset.oc;if(a.dataset.am){c('am').value=a.dataset.am;sugere()}});
 f.addEventListener('submit',function(e){e.preventDefault();var r=Object.keys(T).filter(function(k){return erro(k,T[k]())});if(r.length){c(r[0]).focus();return}
 var d=c('dt').value,m='Olá! Vi no site e quero fazer um evento no Bar da Massa.\\nOcasião: '+c('oc').value+'\\nData: '+(d?d.split('-').reverse().join('/'):'a combinar')+'\\nNúmero de pessoas: '+c('pe').value+'\\nAmbiente: '+c('am').value,a=document.createElement('a');
-a.href='https://wa.me/5531983309415?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()})})()</script>"""
+a.href='https://wa.me/5531983309415?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()})})()</script>""".replace('LUGARES',json.dumps(LUG,ensure_ascii=False))
+def nota(): # nota do Google, lida do programacao.json e atualizada pelo casa.js
+    g=json.load(open('programacao.json')).get('google')
+    return f'<a class="nt" href="https://share.google/WZ9gRr5jdPyuctLF1" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span><b><span data-gn>{g["nota"]}</span> no Google</b><em><span data-gq>{g["avaliacoes"]}</span> avaliações</em></a>' if g else ''
 def topo(mg,h1,ld,bts,foto,alt):
     return f"""<section class="w hp">
   <div><p class="mg"><a href="../">Início</a> / {mg}</p><h1>{h1}</h1>
   <p class="ld">{ld}</p>
-  <div class="bts">{bts}</div></div>
+  <div class="bts">{bts}</div>{nota()}</div>
   <div class="hp-f">{foto.replace('ALT',alt)}</div>
 </section>"""
 F_PLATEIA='<img src="../img/plateia-900.webp" srcset="../img/plateia-900.webp 900w, ../img/plateia-1600.webp 1600w, ../img/plateia-2200.webp 2200w" sizes="(max-width:820px) 100vw, 55vw" alt="ALT" width="2200" height="1466" fetchpriority="high"><small>Imagem do telão ilustrativa</small>'
@@ -146,7 +159,7 @@ def espacos(cls='sc'):
 JOGO='<p class="ob">Em dia de jogo do Galo, a entrada é por ingresso do setor.</p>'
 CAB=('Quantas pessoas cabem?','Sentadas, até 60 na Esplanada, 96 na Geral, 60 na Tribuna, 120 na Arquibancada e 44 no Camarote. A casa toda tem mais de 350 lugares.')
 TELAO=('Dá para usar o telão no meu evento?','Dá. Conte ao nosso time o que você quer mostrar e combinamos o formato antes da data.')
-KIDS=('Tem espaço para as crianças?','Tem. O Espaço Kids recebe crianças de até 12 anos, e o Arcade tem fliperamas para todas as idades (menores de 10 anos, acompanhados dos pais).')
+KIDS=('Tem espaço para as crianças?','Tem. O Espaço Kids recebe crianças de até 12 anos, sem custo, ou a R$ 29,90 por criança quando houver recreador.<span data-av="k" hidden> <b>Em janeiro, esse valor é isento de segunda a sexta.</b></span> O Arcade tem fliperamas para todas as idades (menores de 10 anos, acompanhados dos pais).')
 ACESSO=('O espaço é acessível?','Sim, exceto o Camarote e alguns lugares da Arquibancada.')
 ONDE='Na Av. Olegário Maciel, 1516, em Lourdes, Belo Horizonte, na sede histórica do Galo.'
 # ---- eventos
@@ -169,7 +182,7 @@ page('eventos','Espaço para aniversário, confraternização e eventos em BH | 
 an='\n'.join([
  topo('<a href="../eventos/">Eventos</a> / Aniversário','Aniversário em BH com telão de estádio','Chame a turma para comemorar na sede histórica do Galo, em Lourdes. Tem telão de LED de 150 m², chopp Brahma gelado, petiscos e cozinha aberta todos os dias.',BP+BR,F_CHOPP,'Turma brindando com chopp Brahma no Bar da Massa'),
  bloco('Do seu jeito','Mesa, setor ou a casa toda',cards([
-  ('Na mesa','A turma é pequena? Reserve uma mesa e comemore com o cardápio da casa.',BR),
+  ('Na mesa','Reserve uma mesa e comemore com o cardápio da casa. Na semana do aniversário, reservas acima de 10 pessoas ganham uma <b>torta de cortesia</b>, com 24 horas de antecedência.',BR),
   ('Num setor só de vocês','Cinco ambientes, de 44 a 120 pessoas sentadas, com cardápio e bebidas combinados para o grupo.',BE),
   ('Em dia de jogo','Aniversário com o Galo no telão. A entrada é por ingresso do setor, e cada um garante o seu.','<a class="bt" href="../jogos-do-galo/">Ver os próximos jogos</a>')]),'sc al'),
  bloco('Escolha o dia','O que tem em cada dia',cards([
@@ -217,7 +230,7 @@ def linha(g): # mesma linha que o script da página monta
     return f'<tr role="row" data-d="{g["d"]}"><td role="cell">{D[d.weekday()]} {d:%d/%m}<small>{g["h"]}</small></td><td role="cell"><div class="jx"><span class="cf">{esc(g["casa"])}{esc(g["fora"])}</span><div><b>{tit}</b><small>{P["ligas"][g["liga"]]["n"]}, {g.get("det","")}</small></div></div></td><td role="cell">{g.get("local","")}</td><td role="cell"><span class="aj"><button type="button" class="bt" data-ics="{o}" aria-label="Salvar na agenda: {tit}">Salvar na agenda</button></span></td></tr>'
 def evento(g): # mesmo modelo de bdmSite.evento, no casa.js
     i=dt.datetime.fromisoformat(g['d'])+dt.timedelta(minutes=minutos(g['h']));f=i+dt.timedelta(minutes=115);S='https://bardamassa.com.br/'
-    return {'@type':'Event','name':f'{g["casa"]} x {g["fora"]} no telão do Bar da Massa','description':P['ligas'][g['liga']]['n']+' ao vivo no maior telão de LED indoor da América Latina, em Lourdes, BH.','startDate':f'{i:%Y-%m-%dT%H:%M}:00-03:00','endDate':f'{f:%Y-%m-%dT%H:%M}:00-03:00','eventStatus':'https://schema.org/EventScheduled','eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode','location':{'@type':'BarOrPub','@id':S+'#bar','name':'Bar da Massa','url':S,'address':'Av. Olegário Maciel, 1516, Lourdes, Belo Horizonte, MG, 30180-112'},'image':[S+'og-bardamassa.jpg'],'url':S+'jogos-do-galo/','organizer':{'@type':'Organization','name':'Bar da Massa','url':S}}
+    return {'@type':'Event','name':f'{g["casa"]} x {g["fora"]} no telão do Bar da Massa','description':P['ligas'][g['liga']]['n']+' ao vivo no maior telão de LED indoor da América Latina, em Lourdes, BH.','startDate':f'{i:%Y-%m-%dT%H:%M}:00-03:00','endDate':f'{f:%Y-%m-%dT%H:%M}:00-03:00','eventStatus':'https://schema.org/EventScheduled','eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode','location':{'@type':'BarOrPub','@id':S+'#bar','name':'Bar da Massa','url':S,'address':{'@type':'PostalAddress','streetAddress':'Av. Olegário Maciel, 1516','addressLocality':'Belo Horizonte','addressRegion':'MG','postalCode':'30180-112','addressCountry':'BR'}},'image':[S+'og-bardamassa.jpg'],'url':S+'jogos-do-galo/','organizer':{'@type':'Organization','name':'Bar da Massa','url':S}}
 LD='\n<script type="application/ld+json" id="ldj">'+json.dumps({'@context':'https://schema.org','@graph':[evento(g) for g in GALO]},ensure_ascii=False).replace('</','<\\/')+'</script>'
 COMP=[('Esplanada','Ao ar livre, com telão externo de 12 m².','Pets são bem-vindos.'),
  ('Geral','No meio da torcida, ao lado do bar, com 14 TVs ao redor.','As camisas do Galo ficam nas paredes.'),
@@ -228,12 +241,13 @@ comp='<table class="tc" role="table"><caption class="sr">Comparação dos cinco 
 jg=f'''<section class="w hp">
   <div><p class="mg"><a href="../">Início</a> / Jogos do Galo</p><h1>Onde assistir ao jogo do Galo em BH</h1>
   <p class="ld">Todos os jogos do Atlético em um telão de LED de 150 m², com arquibancada, chopp Brahma e a Massa reunida na sede histórica do clube, em Lourdes.</p>
-  <div class="bts"><a class="bt o" href="#agenda">Garantir meu lugar</a><a class="bt" href="#setores">Comparar os setores</a></div></div>
+  <div class="bts"><a class="bt o" id="gIng" href="#agenda">Ver os próximos jogos</a><a class="bt" href="#setores">Comparar os setores</a></div>{nota()}</div>
   <div class="hp-f"><img src="../img/abertura-1600.webp" srcset="../img/abertura-1200.webp 1200w, ../img/abertura-1600.webp 1600w, ../img/abertura-2200.webp 2200w" sizes="(max-width:820px) 100vw, 55vw" alt="Arquibancada do Bar da Massa de frente para o telão, em Belo Horizonte" width="2200" height="1146" style="object-position:85% 50%" fetchpriority="high"><small>Imagem do telão ilustrativa</small></div>
 </section>
 <section class="sc al" id="agenda"><div class="w">
   <div class="hd"><div><p class="eb">Agenda do Galo</p><h2>Próximos jogos no telão</h2></div><p class="in">O jogo é no estádio, a torcida é aqui. Horários de Brasília, sujeitos a mudança pela organização do campeonato.</p></div>
   <table class="tb" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Dia e hora</th><th role="columnheader">Jogo</th><th role="columnheader">Estádio</th><th role="columnheader">Ingresso</th></tr></thead><tbody id="tj" role="rowgroup">{''.join(linha(g) for g in GALO)}</tbody></table>
+  <p class="ob">Os ingressos de cada jogo entram aqui mesmo. Salve a data na agenda e acompanhe o <a class="lk" href="https://www.instagram.com/bardamassaoficial" target="_blank" rel="noopener">@bardamassaoficial</a>.</p>
   <p class="ob" id="sj" hidden>Os próximos jogos entram aqui assim que forem confirmados. Acompanhe também no <a class="lk" href="https://www.instagram.com/bardamassaoficial" target="_blank" rel="noopener">Instagram</a>.</p>
 </div></section>
 <section class="sc" id="setores"><div class="w">
@@ -260,6 +274,7 @@ function acao(g,x){var n=x.n,i=S.mins(g.h),u=S.venda(S.vende(g,x.EV,n));return g
 var antes=null;
 function pinta(x){var P=x.P,n=x.n,t=function(q){return q==='Galo'?'Atlético':q};if(!P||!P.galo)return;
 var l=P.galo.filter(function(g){return !passou(g.d,S.mins(g.h)+S.DURA,n)}),h=l.map(function(g){var p=g.d.split('-');return '<tr role="row" data-d="'+g.d+'"><td role="cell">'+W[new Date(g.d+'T12:00:00Z').getUTCDay()]+' '+p[2]+'/'+p[1]+'<small>'+e(g.h)+'</small></td><td role="cell"><div class="jx"><span class="cf">'+im(P,g.casa)+im(P,g.fora)+'</span><div><b>'+e(t(g.casa)+' x '+t(g.fora))+'</b><small>'+e([(P.ligas[g.liga]||{}).n,g.det].filter(Boolean).join(', '))+'</small></div></div></td><td role="cell">'+e(g.local)+'</td><td role="cell">'+acao(g,x)+'</td></tr>'}).join('');
+var v=l.map(function(g){return S.venda(S.vende(g,x.EV,n))}).filter(Boolean)[0],q=document.getElementById('gIng');q.href=v||'#agenda';q.textContent=v?'Comprar ingresso':'Ver os próximos jogos';if(v){q.target='_blank';q.rel='noopener'}else q.removeAttribute('target');
 if(h===antes)return;antes=h;b.innerHTML=h;vazio();document.getElementById('ldj').textContent=JSON.stringify({'@context':'https://schema.org','@graph':l.map(function(g){return S.evento(g,P,'https://bardamassa.com.br/jogos-do-galo/')})})}
 var n=S.agora();[].slice.call(b.rows).forEach(function(r){if(r.dataset.d<n.d)r.remove()});vazio();
 b.addEventListener('error',function(x){x.target.remove()},true);
