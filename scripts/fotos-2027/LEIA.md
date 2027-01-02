@@ -8,3 +8,6 @@ Os caminhos são os da máquina onde rodou; servem de receita, não rodam sozinh
 
 ## Buffet e bar (01/01/2027)
 Fotos 159 a 170, de 31/12/2026: pontos 531 a 541 (`bufe.py`: luz, cor e a nossa partida nas TVs; `edb.py`: pontos e setas). A 162 é igual à 161 e ficou de fora.
+
+## Revisão do tour (02/01/2027)
+Pasta `jan02`: nossa partida nas TVs do Camarote, Arcade, Geral e adega; reflexos, vidros, cadeiras e céu. `scripts/confere_tour.py` roda antes de publicar e barra link, seta ou foto que não existe.
