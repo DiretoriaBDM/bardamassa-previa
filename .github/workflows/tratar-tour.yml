@@ -60,6 +60,9 @@ jobs:
           rm -rf scripts/__pycache__
       - run: python scripts/otimizar_tour.py tour
         if: ${{ !inputs.so_pacotes }}
+      # Trava: se algum botão, seta ou link do tour apontar para algo que não existe, nada é publicado
+      - name: Conferir o tour
+        run: python3 scripts/confere_tour.py .
       - name: Publicar
         env:
           MENSAGEM: ${{ inputs.mensagem }}
